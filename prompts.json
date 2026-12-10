@@ -1659,5 +1659,82 @@
     "deep cut": ["Salanova Lettuce","Sandia Pepper","Scarlet Firethorn","Slender Amaranth","Snow Apple","Sugar Palm Fruit"],
     "krillion": ["Salal","Sea Coconut","Semanggi","Soncoya","Spanspek"]
     }
+  },
+  {
+    "prompt": "Name a thing found underground",
+    "tiers": {
+      "plankton": ["Worms","Dirt","Roots","Rocks","Moles","Pipes","Gold","Oil","Coal","Diamonds"],
+      "too clever": ["Caves","Tunnels","Subway","Sewers","Fossils","Bones","Ants","Treasure","Graves","Potatoes"],
+      "schooler": ["Coffins","Magma","Bunkers","Gems","Minerals","Clay","Sand","Bedrock","Wells","Crystals"],
+      "rare": ["Aquifer","Stalactites","Stalagmites","Badgers","Groundhogs","Prairie Dogs","Termites","Peanuts","Radishes","Beets"],
+      "deep cut": ["Mycelium","Tectonic Plates","Fault Lines","Wombats","Aardvarks","Meerkats","Permafrost","Sapphires","Opals","Quartz"],
+      "krillion": ["Kimberlite","Caecilians","Ossuary","Qanat","Trapdoor Spiders","Mole Crickets","Nematodes"]
+    }
+  },
+  {
+    "prompt": "Name a thing sold by the dozen",
+    "tiers": {
+      "plankton": ["Eggs","Donuts","Roses","Bagels"],
+      "too clever": ["Cookies","Cupcakes","Oysters","Flowers","Golf Balls","Pencils","Beer"],
+      "schooler": ["Muffins","Croissants","Dinner Rolls","Corn on the Cob","Clams","Chicken Wings","Tamales","Carnations","Tulips","Long-Stemmed Roses"],
+      "rare": ["Empanadas","Pierogi","Doughnut Holes","Macarons","Brownies","Scones","Biscuits","Dumplings","Shrimp","Escargot"],
+      "deep cut": ["Cake Pops","Pupusas","Arepas","Bao Buns","Cannoli","Baklava","Danishes","Pita Bread","Soft Pretzels","Duck Eggs"],
+      "krillion": ["Kolaches","Shuttlecocks","Bear Claws","Sea Urchins","Lacrosse Balls","Bangles","Zippers"]
+    }
+  },
+  {
+    "prompt": "Name a thing with a crown",
+    "tiers": {
+      "plankton": ["King","Queen","Crown","Tooth","Tree"],
+      "too clever": ["Emperor","Empress","Monarch","Prince","Princess","Princess Crown","Crowned Crane","Crowned Eagle","Crowned Pigeon","Crowned Lemur"],
+      "schooler": ["Royal Crown","Head","Hair","Flower","Mushroom","Pineapple","Mountain","Hill","Apple","Bottle"],
+      "rare": ["Fritillary","Crown Vetch","Crown Daisy","Crown Lily","Crown Orchid","Crown Flower","Crown Bromeliad","Crown Point","Crown Shyness","Crown Of A Tooth"],
+      "deep cut": ["Crown Ring","Crown Pine","Crown Oak","Crown Maple","Crown Of Rosary","Crown Jellyfish","Crown Anemone","Crowned Squirrel","Crowned Lark","Crowned Pheasant"],
+      "krillion": ["Crown Work","Crown Post","Crown Shaft","Crown Gall","Crown Rot","Crown Imperial Fritillary","Crown-of-Thorns Bush"]
+    }
+  },
+  {
+    "prompt": "Name a drink people serve with a straw",
+    "tiers": {
+      "plankton": ["Milkshake","Soda","Juice","Iced Tea","Smoothie","Water","Sparkling Water","Cola","Diet Cola","Orange Juice"],
+      "too clever": ["Bubble Tea","Iced Coffee","Chocolate Milk","Milk Tea","Lemonade","Slurpee","Pink Lemonade","Cherry Cola","Orange Soda","Grape Soda"],
+      "schooler": ["Soda Water","Coconut Water","Limeade","Lemon-Lime Soda","Strawberry Soda","Ginger Beer","Birch Beer","Sarsaparilla","Club Soda","Guava Juice"],
+      "rare": ["Tonic Water","Papaya Juice","Beet Juice","Apricot Juice","Blackcurrant Cordial","Fruit Cordial","Elderflower Cordial","Rice Milk","Ayran","Dragon Fruit Smoothie"],
+      "deep cut": ["Tereré","Chimarrão","Sorghum Beer","Sherry Cobbler","Brandy Cobbler","Rum Cobbler","Port Cobbler","Champagne Cobbler","Claret Cobbler","Sauternes Cobbler"],
+      "krillion": ["Catawba Cobbler","Sixth Street Swizzle","Three Dots and a Dash","Missionary's Downfall"]
+    }
+  },
+  {
+    "prompt": "Name a Marvel film",
+    "tiers": {
+      "plankton": ["Spider-Man","The Avengers","Iron Man","Captain America","Thor"],
+      "too clever": ["Black Panther","Doctor Strange","Guardians of the Galaxy","X-Men","Deadpool","Spider-Man: Homecoming","Avengers: Infinity War","Avengers: Endgame","Captain Marvel","Thor: Ragnarok"],
+      "schooler": ["Spider-Man 2","Spider-Man: No Way Home","The Amazing Spider-Man","The Amazing Spider-Man 2","Captain America: The Winter Soldier","Captain America: Civil War","Iron Man 2","Iron Man 3","Spider-Man 3","Thor: The Dark World"],
+      "rare": ["X-Men: The Last Stand","X-Men Origins: Wolverine","The Wolverine","Morbius","The Punisher","Punisher: War Zone","Ghost Rider","Ghost Rider: Spirit of Vengeance","Daredevil","Elektra"],
+      "deep cut": ["Nick Fury: Agent of S.H.I.E.L.D.","Ultimate Avengers","Ultimate Avengers 2","Hulk Vs.","Planet Hulk","Doctor Strange: The Sorcerer Supreme","Lego Marvel Super Heroes: Avengers Reassembled!","The Trial of the Incredible Hulk","The Return of the Incredible Hulk","X-Men: The Animated Movie"],
+      "krillion": ["Avengers Confidential: Black Widow & Punisher","Thor: Tales of Asgard","Iron Man: Rise of Technovore","Iron Man and Hulk: Heroes United","The Death of the Incredible Hulk"]
+    }
+  },
+  {
+    "prompt": "Name a cake",
+    "tiers": {
+      "plankton": ["Chocolate Cake","Carrot Cake","Cheesecake","Red Velvet Cake","Birthday Cake","Vanilla Cake","Sponge Cake","Cupcake","Wedding Cake"],
+      "too clever": ["Victoria Sponge","Black Forest Cake","Pound Cake","Angel Food Cake","Lemon Cake","Fruitcake","Coffee Cake","Strawberry Shortcake","Ice Cream Cake","Funfetti Cake"],
+      "schooler": ["Banana Cake","Pineapple Upside-Down Cake","Coconut Cake","Lava Cake","Tres Leches Cake","Battenberg Cake","Swiss Roll","Yule Log","Madeira Cake","Mud Cake"],
+      "rare": ["Chiffon Cake","Simnel Cake","Opera Cake","Hummingbird Cake","Mousse Cake","Sachertorte","Almond Cake","Genoise","Eccles Cake","Dundee Cake"],
+      "deep cut": ["Financier","Dobos Torte","Princess Cake","Baumkuchen","Bee Sting Cake","Castella","Pandan Cake","Basbousa","Parkin","Lardy Cake"],
+      "krillion": ["Kladdkaka","Smith Island Cake","Lady Baltimore Cake","Lane Cake","Hot Milk Cake","Kiev Cake","Torta Caprese","Tarta de Santiago","Stack Cake","Prinzregententorte"]
+    }
+  },
+  {
+    "prompt": "Name a dessert",
+    "tiers": {
+      "plankton": ["Ice Cream","Cake","Chocolate Cake","Cheesecake","Apple Pie"],
+      "too clever": ["Brownie","Cookies","Pie","Pudding","Tiramisu","Trifle","Doughnut","Jelly","Custard","Mousse"],
+      "schooler": ["Crumble","Sticky Toffee Pudding","Banoffee Pie","Lemon Meringue Pie","Pavlova","Eclair","Profiterole","Creme Brulee","Panna Cotta","Gelato"],
+      "rare": ["Semifreddo","Whoopie Pie","Opera Cake","Sachertorte","Rugelach","Bakewell Tart","Treacle Tart","Spotted Dick","Jam Roly Poly","Summer Pudding"],
+      "deep cut": ["Sussex Pond Pudding","Manchester Tart","Eve's Pudding","Maids Of Honour","Clootie Dumpling","Tipsy Laird","Frumenty","Flummery","Junket","Charlotte Russe"],
+      "krillion": ["Aish El Saraya","Gullac","Hertzoggie","Peppermint Crisp Tart","Sericaia","Toucinho Do Ceu","Papos De Anjo","Quarkkeulchen","Neenish Tart","Louise Cake"]
+    }
   }
 ]
