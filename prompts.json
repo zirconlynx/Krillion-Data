@@ -1956,5 +1956,148 @@
     "deep cut": ["Mirai","Wolfwalkers","The Boy And The Beast","Ponyo","The Cat Returns","The Secret Of Kells","Song Of The Sea","Ernest & Celestine","The Tale Of The Princess Kaguya","The Boy And The Heron"],
     "krillion": ["The Fantastic Adventures Of Unico","Unico In The Island Of Magic","The Sea Prince And The Fire Child","The Legend Of Sirius","Horus, Prince Of The Sun","The Magic Serpent","The Phantom Horse","The White Reindeer","The Seven Ravens","The Singing, Ringing Tree"]
   }
+},
+  {
+  "prompt": "Name a word used in court",
+  "tiers": {
+    "plankton": ["Objection","Verdict","Guilty","Order","Defendant","Testimony","Evidence","Appeal","Bar","Jury"],
+    "too clever": ["Overruled","Hearsay","Not Guilty","Bailiff","Plaintiff","Testify","Witness","Exhibit","Subpoena","Affidavit"],
+    "schooler": ["Sustained","Order in the Court","Deposition","Adjourn","Adjourned","All Rise","Sidebar","Foreperson","Cross-Examine","Cross-Examination"],
+    "rare": ["Voir Dire","Leading","Badgering","Badgering the Witness","Asked and Answered","Compound","Lack of Foundation","Hostile Witness","Deadlock","Deliberate"],
+    "deep cut": ["Recross","Sua Sponte","Res Judicata","Corpus Delicti","Excited Utterance","Nolle Prosequi","Nolle Pros","Capias","Quo Warranto","Obiter Dictum"],
+    "krillion": []
+  }
+},
+{
+  "prompt": "Name a room in a house",
+  "tiers": {
+    "plankton": ["Kitchen","Bedroom","Bathroom","Living Room","Dining Room","Basement","Attic","Garage","Office"],
+    "too clever": ["Laundry Room","Closet","Pantry","Hallway","Den","Family Room","Guest Room","Master Bedroom","Study","Toilet"],
+    "schooler": ["Mudroom","Foyer","Sunroom","Library","Game Room","Home Theater","Gym","Wine Cellar","Powder Room","Ensuite"],
+    "rare": ["Scullery","Servants' Quarters","Gallery","Rumpus Room","In-Law Suite","Boudoir","Darkroom","Prayer Room","Lanai","Steam Room"],
+    "deep cut": ["Butler's Pantry","Wet Room","Root Cellar","Smoking Room","Great Hall","Bunk Room","Snug","Box Room","Trophy Room","Anteroom"],
+    "krillion": ["Stillroom","Buttery","Solar","Genkan","Oratory"]
+  }
+},
+{
+  "prompt": "Name something people scrape off a surface",
+  "tiers": {
+    "plankton": ["Ice","Paint","Gum","Sticker","Food","Wax","Snow","Dirt","Sand","Mold"],
+    "too clever": ["Frost","Mud","Burnt Food","Sticker Residue","Slush","Grit","Grease","Rust","Limescale","Mildew"],
+    "schooler": ["Glue","Caulk","Clay","Soil","Soot","Ash","Motor Oil","Salt Deposits","Soap Scum","Lichen"],
+    "rare": ["Varnish","Wood Stain","Gravel","Charcoal","Smoke Residue","Iron Oxide","Mineral Scale","Calcium Deposits","Biofilm","Slime"],
+    "deep cut": ["Flour Paste","Starch Paste"],
+    "krillion": ["Efflorescence","Bat Guano","Nicotine Residue","Grout Haze","Greasepaint","Spider Egg Sac"]
+  }
+},
+{
+  "prompt": "Name a verb ending in -ing",
+  "tiers": {
+    "plankton": ["Going","Running","Walking","Playing","Eating"],
+    "too clever": ["Talking","Sleeping","Reading","Writing","Working","Thinking","Making","Looking","Coming","Trying"],
+    "schooler": ["Laughing","Crying","Driving","Singing","Cooking","Shopping","Helping","Watching","Listening","Studying"],
+    "rare": ["Barking","Biting","Breaking","Burning","Calling","Dying","Fixing","Hiding","Hoping","Loving"],
+    "deep cut": ["Adorning","Beseeching","Braving","Carousing","Cogitating","Conveying","Coursing","Craving","Dangling","Delving","Xenotransplanting"],
+    "krillion": ["Befitting","Betiding","Bivouacking","Chivying","Filibustering","Hieing","Peregrinating","Purling","Redounding","Roistering"]
+  }
+},
+{
+  "prompt": "Name an ingredient in pesto",
+  "tiers": {
+    "plankton": ["Basil","Pine nuts","Garlic","Parmesan","Olive oil"],
+    "too clever": ["Salt","Cheese","Nuts"],
+    "schooler": ["Pecorino","Black pepper","Lemon juice","Walnuts","Almonds","Pistachios","Sun-dried tomatoes","Arugula","Spinach","Parsley"],
+    "rare": ["Cashews","Ricotta","Kale","Cilantro","Mint","Grana Padano","Pecorino Romano","Hazelnuts","Sunflower seeds","Pumpkin seeds"],
+    "deep cut": ["Fiore Sardo","Pecorino Sardo","Ricotta salata","Marjoram","Sage","Eggplant","Zucchini","Tahini","Balsamic vinegar","Sunflower oil"],
+    "krillion": ["Prescinsêua","Fennel fronds","Radish greens","Miso"]
+  }
+},
+{
+  "prompt": "Name a ghost or spirit",
+  "tiers": {
+    "plankton": ["Casper","Slimer","Holy Ghost","Nearly Headless Nick","Ghost of Christmas Past","Poltergeist","Bloody Mary","Boo"],
+    "too clever": ["Ghost of Christmas Present","Ghost of Christmas Yet to Come","Jacob Marley","Moaning Myrtle","Peeves","Beetlejuice","Banshee","Headless Horseman","Blinky","Pinky"],
+    "schooler": ["Sam Wheat","Hamlet's Father","Banquo","Flying Dutchman","Bloody Baron","Fat Friar","Grey Lady","Zero","Gengar","Gastly"],
+    "rare": ["Canterville Ghost","Wendigo","White Lady","Kitsune","Nymph","Dryad","Kayako","Ghost Rider","Napstablook","Madame Leota"],
+    "deep cut": ["Dybbuk","Onryo","Sylph","Ariel","Deadman","Hatbox Ghost","Hitchhiking Ghosts","Library Ghost","Peter Quint","Beloved","Adze"],
+    "krillion": ["Zashiki-warashi","Gentleman Ghost","Miss Jessel","Resurrection Mary","Nama Imelda","Okiku","Oiwa","Lemures","Lares","Captain Daniel Gregg"]
+  }
+},
+{
+  "prompt": "Name a country that was part of the Ottoman Empire",
+  "tiers": {
+    "plankton": ["Turkey","Greece","Egypt","Syria","Iraq","Bulgaria","Serbia"],
+    "too clever": ["Israel","Lebanon","Jordan","Palestine","Albania","Bosnia and Herzegovina","Romania","Hungary","Saudi Arabia","Libya"],
+    "schooler": ["North Macedonia","Montenegro","Kosovo","Croatia","Tunisia","Algeria","Yemen","Kuwait","Armenia","Russia"],
+    "rare": ["Georgia","Moldova","Sudan","Qatar","Azerbaijan","Iran"],
+    "deep cut": ["Eritrea"],
+    "krillion": ["Ukraine","Slovakia"]
+  }
+},
+{
+  "prompt": "Name a unit of distance",
+  "tiers": {
+    "plankton": ["Meter","Kilometer","Mile","Foot","Inch"],
+    "too clever": ["Yard","Centimeter","Millimeter","Nautical Mile","Astronomical Unit","Light Year","Parsec","Furlong","Rod","Chain"],
+    "schooler": ["Micrometer","Nanometer","Decimeter","Hectometer","Decameter","Megameter","League","Cubit","Span","Pace"],
+    "rare": ["Nanoparsec","Kiloparsec","Light Week","Light Month","Light Century","Chainette","Gunter's Chain","Survey Foot","US Survey Foot","Link Chain"],
+    "deep cut": ["Toise","Brazza","Pied Du Roi","Arshin","Sazhen","Werst","Wey","Vern","Nail","Barleycorn"],
+    "krillion": ["Siriometer","Twip","Bohr Radius","Fermi","Light Nanosecond","Jang","Gaj","Dhanus","Hasta","Danda"]
+  }
+},
+{
+  "prompt": "Name something people buy at a toy shop",
+  "tiers": {
+    "plankton": ["Doll","Teddy Bear","Ball","Lego","Action Figure","Toy Car","Puzzle","Building Blocks","Monopoly","Play-Doh"],
+    "too clever": ["Rubber Duck","Marbles","Toy Train","Toy Drum","Bean Bag","Rocking Horse","Hula Hoop","Spinning Top","Bouncy Ball","Beach Ball"],
+    "schooler": ["Kinetic Sand","Yo-Yo","Bubble Wand","Hand Puppet","Finger Puppet","Foam Dart Blaster","Hobby Horse","Spinner","Gyroscope","Slot Car Track","Beyblade"],
+    "rare": ["String Puppet","Wind-Up Chick","Crystal Growing Kit","Tangram","Yo-Yo String","Fidget Ring","Squeeze Toy","Sensory Bottle","Pin Art Board","Puppet Theater"],
+    "deep cut": ["Bath Book","Sieve"],
+    "krillion": ["Train Crossing Signal","Zoetrope","Thaumatrope","Bilboquet","Corn Husk Doll","Button Spinner"]
+  }
+},
+{
+  "prompt": "Name something people take apart to clean",
+  "tiers": {
+    "plankton": ["Blender","Toaster","Refrigerator","Vacuum Cleaner","Fan","Bicycle"],
+    "too clever": ["Stand Mixer","Coffee Grinder","Coffee Maker","French Press","Juicer","Bread Maker","Sandwich Maker","Toaster Oven","Air Fryer","Rice Cooker"],
+    "schooler": ["Food Processor","Hand Mixer","Espresso Machine","Moka Pot","Citrus Juicer","Meat Grinder","Waffle Maker","Slow Cooker","Pressure Cooker","Multicooker","Graphics Card"],
+    "rare": ["Pour-Over Coffee Maker","Pasta Machine","Ice Cream Maker","Breast Pump","Spray Mop","Dust Mop","Mop Bucket","Dustpan","Hand Sanitizer Dispenser","Paper Towel Dispenser"],
+    "deep cut": ["Bicycle Derailleur","Woodworking Clamp","Coffee Grinder Burr"],
+    "krillion": ["Hearing Aid Earmold","Bicycle Hub","Bicycle Computer Mount","Printer Printhead","Brass Instrument Valves","Fountain Pen Nib","Sewing Machine Bobbin Case","Knitting Machine","Pressure Washer Nozzle","Soldering Tip"]
+  }
+},
+{
+  "prompt": "Name something people make by folding",
+  "tiers": {
+    "plankton": ["Paper Airplane","Bookmark","Greeting Card","Taco","Croissant","Puff Pastry"],
+    "too clever": ["Paper Crane","Paper Boat","Fortune Teller","Paper Fan","Paper Snowflake","Valentine","Envelope","Note","Paper Box","Paper Gift Bag","Crane"],
+    "schooler": ["Paper Hat","Paper Frog","Jumping Frog","Origami Bird","Paper Flower","Paper Rose","Paper Lily","Paper Lotus","Paper Star","Lucky Star"],
+    "rare": ["Origami Swan","Origami Butterfly","Paper Pigeon","Origami Rose","Paper Daffodil","Paper Daisy","Kusudama Flower","Kusudama","Paper Flower Ball","Origami Star"],
+    "deep cut": [],
+    "krillion": ["Froebel Star","Senbazuru","Tetraflexagon","Sonobe Module","Origami Tessellation","Leporello Book","Egg Pocket","Kanzashi Petal","Prairie Point Quilt Trim"]
+  }
+},
+{
+  "prompt": "Name a track and field event",
+  "tiers": {
+    "plankton": ["100m Dash","200m Dash","400m Dash","Long Jump","Shot Put"],
+    "too clever": ["Marathon","4x100m Relay","High Jump","Discus Throw","Javelin Throw","800m Run","1500m Run","110m Hurdles","Triple Jump","Pole Vault"],
+    "schooler": ["3000m Steeplechase","4x400m Relay","800m Hurdles","300m Hurdles","400m Hurdles","5000m Run","10,000m Run","60m Dash","60m Hurdles","Mile Run"],
+    "rare": ["Indoor 200m Dash","Indoor 400m Dash","Indoor 800m Run","Indoor 1500m Run","Indoor 3000m Run","Indoor 60m Hurdles","10000m Walk","5km Race Walk","10km Race Walk","Weight Throw"],
+    "deep cut": ["Throwing Pentathlon","Combined Events","Indoor Heptathlon","Indoor Decathlon","150m Dash","300m Dash","600m Hurdles","200m Hurdles","80m Hurdles","100m Walk"],
+    "krillion": ["Octathlon","Standing Triple Jump","Stone Put","56-pound weight throw"]
+  }
+},
+{
+  "prompt": "Name an onomatopoeia",
+  "tiers": {
+    "plankton": ["Bang","Boom","Buzz","Meow","Hiss"],
+    "too clever": ["Crash","Pop","Ding","Whack","Knock","Clang","Chirp","Splash","Sizzle","Tweet"],
+    "schooler": ["Bark","Rattle","Clap","Tap","Tick","Tock","Ring","Honk","Snore","Roar","Shazam"],
+    "rare": ["Rustle","Fizzle","Plunk","Kerplunk","Squawk","Snicker","Cackle","Chug","Ping","Clatter"],
+    "deep cut": ["Kerplop","Bada-bing","Bada-boom","Piffle","Phut","Poot","Fwoosh","Zing","Zoom","Harrumph"],
+    "krillion": ["Whump","Whiffling","Trawk","Nyaa","Troom","Skritch","Flump","Tromp","Kerblam"]
+  }
 }
 ]
