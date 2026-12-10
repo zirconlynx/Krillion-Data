@@ -1812,6 +1812,83 @@
     "rare": ["Jimmie Allen","Ashley McBryde","Megan Moroney","Jordan Davis","Moe Bandy","Steve Wariner","Pam Tillis","Terri Clark","Lee Ann Womack","Sara Evans","Dax"],
     "deep cut": ["Margo Price","Sturgill Simpson","Orville Peck","Colter Wall","Tenille Townes","Priscilla Block","Brittney Spencer","Shy Carter","Muscadine Bloodline","Tanner Usrey"],
     "krillion": ["Kelsey Waldon","Jessi Alexander","Marvin Rainwater","Bomshel","Cory Morrow","Margo Smith","Jeanette Blakeney","Bobby G. Rice","Cal Smith","Billy Walker"]
-  },
-}
+  }
+},
+{
+  "prompt": "Name something you take to the gym",
+  "tiers": {
+    "plankton": ["Water Bottle","Gym Bag","Towel","Phone","Keys"],
+    "too clever": ["Workout Clothes","Sneakers","Headphones","Lock","Protein Shake","Backpack","Gloves","Wallet","Membership Card","Face Towel"],
+    "schooler": ["Yoga Mat","Change of Clothes","Shower Gel","Deodorant","Hair Tie","Belt","Resistance Bands","Treadmill Shoes","Water Jug","Snacks"],
+    "rare": ["Heart Rate Monitor","Jump Rope","Knee Sleeves","Wrist Wraps","Lifting Straps","Massager","Foam Roller","Chalk","Headband","Cap"],
+    "deep cut": ["Singlet","Ab Wheel","Dip Belt","Powerlifting Belt","Compression Sleeves","Elbow Sleeves","Wrist Straps","Gym Chalk Bag","Liquid Chalk","Barbell Pad","Cock Ring"],
+    "krillion": ["Hand Grips","Massage Stick","Trigger Point Ball","Clip-On Fan","Gym Journal","Velcro Straps","Nasal Strips","Electrolyte Tablets","Creatine Tub","Exercise Band Loop"]
+  }
+},
+{
+  "prompt": "Name something people keep a spare of",
+  "tiers": {
+    "plankton": ["Key","House Key","TV Remote","Battery","Charger","Phone Charging Cable","Pen","Eyeglasses","Tire","Spare Tire"],
+    "too clever": ["Car Key Fob","AA Battery","Smoke Alarm Battery","USB Power Bank","Phone Charger","USB Cable","USB-C Charger","Lightning Cable","Laptop Charger","Power Adapter"],
+    "schooler": ["Car Key","Garage Key","Garage Door Remote","Shed Key","Padlock Key","Locker Key","Cabinet Key","Mailbox Key","Apartment Key","Garage Door Opener Remote"],
+    "rare": ["Safe Key","Bike Lock Key","Office Key","Office Access Card","Access Card","Building Access Fob","RFID Fob","Car Remote Battery","Wireless Presenter Remote","Coin Cell","Cock Ring"],
+    "deep cut": ["Bicycle Tube Valve","Tent Repair Pole","Hose Gasket","Air Mattress Valve Cap","Fly Line","Trekking Pole Tip"],
+    "krillion": ["Valve Core","Guyline","Tent Zipper Pull","Press Stud","Watch Spring Bar","Lantern Mantle","Fly Hook","Hiking Pole Tip","Ski Pole Basket","Violin Bridge"]
+  }
+},
+{
+  "prompt": "Name a food people cut into cubes",
+  "tiers": {
+    "plankton": ["Potato","Carrot","Onion","Red Onion","Cucumber","Tomato","Bell Pepper","Red Pepper","Green Pepper","Mushroom"],
+    "too clever": ["Sweet Potato","Yam","Celery","Beetroot","Pumpkin","Zucchini","Eggplant","Jalapeño","Papaya","Mango"],
+    "schooler": ["Shallot","Turnip","Radish","Butternut Squash","Acorn Squash","Winter Squash","Summer Squash","Pepper","Chili Pepper","Portobello Mushroom","Gum"],
+    "rare": ["Celeriac","Parsnip","Rutabaga","Daikon","Poblano Pepper","Fennel","Artichoke Heart","Bamboo Shoots","Water Chestnut","Lotus Root"],
+    "deep cut": ["Kohlrabi","Jicama","Tempeh","Watermelon Rind"],
+    "krillion": ["Breadfruit","Kasseri","Queso de Freír"]
+  }
+},
+{
+  "prompt": "Name a mobile game",
+  "tiers": {
+    "plankton": ["Candy Crush Saga","Angry Birds","Pokémon Go","Clash of Clans","Subway Surfers","Temple Run","Fruit Ninja","Flappy Bird"],
+    "too clever": ["Clash Royale","Among Us","Roblox","Minecraft","Words with Friends","Plants vs. Zombies","Cut the Rope","Doodle Jump","Crossy Road","Geometry Dash"],
+    "schooler": ["Fortnite","Call of Duty: Mobile","Garena Free Fire","Mobile Legends: Bang Bang","Jetpack Joyride","Slither.io","Piano Tiles","My Talking Tom","Raid: Shadow Legends","Draw Something"],
+    "rare": ["Alto's Adventure","Infinity Blade","Tiny Wings","Game of War: Fire Age","Diablo Immortal","Bubble Witch Saga","Farm Heroes Saga","FarmVille 2: Country Escape","The Simpsons: Tapped Out","Harry Potter: Hogwarts Mystery"],
+    "deep cut": ["Tiny Tower","Rise of Kingdoms","Lords Mobile","State of Survival","Puzzle & Dragons","Fate/Grand Order","Dragon Ball Z Dokkan Battle","Star Wars: Galaxy of Heroes","Marvel Strike Force","The Battle of Polytopia","Neverness to Everness"],
+    "krillion": ["Space Impact","Monster Strike","Lily's Garden","Royal Kingdom"]
+  }
+},
+{
+  "prompt": "Name an animal with a long nose or snout",
+  "tiers": {
+    "plankton": ["Elephant","Anteater"],
+    "too clever": ["Aardvark","Pig"],
+    "schooler": ["Horse","Alligator","Crocodile","Proboscis Monkey","Swordfish","Armadillo","Wolf","Weevil"],
+    "rare": ["Tapir","Shrew","Echidna","Star-nosed Mole","Saiga Antelope","Pangolin","Elephant Seal"],
+    "deep cut": ["Elephant Shrew","Sawfish","Gharial","Borzoi","Coati"],
+    "krillion": ["Numbat","Bandicoot"]
+  }
+},
+{
+  "prompt": "Name a chemical element lighter than iron",
+  "tiers": {
+    "plankton": ["Hydrogen","Helium","Oxygen","Carbon"],
+    "too clever": ["Nitrogen","Lithium","Sodium"],
+    "schooler": ["Calcium","Magnesium","Aluminium","Neon","Silicon","Sulfur","Chlorine","Potassium","Phosphorus"],
+    "rare": ["Fluorine","Boron","Argon","Titanium","Manganese","Vanadium","Scandium"],
+    "deep cut": [],
+    "krillion": ["Beryllium","Chromium"]
+  }
+},
+{
+  "prompt": "Name a color that ends in -y",
+  "tiers": {
+    "plankton": ["Gray","Navy","Ivory","Burgundy","Cherry"],
+    "too clever": ["Ruby","Canary","Ebony","Cranberry","Mulberry","Strawberry"],
+    "schooler": ["Rosy","Peachy","Rusty","Misty","Dusty","Sandy","Pearly","Silvery","Coppery","Bronzy","Mahogany"],
+    "rare": ["Mossy","Cloudy","Pinky","Greeny","Bluey","Reddy","Minty"],
+    "deep cut": ["Ambery","Goldy"],
+    "krillion": ["Grizzly"]
+  }
+},
 ]
