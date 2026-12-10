@@ -1736,4 +1736,81 @@
     "deep cut": ["Sussex Pond Pudding","Manchester Tart","Eve's Pudding","Maids Of Honour","Clootie Dumpling","Tipsy Laird","Frumenty","Flummery","Junket","Charlotte Russe"],
     "krillion": ["Aish El Saraya","Gullac","Hertzoggie","Peppermint Crisp Tart","Sericaia","Toucinho Do Ceu","Papos De Anjo","Quarkkeulchen","Neenish Tart","Louise Cake"]
   }
+},
+{
+  "prompt": "Name a part of a fruit",
+  "tiers": {
+    "plankton": ["Peel","Seed"],
+    "too clever": ["Pit","Stem","Core","Flesh","Rind"],
+    "schooler": ["Pulp","Juice","Zest","Segment","Husk","Kernel","Navel"],
+    "rare": ["Pith","Pericarp","Calyx","Membrane"],
+    "deep cut": ["Endocarp","Mesocarp","Exocarp","Aril","Carpel"],
+    "krillion": ["Locule","Receptacle"]
+  }
+},
+{
+  "prompt": "Name something people put in a machine",
+  "tiers": {
+    "plankton": ["Clothes","Paper","Dishes","Coffee Beans","Printer Paper","Shirt","T-Shirt","Trousers","Socks","Underwear","Water"],
+    "too clever": ["Washcloth","Curtains","Fabric Softener","Mug","Cooking Utensils","Ladle","Measuring Cup","Pan","Baking Tray","Baking Dish"],
+    "schooler": ["Duvet Cover","Tablecloth","Cloth Napkins","Cloth Diaper","Bib","Cushion Cover","Stain Remover","Dishwasher Detergent","Knife","Spatula"],
+    "rare": ["Sports Uniforms","Washing Machine Cleaner","Rinse Aid","Tongs","Bottle Nipples","Refrigerator Parts","Laminating Pouches","Toothbrush Head","Quilt Fabric","Pottery Glaze"],
+    "deep cut": ["Kiln Shelf","Embroidery Stabilizer","Fusible Interfacing","Carbon Transfer Paper","Abrasive Slurry","Solder Wire","Ceramic Printing Slurry","Styrene Sheet","Nylon Powder","Induction Crucible"],
+    "krillion": ["Sublimation Paper","Milling Blank","Garnet Abrasive","Ceramic Tumbling Media","Silicon Carbide Grit","Gold Casting Grain","Casting Investment","X-Ray Film Cassette","Barcode Label Roll","Wool Batt"]
+  }
+},
+{
+  "prompt": "Name a country with an animal on its flag",
+  "tiers": {
+    "plankton": ["Mexico","Wales","Sri Lanka","Bhutan","Albania"],
+    "too clever": ["Uganda","Papua New Guinea","Ecuador","Egypt","Spain"],
+    "schooler": ["Serbia","Montenegro","Kazakhstan","Zambia","Zimbabwe","Dominica","Guatemala","Kiribati"],
+    "rare": ["Croatia","Moldova","Fiji","Andorra","Bolivia"],
+    "deep cut": ["Peru"],
+    "krillion": ["Venezuela","Paraguay"]
+  }
+},
+{
+  "prompt": "Name something people buy secondhand",
+  "tiers": {
+    "plankton": ["Clothes","Shirt","T-Shirt","Jeans","Pants","Shorts","Sweater","Jacket","Coat","Hoodie"],
+    "too clever": ["Parka","Down Jacket","Raincoat","Fleece Jacket","Wedding Dress","Bridesmaid Dress","Team Jersey","Football Shirt","Scarf","Necktie"],
+    "schooler": ["Ski Jacket","Evening Dress","Prom Dress","Waistcoat","Brooch","Ring","Costume Jewelry","Wedding Ring","Cufflinks","Rucksack"],
+    "rare": ["Tie Clip","Horse Trailer","Motorcycle Trailer","Car Radio","Alternator","Car Mirror","Child Bike Seat","Baby Bouncer","Model Train","Toy Piano","Chewing Gum"],
+    "deep cut": [],
+    "krillion": ["Film Enlarger","Network Switch","Serger","Lathe"]
+  }
+},
+{
+  "prompt": "Name something people operate without electricity",
+  "tiers": {
+    "plankton": ["Bicycle","Broom","Scissors","Hammer","Screwdriver","Yo-Yo","Shovel","Pliers","Skateboard","Shopping Cart"],
+    "too clever": ["Manual Wheelchair","Piano","Guitar","Kitchen Timer","Wind-Up Toy","Rubik's Cube","Chess Set","Marbles","Frisbee","Kite"],
+    "schooler": ["Hand Pump","Knitting Needles","Faucet","Washboard","Garage Door","Cash Register","Rubber Stamp","Spinning Top","Jigsaw Puzzle","Hula Hoop","Solar Panel"],
+    "rare": ["Treadle Sewing Machine","Floor Loom","Crochet Hook","Carpet Sweeper","Clothes Wringer","Balance Scale","Manual Label Maker","Tally Counter","Jack-in-the-Box","Dominoes"],
+    "deep cut": ["Shamisen"],
+    "krillion": ["Kick Sled","Brace and Bit","Eggbeater Drill","Pipe Bender","Tap Wrench","Arbor Press","Hand-Cranked Siren","Gravity Shower"]
+  }
+},
+{
+  "prompt": "Name something that ticks",
+  "tiers": {
+    "plankton": ["Clock","Watch","Time Bomb","Metronome","Turn Signal","Timer"],
+    "too clever": ["Stopwatch"],
+    "schooler": ["Tick-Tock the Crocodile","Gas Stove"],
+    "rare": ["Bicycle","Parking Meter","Chess Clock","Pendulum","Big Ben","Heart","Engine","Biological Clock","TNT"],
+    "deep cut": ["Radiator","Taxi Meter","Furnace","Wind-Up Toy","60 Minutes","Doomsday Clock"],
+    "krillion": ["Deathwatch Beetle","Ticker Tape"]
+  }
+},
+{
+  "prompt": "Name a country singer",
+  "tiers": {
+    "plankton": ["Johnny Cash","Dolly Parton","Willie Nelson","Garth Brooks","Reba McEntire"],
+    "too clever": ["George Strait","Shania Twain","Luke Bryan","Kenny Rogers","Carrie Underwood","Tim McGraw","Faith Hill","Blake Shelton","Toby Keith","Alan Jackson"],
+    "schooler": ["Merle Haggard","Patsy Cline","Hank Williams","Loretta Lynn","Conway Twitty","Tammy Wynette","Brad Paisley","Keith Urban","Rascal Flatts","Sugarland"],
+    "rare": ["Jimmie Allen","Ashley McBryde","Megan Moroney","Jordan Davis","Moe Bandy","Steve Wariner","Pam Tillis","Terri Clark","Lee Ann Womack","Sara Evans","Dax"],
+    "deep cut": ["Margo Price","Sturgill Simpson","Orville Peck","Colter Wall","Tenille Townes","Priscilla Block","Brittney Spencer","Shy Carter","Muscadine Bloodline","Tanner Usrey"],
+    "krillion": ["Kelsey Waldon","Jessi Alexander","Marvin Rainwater","Bomshel","Cory Morrow","Margo Smith","Jeanette Blakeney","Bobby G. Rice","Cal Smith","Billy Walker"]
+  }
 }
