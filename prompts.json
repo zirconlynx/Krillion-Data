@@ -1890,5 +1890,71 @@
     "deep cut": ["Ambery","Goldy"],
     "krillion": ["Grizzly"]
   }
+},
+  {
+  "prompt": "Name something you find in a drawer",
+  "tiers": {
+    "plankton": ["Socks","Underwear","Shirts","Papers","Pens","Keys"],
+    "too clever": ["T-Shirts","Ties","Belt","Junk","Jewelry","Money","Change","Notebooks","Gloves","Napkins"],
+    "schooler": ["Sunglasses","Watch","Comb","Brush","Hair Ties","Tissues","Batteries","Flashlight","Calculator","Receipts"],
+    "rare": ["Toothbrush","Toothpaste","Deodorant","Perfume","Lip Balm","Makeup","Nail Clippers","Tweezers","Mirror","Diary","Yen"],
+    "deep cut": ["Contact Lens Case","Lens Solution","Retainer Case","Comb Case","Sewing Pattern","Carbon Paper","Rolodex","Stationery Set","Address Labels","Postage Meter Tape"],
+    "krillion": ["Dip Pen Nib","Slide Rule","Mimeograph Stencil","Clock Key","Needle Threader","Bobbin","Thimble","Button Hook","Microcassette","Promissory Note"]
+  }
+},
+{
+  "prompt": "Name a game",
+  "tiers": {
+    "plankton": ["Monopoly","Chess","Minecraft","Fortnite","Scrabble","Call of Duty","Tag","Checkers","Uno","Poker"],
+    "too clever": ["Cluedo","Risk","Roblox","Grand Theft Auto","Tetris","Super Mario Bros.","Mario Kart","Pac-Man","The Legend of Zelda","Pokemon"],
+    "schooler": ["Go Fish","Twister","Jenga","Among Us","Blackjack","Baseball","Tennis","Catan","Charades","Sorry!","Final Fantasy XII"],
+    "rare": ["Mahjong","Gin Rummy","Hearts","Spades","Crazy Eights","Snap","War","Old Maid","Cribbage","Mouse Trap"],
+    "deep cut": ["Baccarat","Canasta","Carcassonne","Parcheesi","Kick the Can","Blind Man's Buff","Bocce","Horseshoes","Hollow Knight","Celeste"],
+    "krillion": ["Crokinole","Royal Game of Ur","Hnefatafl","Fox and Geese","Bezique","Piquet","Faro","Poohsticks","Liubo","Patolli"]
+  }
+},
+{
+  "prompt": "Name something with a bell",
+  "tiers": {
+    "plankton": ["Church","Bicycle","School","Door","Alarm Clock"],
+    "too clever": ["Ice Cream Truck","Cat Collar","Sleigh","Boxing Ring","Cow","Fire Truck","Hotel Front Desk","Clock Tower","Telephone","Bell Tower","Rudolph"],
+    "schooler": ["Santa Claus","Trolley","Train","Ship","Stock Exchange","Elizabeth Tower","Grandfather Clock","Jester","Trumpet","Trombone"],
+    "rare": ["Salvation Army","Elf","Morris Dancer","Typewriter","Slot Machine","Sheep","Shop Door","Fire Station","Taco Bell","French Horn"],
+    "deep cut": ["Pinball Machine","Camel","Goat","Buoy","Euphonium","Cornet","Flugelhorn","Oboe","Bassoon","Running Track"],
+    "krillion": ["Shinto Shrine","Falcon","Ghungroo","Pagoda"]
+  }
+},
+{
+  "prompt": "Name a word that means beautiful",
+  "tiers": {
+    "plankton": ["Pretty","Gorgeous"],
+    "too clever": ["Stunning","Lovely","Attractive"],
+    "schooler": ["Handsome","Cute","Exquisite","Elegant","Radiant","Breathtaking","Striking","Dazzling","Divine","Glamorous"],
+    "rare": ["Ravishing","Pulchritudinous"],
+    "deep cut": ["Fair","Bonny","Alluring","Sublime","Fetching"],
+    "krillion": ["Comely","Resplendent"]
+  }
+},
+{
+  "prompt": "Name a part of the school year",
+  "tiers": {
+    "plankton": ["Exams","First Day","First Day of School","Holiday","Summer","Summer Break","Winter"],
+    "too clever": ["Christmas Break","Exam Week","Finals","Graduation","Orientation","Prom","Semester","Spring Break","Thanksgiving Break","Winter Break"],
+    "schooler": ["100th Day of School","Easter Break","Fall Break","Field Day","Homecoming","Midterms","Presidents' Day","Results Day","Third Quarter","Midyear Break"],
+    "rare": ["Closing Ceremony","College Day","Dead Week","Entrance Ceremony","Halloween","J-Term","Senior Sunrise","Leaving Certificate"],
+    "deep cut": ["Founders' Day","Scholarship Exams"],
+    "krillion": ["Bein Hazmanim","Michaelmas Term"]
+  }
+},
+{
+  "prompt": "Name a fantasy film",
+  "tiers": {
+    "plankton": ["Harry Potter And The Sorcerer's Stone","The Wizard Of Oz","The Lion, The Witch And The Wardrobe","Pan's Labyrinth"],
+    "too clever": ["Labyrinth","The Princess Bride","The NeverEnding Story","Stardust","Willow","The Hobbit: An Unexpected Journey","The Dark Crystal","The Golden Compass","Excalibur","Big Fish"],
+    "schooler": ["The Hobbit: The Desolation Of Smaug","The Chronicles Of Narnia: Prince Caspian","The Chronicles Of Narnia: The Silver Chair","Alice In Wonderland","Maleficent","Cinderella","Beauty And The Beast","Aladdin","Peter Pan","Frozen"],
+    "rare": ["Eragon","The Mummy Returns","The Mummy","The Spiderwick Chronicles","Ella Enchanted","Inkheart","Bridge To Terabithia","The Secret Of Moonacre","Jumanji","Jumanji: Welcome To The Jungle"],
+    "deep cut": ["Mirai","Wolfwalkers","The Boy And The Beast","Ponyo","The Cat Returns","The Secret Of Kells","Song Of The Sea","Ernest & Celestine","The Tale Of The Princess Kaguya","The Boy And The Heron"],
+    "krillion": ["The Fantastic Adventures Of Unico","Unico In The Island Of Magic","The Sea Prince And The Fire Child","The Legend Of Sirius","Horus, Prince Of The Sun","The Magic Serpent","The Phantom Horse","The White Reindeer","The Seven Ravens","The Singing, Ringing Tree"]
+  }
 }
 ]
