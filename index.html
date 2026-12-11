@@ -12,27 +12,31 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
   <link rel="stylesheet" href="style.css" />
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
+  <nav class="top-bar" id="topBar">
+    <div class="top-bar-inner">
+      <a href="index.html" class="top-bar-brand">KRILLION PROMPTS</a>
+      <div class="top-bar-right">
+        <div id="authButtons" class="auth-buttons">
+          <a href="auth.html?mode=signup" class="auth-btn signup-btn">Sign up</a>
+          <a href="auth.html?mode=login" class="auth-btn login-btn">Log in</a>
+        </div>
+        <div id="userChip" class="user-chip hidden">
+          <img id="userAvatar" class="user-avatar" alt="" />
+          <span id="userName" class="user-name"></span>
+          <button type="button" id="signOutBtn" class="sign-out-btn" title="Sign out">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
   <main class="container">
     <header class="header-row">
       <h1>KRILLION PROMPTS</h1>
       <div class="header-right">
         <div id="promptCounter" class="prompt-counter">Available Prompts: <strong>0</strong></div>
-        <div id="authArea" class="auth-area">
-          <div id="authButtons" class="auth-buttons">
-            <a href="auth.html?mode=signup" class="auth-btn signup-btn">Sign up</a>
-            <a href="auth.html?mode=login" class="auth-btn login-btn">Log in</a>
-          </div>
-          <div id="googleBtnContainer" class="google-btn-container"></div>
-          <div id="userChip" class="user-chip hidden">
-            <img id="userAvatar" class="user-avatar" alt="" />
-            <span id="userName" class="user-name"></span>
-            <button type="button" id="signOutBtn" class="sign-out-btn" title="Sign out">Sign out</button>
-          </div>
-        </div>
       </div>
     </header>
     <p class="subtitle">Pick a rarity, type a keyword, then click any answer to copy it.</p>

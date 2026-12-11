@@ -3,7 +3,6 @@ const DATA_URL =
   "https://raw.githubusercontent.com/zirconlynx/Krillion-Data/refs/heads/main/prompts.json";
 const FUZZY_THRESHOLD = 45; 
 const TOAST_MS = 1400;
-const GOOGLE_CLIENT_ID = "774598232960-1096n72epds4817t1urq0k101obfrccr.apps.googleusercontent.com";
 const TIERS = [
   { key: "krillion",   label: "One in a Krillion (+100)" },
   { key: "deep cut",   label: "Deep Cut (+85)" },
@@ -25,7 +24,6 @@ const tierButtons = document.querySelectorAll(".tier-btn");
 const autocorrectToggle = document.getElementById("autocorrectToggle");
 const toggleLabel = document.getElementById("toggleLabel");
 const authButtons = document.getElementById("authButtons");
-const googleBtnContainer = document.getElementById("googleBtnContainer");
 const userChip = document.getElementById("userChip");
 const userAvatar = document.getElementById("userAvatar");
 const userName = document.getElementById("userName");
@@ -75,47 +73,9 @@ function loadUser() {
     return null;
   }
 }
-function decodeJwt(token) {
-  try {
-    const base64Url = token.split(".")[1];
-    const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
-    const jsonPayload = decodeURIComponent(
-      atob(base64)
-        .split("")
-        .map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
-        .join("")
-    );
-    return JSON.parse(jsonPayload);
-  } catch (e) {
-    console.error("Failed to decode JWT", e);
-    return null;
-  }
-}
-function handleCredentialResponse(response) {
-  const payload = decodeJwt(response.credential);
-  if (!payload) {
-    showToast("Sign-in failed. Could not read identity.");
-    return;
-  }
-  const user = {
-    name: payload.name || payload.given_name || "User",
-    email: payload.email || "",
-    picture: payload.picture || "",
-    sub: payload.sub,
-  };
-  if (!cookiesAllowed()) {
-    currentUser = user;
-    updateAuthUI();
-    showToast("Signed in for this session. Allow cookies to stay signed in.");
-    return;
-  }
-  saveUser(user);
-  showToast(`Welcome, ${user.name}!`);
-}
 function updateAuthUI() {
   if (currentUser) {
     if (authButtons) authButtons.classList.add("hidden");
-    googleBtnContainer.classList.add("hidden");
     userChip.classList.remove("hidden");
     userAvatar.src = currentUser.picture || "";
     userAvatar.alt = currentUser.name || "";
@@ -124,45 +84,10 @@ function updateAuthUI() {
   } else {
     userChip.classList.add("hidden");
     if (authButtons) authButtons.classList.remove("hidden");
-    googleBtnContainer.classList.remove("hidden");
   }
-}
-function initGoogleSignIn() {
-  if (!window.google || !google.accounts || !google.accounts.id) {
-    setTimeout(initGoogleSignIn, 200);
-    return;
-  }
-  if (GOOGLE_CLIENT_ID.includes("YOUR_GOOGLE_CLIENT_ID")) {
-    googleBtnContainer.innerHTML = `
-      <button type="button" class="sign-in-placeholder" title="Replace GOOGLE_CLIENT_ID in script.js">
-        Sign in with Google
-      </button>
-      <p class="client-id-hint">Set your Client ID in script.js</p>
-    `;
-    googleBtnContainer.querySelector(".sign-in-placeholder").addEventListener("click", () => {
-      showToast("Add your Google Client ID in script.js first.");
-    });
-    return;
-  }
-  google.accounts.id.initialize({
-    client_id: GOOGLE_CLIENT_ID,
-    callback: handleCredentialResponse,
-    auto_select: false,
-    cancel_on_tap_outside: true,
-  });
-  google.accounts.id.renderButton(googleBtnContainer, {
-    theme: "filled_black",
-    size: "medium",
-    text: "signin_with",
-    shape: "pill",
-    logo_alignment: "left",
-  });
 }
 function signOut() {
   clearUser();
-  if (window.google && google.accounts && google.accounts.id) {
-    google.accounts.id.disableAutoSelect();
-  }
   showToast("Signed out.");
 }
 function showCookieBannerIfNeeded() {
@@ -393,7 +318,7 @@ tierButtons.forEach(button => {
   });
 });
 searchInput.addEventListener("input", render);
-signOutBtn.addEventListener("click", signOut);
+if (signOutBtn) signOutBtn.addEventListener("click", signOut);
 cookieAccept.addEventListener("click", acceptCookies);
 cookieReject.addEventListener("click", rejectCookies);
 function showLoadError() {
@@ -409,11 +334,6 @@ function showLoadError() {
 currentUser = loadUser();
 updateAuthUI();
 showCookieBannerIfNeeded();
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initGoogleSignIn);
-} else {
-  initGoogleSignIn();
-}
 resultsDiv.innerHTML = `<p class="empty-msg">Loading prompts…</p>`;
 fetch(DATA_URL)
   .then(response => {

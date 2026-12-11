@@ -8,6 +8,7 @@
   <link rel="icon" type="image/x-icon" href="./favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
   <link rel="stylesheet" href="style.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="auth-page">
   <main class="auth-card">
@@ -116,17 +117,25 @@
       <button type="submit" class="auth-submit">Create account</button>
     </form>
 
+    <div class="auth-divider">
+      <span>or</span>
+    </div>
+
+    <div id="googleBtnContainer" class="google-btn-container auth-google"></div>
+
     <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div>
   </main>
 
   <script>
     (function () {
+      const GOOGLE_CLIENT_ID = "774598232960-1096n72epds4817t1urq0k101obfrccr.apps.googleusercontent.com";
       const loginForm = document.getElementById("loginForm");
       const signupForm = document.getElementById("signupForm");
       const tabLogin = document.getElementById("tabLogin");
       const tabSignup = document.getElementById("tabSignup");
       const message = document.getElementById("authMessage");
       const forgot = document.getElementById("forgotLink");
+      const googleBtnContainer = document.getElementById("googleBtnContainer");
 
       function showMsg(text, isError) {
         message.textContent = text;
@@ -143,19 +152,82 @@
         tabSignup.setAttribute("aria-selected", String(!isLogin));
         message.textContent = "";
         message.className = "auth-message";
-        // keep URL in sync
         const url = new URL(window.location.href);
         url.searchParams.set("mode", mode);
         history.replaceState(null, "", url);
       }
 
-      // Initial mode from query string
       const params = new URLSearchParams(window.location.search);
       const initial = params.get("mode") === "signup" ? "signup" : "login";
       setMode(initial);
 
       tabLogin.addEventListener("click", () => setMode("login"));
       tabSignup.addEventListener("click", () => setMode("signup"));
+
+      function decodeJwt(token) {
+        try {
+          const base64Url = token.split(".")[1];
+          const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+          const jsonPayload = decodeURIComponent(
+            atob(base64)
+              .split("")
+              .map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+              .join("")
+          );
+          return JSON.parse(jsonPayload);
+        } catch (e) {
+          console.error("Failed to decode JWT", e);
+          return null;
+        }
+      }
+
+      function handleCredentialResponse(response) {
+        const payload = decodeJwt(response.credential);
+        if (!payload) {
+          showMsg("Sign-in failed. Could not read identity.", true);
+          return;
+        }
+        const user = {
+          name: payload.name || payload.given_name || "User",
+          email: payload.email || "",
+          picture: payload.picture || "",
+          sub: payload.sub,
+        };
+        try {
+          localStorage.setItem("krillion_user", JSON.stringify(user));
+          showMsg("Signed in with Google. Redirecting…", false);
+          setTimeout(() => { window.location.href = "index.html"; }, 700);
+        } catch {
+          showMsg("Could not save session.", true);
+        }
+      }
+
+      function initGoogleSignIn() {
+        if (!window.google || !google.accounts || !google.accounts.id) {
+          setTimeout(initGoogleSignIn, 200);
+          return;
+        }
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleCredentialResponse,
+          auto_select: false,
+          cancel_on_tap_outside: true,
+        });
+        google.accounts.id.renderButton(googleBtnContainer, {
+          theme: "filled_black",
+          size: "large",
+          text: "signin_with",
+          shape: "pill",
+          logo_alignment: "left",
+          width: 320,
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initGoogleSignIn);
+      } else {
+        initGoogleSignIn();
+      }
 
       loginForm.addEventListener("submit", function (e) {
         e.preventDefault();
