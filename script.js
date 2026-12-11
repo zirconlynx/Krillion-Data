@@ -1,8 +1,21 @@
 "use strict";
+
 const DATA_URL =
   "https://raw.githubusercontent.com/zirconlynx/Krillion-Data/refs/heads/main/prompts.json";
 const FUZZY_THRESHOLD = 45;
 const TOAST_MS = 1400;
+const PRESENCE_KEY = "krillion_presence";
+const PRESENCE_STALE_MS = 15000;
+const PRESENCE_BEAT_MS = 4000;
+const SESSION_ID = (() => {
+  let id = sessionStorage.getItem("krillion_sid");
+  if (!id) {
+    id = "s_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    sessionStorage.setItem("krillion_sid", id);
+  }
+  return id;
+})();
+
 const TIERS = [
   { key: "krillion",   label: "One in a Krillion (+100)" },
   { key: "deep cut",   label: "Deep Cut (+85)" },
@@ -11,10 +24,19 @@ const TIERS = [
   { key: "too clever", label: "Too Clever (+15)" },
   { key: "plankton",   label: "Plankton (+10)" },
 ];
+
+const PRESENCE_MODES = [
+  { id: "active", label: "Active", title: "Active users" },
+  { id: "signed", label: "Signed in", title: "Signed-in users" },
+  { id: "active_signed", label: "Active signed in", title: "Active signed-in users" },
+];
+
 let prompts = [];
 let selectedTier = "krillion";
 let autocorrectEnabled = true;
 let currentUser = null;
+let presenceModeIndex = 0;
+let presenceChannel = null;
 
 const searchInput = document.getElementById("searchInput");
 const resultsDiv = document.getElementById("results");
@@ -36,7 +58,15 @@ const signOutBtn = document.getElementById("signOutBtn");
 const cookieBanner = document.getElementById("cookieBanner");
 const cookieAccept = document.getElementById("cookieAccept");
 const cookieReject = document.getElementById("cookieReject");
+const liveClock = document.getElementById("liveClock");
+const presenceBtn = document.getElementById("presenceBtn");
+const presenceLabel = document.getElementById("presenceLabel");
+const presencePanel = document.getElementById("presencePanel");
+const presencePanelTitle = document.getElementById("presencePanelTitle");
+const presenceList = document.getElementById("presenceList");
+const presenceWidget = document.getElementById("presenceWidget");
 
+/* ---------- cookies / auth ---------- */
 function setCookie(name, value, days = 30) {
   const expires = new Date(Date.now() + days * 864e5).toUTCString();
   document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
@@ -56,10 +86,9 @@ function saveUser(user) {
   currentUser = user;
   const payload = JSON.stringify(user);
   localStorage.setItem("krillion_user", payload);
-  if (cookiesAllowed()) {
-    setCookie("krillion_user", payload, 30);
-  }
+  if (cookiesAllowed()) setCookie("krillion_user", payload, 30);
   updateAuthUI();
+  beatPresence();
 }
 
 function clearUser() {
@@ -69,13 +98,12 @@ function clearUser() {
   deleteCookie("krillion_user");
   closeUserMenu();
   updateAuthUI();
+  beatPresence();
 }
 
 function loadUser() {
   let raw = localStorage.getItem("krillion_user");
-  if (!raw && cookiesAllowed()) {
-    raw = getCookie("krillion_user");
-  }
+  if (!raw && cookiesAllowed()) raw = getCookie("krillion_user");
   if (!raw) return null;
   try {
     return JSON.parse(raw);
@@ -112,39 +140,31 @@ function openUserMenu() {
   userMenuBtn.setAttribute("aria-expanded", "true");
   userMenuBtn.classList.add("open");
 }
-
 function closeUserMenu() {
   if (!userDropdown || !userMenuBtn) return;
   userDropdown.classList.add("hidden");
   userMenuBtn.setAttribute("aria-expanded", "false");
   userMenuBtn.classList.remove("open");
 }
-
 function toggleUserMenu() {
   if (!userDropdown) return;
   if (userDropdown.classList.contains("hidden")) openUserMenu();
   else closeUserMenu();
 }
-
 function signOut() {
   clearUser();
   showToast("Signed out.");
 }
 
 function showCookieBannerIfNeeded() {
-  const decision = getCookie("krillion_cookies");
-  if (!decision) {
-    cookieBanner.classList.remove("hidden");
-  }
+  if (!getCookie("krillion_cookies")) cookieBanner.classList.remove("hidden");
 }
-
 function acceptCookies() {
   setCookie("krillion_cookies", "accepted", 365);
   cookieBanner.classList.add("hidden");
   if (currentUser) saveUser(currentUser);
   showToast("Cookies allowed. Preferences will be remembered.");
 }
-
 function rejectCookies() {
   setCookie("krillion_cookies", "rejected", 365);
   cookieBanner.classList.add("hidden");
@@ -156,6 +176,162 @@ function rejectCookies() {
   showToast("Cookies rejected. Sign-in will only last this session.");
 }
 
+/* ---------- live clock ---------- */
+function updateClock() {
+  if (!liveClock) return;
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const ss = String(now.getSeconds()).padStart(2, "0");
+  liveClock.textContent = `${hh}:${mm}:${ss}`;
+}
+
+/* ---------- presence (local / multi-tab) ---------- */
+function readPresenceMap() {
+  try {
+    const raw = localStorage.getItem(PRESENCE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writePresenceMap(map) {
+  try {
+    localStorage.setItem(PRESENCE_KEY, JSON.stringify(map));
+  } catch {
+    /* ignore quota */
+  }
+}
+
+function prunePresence(map) {
+  const now = Date.now();
+  const next = {};
+  for (const [id, entry] of Object.entries(map)) {
+    if (entry && now - entry.ts < PRESENCE_STALE_MS) next[id] = entry;
+  }
+  return next;
+}
+
+function beatPresence() {
+  const map = prunePresence(readPresenceMap());
+  const name = currentUser
+    ? currentUser.name || currentUser.email || "User"
+    : "Guest";
+  map[SESSION_ID] = {
+    id: SESSION_ID,
+    name,
+    signedIn: Boolean(currentUser),
+    email: currentUser ? currentUser.email || "" : "",
+    ts: Date.now(),
+  };
+  writePresenceMap(map);
+  if (presenceChannel) {
+    try {
+      presenceChannel.postMessage({ type: "beat", entry: map[SESSION_ID] });
+    } catch {
+      /* ignore */
+    }
+  }
+  renderPresence();
+}
+
+function removeSelfPresence() {
+  const map = readPresenceMap();
+  delete map[SESSION_ID];
+  writePresenceMap(map);
+  if (presenceChannel) {
+    try {
+      presenceChannel.postMessage({ type: "leave", id: SESSION_ID });
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
+function getPresenceEntries() {
+  return Object.values(prunePresence(readPresenceMap()));
+}
+
+function filteredPresence() {
+  const mode = PRESENCE_MODES[presenceModeIndex].id;
+  const all = getPresenceEntries();
+  if (mode === "signed") return all.filter(e => e.signedIn);
+  if (mode === "active_signed") return all.filter(e => e.signedIn);
+  return all; // active (everyone with a recent heartbeat)
+}
+
+function renderPresence() {
+  const mode = PRESENCE_MODES[presenceModeIndex];
+  const list = filteredPresence();
+  if (presenceLabel) {
+    presenceLabel.textContent = `${mode.label}: ${list.length}`;
+  }
+  if (presencePanelTitle) {
+    presencePanelTitle.textContent = mode.title;
+  }
+  if (presenceList) {
+    if (!list.length) {
+      presenceList.innerHTML = `<li class="presence-empty">No one here yet</li>`;
+    } else {
+      presenceList.innerHTML = list
+        .map(e => {
+          const badge = e.signedIn ? "signed in" : "guest";
+          const self = e.id === SESSION_ID ? " (you)" : "";
+          return `<li class="presence-item">
+            <span class="presence-item-name">${escapeHtml(e.name)}${self}</span>
+            <span class="presence-item-badge">${badge}</span>
+          </li>`;
+        })
+        .join("");
+    }
+  }
+}
+
+function cyclePresenceMode() {
+  presenceModeIndex = (presenceModeIndex + 1) % PRESENCE_MODES.length;
+  renderPresence();
+  if (presencePanel) presencePanel.classList.remove("hidden");
+}
+
+function togglePresencePanel() {
+  if (!presencePanel) return;
+  presencePanel.classList.toggle("hidden");
+}
+
+function initPresence() {
+  try {
+    presenceChannel = new BroadcastChannel("krillion_presence");
+    presenceChannel.onmessage = () => {
+      renderPresence();
+    };
+  } catch {
+    presenceChannel = null;
+  }
+
+  beatPresence();
+  setInterval(beatPresence, PRESENCE_BEAT_MS);
+
+  window.addEventListener("beforeunload", removeSelfPresence);
+  window.addEventListener("storage", event => {
+    if (event.key === PRESENCE_KEY) renderPresence();
+  });
+
+  if (presenceBtn) {
+    presenceBtn.addEventListener("click", event => {
+      event.stopPropagation();
+      cyclePresenceMode();
+    });
+  }
+
+  document.addEventListener("click", event => {
+    if (presenceWidget && !presenceWidget.contains(event.target)) {
+      if (presencePanel) presencePanel.classList.add("hidden");
+    }
+  });
+}
+
+/* ---------- search / render ---------- */
 function escapeHtml(text) {
   const el = document.createElement("div");
   el.textContent = text;
@@ -376,7 +552,6 @@ tierButtons.forEach(button => {
 
 searchInput.addEventListener("input", render);
 
-/* User menu */
 if (userMenuBtn) {
   userMenuBtn.addEventListener("click", event => {
     event.stopPropagation();
@@ -390,24 +565,20 @@ if (userDropdown) {
     if (!item) return;
     const action = item.dataset.action;
     closeUserMenu();
-    if (action === "signout") {
-      signOut();
-    } else if (action === "settings") {
-      showToast("Settings coming soon.");
-    } else if (action === "help") {
-      showToast("Help coming soon.");
-    }
+    if (action === "signout") signOut();
+    else if (action === "settings") showToast("Settings coming soon.");
+    else if (action === "help") showToast("Help coming soon.");
   });
 }
 
 document.addEventListener("click", event => {
-  if (userMenu && !userMenu.contains(event.target)) {
-    closeUserMenu();
-  }
+  if (userMenu && !userMenu.contains(event.target)) closeUserMenu();
 });
-
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeUserMenu();
+  if (event.key === "Escape") {
+    closeUserMenu();
+    if (presencePanel) presencePanel.classList.add("hidden");
+  }
 });
 
 cookieAccept.addEventListener("click", acceptCookies);
@@ -424,9 +595,13 @@ function showLoadError() {
     </div>`;
 }
 
+/* boot */
 currentUser = loadUser();
 updateAuthUI();
 showCookieBannerIfNeeded();
+updateClock();
+setInterval(updateClock, 1000);
+initPresence();
 
 resultsDiv.innerHTML = `<p class="empty-msg">Loading prompts…</p>`;
 fetch(DATA_URL)

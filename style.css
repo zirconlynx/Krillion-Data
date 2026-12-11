@@ -63,8 +63,6 @@ button {
 
 .top-bar-inner {
   width: 100%;
-  max-width: none;
-  margin: 0;
   height: 100%;
   padding: 0 20px;
   display: flex;
@@ -73,26 +71,168 @@ button {
   gap: 16px;
 }
 
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
 .top-bar-brand {
   color: var(--krillion);
   font-size: 0.95rem;
   font-weight: bold;
   letter-spacing: 1px;
   white-space: nowrap;
+}
+
+.live-clock {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
   flex-shrink: 0;
+}
+
+/* Presence widget */
+.presence-widget {
+  position: relative;
+}
+
+.presence-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.presence-btn:hover {
+  border-color: var(--clever);
+  background: var(--card-raised);
+}
+
+.presence-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--schooler);
+  box-shadow: 0 0 0 3px rgba(63, 185, 80, 0.2);
+  flex-shrink: 0;
+}
+
+.presence-label {
+  color: var(--text);
+}
+
+.presence-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  max-width: 280px;
+  padding: 10px;
+  background: #131922;
+  border: 1px solid #232d3b;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  z-index: 400;
+}
+
+.presence-panel-title {
+  padding: 2px 6px 8px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--krillion);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.presence-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.presence-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 6px;
+  border-radius: 6px;
+}
+
+.presence-item:hover {
+  background: var(--card-raised);
+}
+
+.presence-item-name {
+  font-size: 0.85rem;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.presence-item-badge {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.presence-empty {
+  padding: 10px 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.presence-panel-hint {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-align: center;
 }
 
 .auth-buttons {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: auto;
   flex-shrink: 0;
 }
 
 .auth-buttons.hidden,
 .user-menu.hidden,
 .user-dropdown.hidden,
+.presence-panel.hidden,
 .cookie-banner.hidden,
 .auth-form.hidden {
   display: none !important;
@@ -139,10 +279,9 @@ button {
   border-color: #f0c75a;
 }
 
-/* ===== User menu (signed in) ===== */
+/* ===== User menu ===== */
 .user-menu {
   position: relative;
-  margin-left: auto;
   flex-shrink: 0;
 }
 
@@ -239,7 +378,6 @@ button {
   margin: 0;
   padding: 10px 12px;
   background: transparent;
-  background-color: transparent;
   border: none;
   border-radius: 8px;
   color: #e6edf3;
@@ -257,7 +395,6 @@ button {
 
 .user-dropdown-item:hover {
   background: #1b232e;
-  background-color: #1b232e;
   color: #e6edf3;
 }
 
@@ -268,7 +405,6 @@ button {
 .user-dropdown-item.danger:hover {
   color: #f85149;
   background: #1b232e;
-  background-color: #1b232e;
 }
 
 .dropdown-icon {
@@ -857,22 +993,32 @@ body.auth-page {
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .top-bar-inner {
     padding: 0 12px;
+    gap: 8px;
   }
 
   .top-bar-brand {
-    font-size: 0.8rem;
-  }
-
-  .auth-btn {
-    padding: 6px 12px;
     font-size: 0.75rem;
   }
 
+  .live-clock {
+    font-size: 0.75rem;
+    padding: 3px 6px;
+  }
+
+  .presence-label {
+    font-size: 0.75rem;
+  }
+
+  .auth-btn {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+  }
+
   .user-name {
-    max-width: 80px;
+    max-width: 70px;
   }
 
   .header-row {
