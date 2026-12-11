@@ -3284,5 +3284,157 @@
     "deep cut": ["Pequot War","Angolan Civil War","Tigray War","Libyan civil war","Sino-Vietnamese War","Chaco War","War of the Pacific","War of the Triple Alliance","Nine Years' War","Italian Wars"],
     "krillion": ["Toledo War","Aroostook War","Honey War","Kettle War","Wars of the Diadochi","War of the Polish Succession","War of the Bavarian Succession","War of Devolution","Cristero War","Thousand Days' War"]
     }
+  },
+  {
+    "prompt": "Name a job that works with animals",
+    "tiers": {
+    "plankton": ["Veterinarian","Farmer","Zookeeper","Animal Trainer","Dog Walker"],
+    "too clever": ["Pet Groomer","Vet Tech","Rancher","Shepherd","Horse Trainer","Animal Shelter Worker","Kennel Worker","Dog Trainer","Fisherman","Wildlife Rehabilitator"],
+    "schooler": ["Animal Control Officer","Animal Behaviorist","Livestock Farmer","Dairy Farmer","Poultry Farmer","Equine Trainer","Horse Groom","Herdsman","Animal Breeder","Fish Farmer","Zoologist"],
+    "rare": ["Beekeeper","Rabbit Breeder","Horse Breeder","Dog Breeder","Cat Breeder","Animal Nutritionist","Animal Keeper","Exotic Animal Handler","Reptile Handler","Herpetologist"],
+    "deep cut": ["Animal Pathologist","Avian Veterinarian","Large Animal Veterinarian","Exotic Animal Veterinarian","Aquatic Veterinarian","Laboratory Animal Veterinarian","Zoo Veterinarian","Animal Welfare Inspector","Horse Therapist","Animal Chiropractor"],
+    "krillion": ["Apiarist","Camel Handler","Chinchilla Breeder","Silkworm Farmer","Snail Farmer","Slug Researcher","Conservation Detection Dog Handler","Rabbit Show Judge","Pigeon Trainer","Tarantula Keeper"]
+    }
+  },
+  {
+    "prompt": "Name a sport played on wheels",
+    "tiers": {
+    "plankton": ["Roller Derby","Skateboarding","Cycling","Roller Skating"],
+    "too clever": ["BMX"],
+    "schooler": ["Inline Hockey","Wheelchair Basketball","Formula One","NASCAR","Motocross","Mountain Biking","Drag Racing","Kart Racing"],
+    "rare": ["Wheelchair Rugby","Track Cycling","Longboarding","Freestyle Scootering","Wheelchair Tennis","Cycle Ball","Rallying"],
+    "deep cut": ["Rink Hockey","Cyclo-Cross","Street Luge"],
+    "krillion": ["Bicycle Polo","Land Sailing"]
+    }
+  },
+  {
+    "prompt": "Name a video game from the 2010s",
+    "tiers": {
+    "plankton": ["Minecraft","Fortnite","Grand Theft Auto V","The Legend of Zelda: Breath of the Wild","Red Dead Redemption 2","The Elder Scrolls V: Skyrim","Among Us","Pokémon Go","The Last of Us","Overwatch"],
+    "too clever": ["Candy Crush Saga","Call of Duty: Black Ops","Call of Duty: Black Ops II","Call of Duty: Modern Warfare 3","Super Mario Odyssey","Mario Kart 8","Super Smash Bros. Ultimate","Red Dead Redemption","Apex Legends","PUBG: Battlegrounds"],
+    "schooler": ["Call of Duty: Modern Warfare","Call of Duty: Ghosts","Call of Duty: Black Ops III","Call of Duty: Black Ops 4","God of War","Fallout 4","Destiny","Destiny 2","Subway Surfers","Temple Run"],
+    "rare": ["Star Wars Battlefront II","Cities: Skylines","Final Fantasy XV","Super Mario Party","Kirby's Epic Yarn","Donkey Kong Country Returns","Fire Emblem: Three Houses","Fire Emblem Awakening","The Legend of Zelda: Skyward Sword","Far Cry 5"],
+    "deep cut": ["The Legend of Zelda: A Link Between Worlds","Xenoblade Chronicles","Slime Rancher","Wolfenstein: The New Order","Hay Day","Animal Crossing: Pocket Camp","The Stanley Parable","World End Syndrome"],
+    "krillion": ["Kid Icarus: Uprising","Baba Is You","Return of the Obra Dinn","What Remains of Edith Finch","Gone Home","Fez","Into the Breach","FTL: Faster Than Light","Spec Ops: The Line","Hi no Kuni: Wrath of the White Witch"]
+    }
+  },
+  {
+    "prompt": "Name an insect that bites",
+    "tiers": {
+    "plankton": ["Mosquito","Ant","Flea","Bed Bug","Fly"],
+    "too clever": ["Horsefly","Blackfly","Deerfly","Sand Fly","Louse","Fire Ant","Stable Fly","Tsetse Fly","Kissing Bug","Cockroach","Ladybug"],
+    "schooler": ["Biting Midge","Yellow Fly","Giant Water Bug","Earwig","Thrips","Termite","Crane Fly","Anopheles","Aedes","Culex"],
+    "rare": ["Northern House Mosquito","African Malaria Mosquito","Anopheles Stephensi","Anopheles Funestus","Anopheles Quadriculatus","Culex Quinquefasciatus","Aedes Vexans","Aedes Japonicus","Aedes Australis","Aedes Polynesiensis"],
+    "deep cut": ["Anopheles Arabiensis","Anopheles Coluzzii","Anopheles Dirus","Anopheles Farauti","Anopheles Kesseyi","Aedes Caspius","Aedes Scutellaris","Aedes Fluviatilis","Aedes Sticticus","Aedes Communis"],
+    "krillion": ["Anopheles Nili","Mansonia Indiana","Coquillettidia Perturbans","Tabanus Sudeticus","Lutzomyia Youngi","Pthirus Gorillae","Haematopinus Asini","Bovicola Bovis","Tunga Trinervitella"]
+    }
+  },
+  {
+    "prompt": "Name a job at a hospital",
+    "tiers": {
+    "plankton": ["Doctor","Nurse","Surgeon","Receptionist","Janitor"],
+    "too clever": ["Paramedic","Pharmacist","Technician","Orderly","Therapist","Anesthesiologist","Radiologist","Laboratory Technician","Midwife","Medical Assistant"],
+    "schooler": ["Resident Doctor","Attending Physician","Specialist","Intern","Nurse Practitioner","Registered Nurse","Licensed Practical Nurse","CNA","Respiratory Therapist","Physical Therapist","Cardiac Surgeon"],
+    "rare": ["Hospital Porter","Ward Clerk","Unit Secretary","Medical Transcriptionist","Respiratory Care Practitioner","Dialysis Nurse","Dialysis Technician","EKG Technician","Scrub Nurse","Anesthesia Technician"],
+    "deep cut": ["Pathology Resident","Family Medicine Resident","Chief Medical Officer","Nurse Anesthetist","Surgical First Assistant","Operating Room Nurse","Telemetry Nurse","Float Nurse","Nursery Nurse","Psychiatric Nurse"],
+    "krillion": ["Hyperbaric Technician","Polysomnographic Technologist","Medical Illustrator","Organ Procurement Coordinator","Clinical Pharmacokineticist","Child Life Specialist","Clinical Ethicist","Cytotechnologist","Histotechnologist","Dead House Attendant"]
+    }
+  },
+  {
+    "prompt": "Name something people glue back together",
+    "tiers": {
+    "plankton": ["Plate","Mug","Vase","Book","Coffee Mug","Jigsaw Puzzle"],
+    "too clever": ["Cup","Toy","Shoe","Chair","Toy Car","Ceramic Pot","Porcelain Plate","Teacup","Teapot","Ceramic Bowl","Love"],
+    "schooler": ["Picture Frame","Dinner Plate","Saucer","Tea Cup","Ceramic Mug","Mug Handle","Cup Handle","Soup Bowl","Serving Dish","Serving Plate"],
+    "rare": ["Dinnerware","Teapot Lid","China Tea Set","Cake Stand","Stoneware Dish","Stoneware Bowl","Butter Dish","Butter Dish Lid","Gravy Boat","Sugar Bowl Lid"],
+    "deep cut": ["Salt Cellar","Headphone Hinge"],
+    "krillion": ["Tureen Lid","Ukulele Neck","Violin Seam","Mandolin Bridge","Accordion Key","Luggage Lining"]
+    }
+  },
+  {
+    "prompt": "Name a word that means smart",
+    "tiers": {
+    "plankton": ["Intelligent","Clever","Bright","Brilliant","Sharp","Wise","Genius","Brainy"],
+    "too clever": ["Shrewd","Savvy","Witty","Knowledgeable","Intellectual","Gifted","Cunning","Crafty","Sensible","Enlightened"],
+    "schooler": ["Astute","Quick","Quick-Witted","Learned","Erudite","Sly","Perceptive","Insightful","Discerning","Sage"],
+    "rare": ["Canny","Judicious","Penetrating","Incisive","Sapient","Sussed","Whip-Smart","Nimble-Minded","Level-Headed","Sagacious"]
+    }
+  },
+  {
+    "prompt": "Name something you find in a school locker",
+    "tiers": {
+    "plankton": ["Books","Backpack","Notebook","Binder","Textbook"],
+    "too clever": ["Lunchbox","Jacket","Gym Clothes","Pencil Case","Water Bottle","Calculator","Homework","Deodorant","Scarf","Umbrella"],
+    "schooler": ["Pens","Pencils","Highlighters","Folders","Loose Papers","Lunch","Sneakers","PE Uniform","Sticky Notes","Markers"],
+    "rare": ["Phone Charger","Sunglasses","Mirror","Photo","Comb","Brush","Cosmetics","Shoe Polish","Band-Aids","Pain Reliever","Dead Body"],
+    "deep cut": ["Ballet Shoes","Sewing Kit","Tool Kit","Guitar Pick","Metronome","Mouthguard","Inhaler","EpiPen","Coin Pouch","Note From Friend"],
+    "krillion": ["Mini Sewing Machine","Morse Code Cheat Sheet","Microfilm Reel","Walkman","Cassette Tape","Slide Rule","Embroidery Floss","Crochet Hook","Origami Crane","Pocket Constitution"]
+    }
+  },
+  {
+    "prompt": "Name a herb or spice",
+    "tiers": {
+    "plankton": ["Basil","Oregano","Thyme","Rosemary","Parsley","Cinnamon","Pepper","Paprika","Salt"],
+    "too clever": ["Cumin","Nutmeg","Ginger","Turmeric","Cayenne","Garlic","Dill","Sage","Cilantro","Cloves"],
+    "schooler": ["Saffron","Cardamom","Allspice","Vanilla","Bay Leaf","Fennel","Chives","Tarragon","Marjoram","Mustard Seed"],
+    "rare": ["Curry Leaf","Pink Peppercorn","Licorice Root","Catnip","Ginseng","Thai Basil","Holy Basil","Cassia","Five Spice"],
+    "deep cut": ["Lemon Balm","Lemon Verbena","Makrut Lime Leaf","Asafoetida","Nigella","Sorrel","Lovage","Savory","Epazote","Shiso"],
+    "krillion": ["Borage","Amchur","Cubeb","Long Pepper","Culantro","Hyssop","Rue","Kokum","Anardana"]
+    }
+  },
+  {
+    "prompt": "Name a seed people eat",
+    "tiers": {
+    "plankton": ["Sunflower Seed","Pumpkin Seed","Sesame Seed","Chia Seed","Flaxseed","Poppy Seed"],
+    "too clever": ["Hemp Seed","Pomegranate Seed","Quinoa","Peanut","Almond","Pine Nut","Mustard Seed","Watermelon Seed","Cumin Seed","Fennel Seed"],
+    "schooler": ["Cashew","Pistachio","Walnut","Pea","Lentil","Chickpea","Soybean","Wheat","Oat","Barley","Apricot"],
+    "rare": ["Fenugreek","Nigella Seed","Amaranth","Sorghum","Lotus Seed","Basil Seed","Jackfruit Seed","Papaya Seed","Passion Fruit Seed","Cantaloupe Seed"],
+    "deep cut": ["Egusi","Ajwain","Pigeon Pea","Grains of Paradise","Makhana","Ginkgo Nut","Perilla Seed","Safflower Seed","Kola Nut","Breadnut"],
+    "krillion": ["Sacha Inchi","Mahlab","Kaniwa","Tonka Bean","Water Caltrop","Bambara Groundnut","Ogbono","Pitseed Goosefoot","Bunya Nut","Moth Bean"]
+    }
+  },
+  {
+    "prompt": "Name a snack made from corn",
+    "tiers": {
+    "plankton": ["Popcorn","Tortilla Chips","Corn Chips","Corn Nuts","Polenta Fries","Popped Maize","Candy Corn"],
+    "too clever": ["Chex Mix","Fritos","Doritos","Takis","Corn on the Cob","Nachos","Cheetos","Arepas","Puffed Corn","Hominy"],
+    "schooler": ["Tamales","Elote","Esquites","Popped Corn","Cornbread","Corn Tortillas","Tortilla Chips and Salsa","Mexican Street Corn","Kettle Corn","Corn Puffs"],
+    "rare": ["Sopaipilla","Choclo","Cachapas","Cornbread Dressing","Farofa","Masa Harina Tortillas","Atole","Pozole","Chivda","Namaliga"],
+    "deep cut": ["Cornmeal Bananas","Cornmeal Porridge","Jiffy Corn Muffins","Indian Pudding","Mealie Bread","Mealie Pap","Uji Wa Mahindi","Koki Corn","Namalyga Chips","Nixtamal Tamales"],
+    "krillion": ["Makai Pori","Pamonha","Humita","Chipa Guazu","Piki Bread","Zacahuil","Tamalito de Elote"]
+    }
+  },
+  {
+    "prompt": "Name a famous person who is bald",
+    "tiers": {
+    "plankton": ["Dwayne Johnson","Vin Diesel","Jason Statham","Bruce Willis","Samuel L. Jackson","Patrick Stewart","Jeff Bezos","Michael Jordan","Pitbull"],
+    "too clever": ["Stanley Tucci","Stone Cold Steve Austin","Shaquille O'Neal","Dr. Phil","Howie Mandel","Terry Crews","Mahatma Gandhi","Joe Rogan","Andrew Tate","Zinedine Zidane"],
+    "schooler": ["Ben Kingsley","Woody Harrelson","Mark Strong","John Malkovich","Ed Harris","J. K. Simmons","Tyrese Gibson","Common","LL Cool J","Moby"],
+    "rare": ["Vladimir Putin","Julius Caesar","William Shakespeare","Benjamin Franklin","Socrates","Aleister Crowley","Thich Nhat Hanh","Fabien Barthez","Roberto Carlos","Alan Shearer"],
+    "deep cut": ["Manu Ginóbili","Esteban Cambiasso","Luciano Spalletti","Brad Friedel","Marco Pantani","Bas Rutten","Matt Hasselbeck","Peter Garrett","Paul Shaffer"],
+    "krillion": ["Ludovico Einaudi","Duncan Goodhew","Jon Polito","Stephen Tobolowsky","Seth Godin","Northernlion","Jackie Coogan","Ivan Ljubičić","Stewart Cink","Attilio Lombardo"]
+    }
+  },
+  {
+    "prompt": "Name a teen drama",
+    "tiers": {
+    "plankton": ["Riverdale","Gossip Girl","Euphoria","13 Reasons Why","The O.C.","One Tree Hill","Pretty Little Liars","Dawson's Creek","Beverly Hills, 90210","Outer Banks"],
+    "too clever": ["Skins","Elite","Sex Education","Teen Wolf","Glee","Heartstopper","Never Have I Ever","The Summer I Turned Pretty","Ginny & Georgia","Friday Night Lights"],
+    "schooler": ["Smallville","Hollyoaks","Waterloo Road","Shadowhunters","Switched at Birth","The Fosters","Party of Five","Everwood","Roswell","Chilling Adventures of Sabrina","Oshi no Ko"],
+    "rare": ["Trinkets","Grand Army","Panic","Tiny Pretty Things","We Are Who We Are","Geek Girl","Ackley Bridge","Byker Grove","Twisted","Joan of Arcadia"],
+    "deep cut": ["Generation","Baby","South of Nowhere","Life as We Know It","Star-Crossed","Ravenswood","Jane by Design","Hidden Palms","Summerland","Instant Star"],
+    "krillion": ["Young Americans","Swans Crossing","Edgemont","The Best Years","Fifteen","Palmetto Pointe","Beyond the Break","Falcon Beach","Wildfire","Britannia High"]
+    }
+  },
+  {
+    "prompt": "Name a horror TV show",
+    "tiers": {
+    "plankton": ["The Walking Dead","American Horror Story","Stranger Things","Supernatural","The Haunting of Hill House","The Last of Us","Goosebumps","Buffy the Vampire Slayer"],
+    "too clever": ["The Twilight Zone","The X-Files","Penny Dreadful","Bates Motel","Hannibal","Scream","Scream Queens","The Vampire Diaries","True Blood","Tales from the Crypt"],
+    "schooler": ["Chilling Adventures of Sabrina","Lovecraft Country","Castle Rock","The Strain","Ash vs Evil Dead","From","Yellowjackets","Twin Peaks","All of Us Are Dead","Sweet Home"],
+    "rare": ["Channel Zero","Outcast","Slasher","Harper's Island","Dead Set","In the Flesh","The Terror","Archive 81","Brand New Cherry Flavor","Masters of Horror"],
+    "deep cut": ["Requiem","Fear Itself","Two Sentence Horror Stories","50 States of Fright","The Walking Dead: World Beyond","Another","Higurashi When They Cry","The Hunger","Poltergeist: The Legacy","Werewolf"],
+    "krillion": ["Urban Gothic","Apparitions","The Secret of Crickley Hall","The Fades","Ultraviolet","Dante's Cove","Beasts","Nightmare Cafe","Journey to the Unknown","Great Ghost Tales"]
+    }
   }
 ]
