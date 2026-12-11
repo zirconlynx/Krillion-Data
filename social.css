@@ -76,6 +76,7 @@
   color: #e6edf3;
   font-size: 0.82rem;
   font-family: inherit;
+  box-sizing: border-box;
 }
 
 .friends-search:focus {
@@ -156,6 +157,28 @@
 
 .presence-item-clickable:hover {
   outline: 1px solid #2ec4b6;
+}
+
+.presence-search {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  background: #0b0f14;
+  border: 1px solid #232d3b;
+  border-radius: 8px;
+  color: #e6edf3;
+  font-size: 0.82rem;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.presence-search:focus {
+  outline: none;
+  border-color: #e3b341;
+}
+
+.presence-search::placeholder {
+  color: #5a6575;
 }
 
 .profile-card {
