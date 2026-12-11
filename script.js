@@ -3,13 +3,15 @@
 const DATA_URL =
   "https://raw.githubusercontent.com/zirconlynx/Krillion-Data/refs/heads/main/prompts.json";
 const FUZZY_THRESHOLD = 45;
-const TOAST_MS = 1400;
-
+const COOKIE_KEY = "krillion_cookies";
+const USER_KEY = "krillion_user";
+const PRESENCE_KEY = "krillion_presence";
+const PRESENCE_CHANNEL = "krillion_presence_channel";
+const PRESENCE_TTL_MS = 45000;
+const PRESENCE_BEAT_MS = 8000;
+const PRESENCE_POLL_MS = 4000;
 const FIREBASE_DB_URL = "https://project-f51d8-default-rtdb.firebaseio.com";
-const PRESENCE_PATH = "presence";
-const PRESENCE_STALE_MS = 20000;
-const PRESENCE_BEAT_MS = 4000;
-const PRESENCE_POLL_MS = 5000;
+const FIREBASE_PRESENCE_PATH = "presence";
 
 const SESSION_ID = (() => {
   let id = sessionStorage.getItem("krillion_sid");
@@ -20,29 +22,17 @@ const SESSION_ID = (() => {
   return id;
 })();
 
-const TIERS = [
-  { key: "krillion",   label: "One in a Krillion (+100)" },
-  { key: "deep cut",   label: "Deep Cut (+85)" },
-  { key: "rare",       label: "Rare (+60)" },
-  { key: "schooler",   label: "Schooler (+30)" },
-  { key: "too clever", label: "Too Clever (+15)" },
-  { key: "plankton",   label: "Plankton (+10)" },
-];
-
-let prompts = [];
-let selectedTier = "krillion";
-let autocorrectEnabled = true;
-let currentUser = null;
-let presenceCache = {};
-
 const searchInput = document.getElementById("searchInput");
-const resultsDiv = document.getElementById("results");
-const bannerDiv = document.getElementById("autocorrectBanner");
-const counterDiv = document.getElementById("promptCounter");
-const toastDiv = document.getElementById("toast");
-const tierButtons = document.querySelectorAll(".tier-btn");
+const resultsEl = document.getElementById("results");
+const promptCounter = document.getElementById("promptCounter");
 const autocorrectToggle = document.getElementById("autocorrectToggle");
 const toggleLabel = document.getElementById("toggleLabel");
+const autocorrectBanner = document.getElementById("autocorrectBanner");
+const tierBar = document.getElementById("tierBar");
+const toast = document.getElementById("toast");
+const cookieBanner = document.getElementById("cookieBanner");
+const cookieAccept = document.getElementById("cookieAccept");
+const cookieReject = document.getElementById("cookieReject");
 const authButtons = document.getElementById("authButtons");
 const userMenu = document.getElementById("userMenu");
 const userMenuBtn = document.getElementById("userMenuBtn");
@@ -51,86 +41,64 @@ const userAvatar = document.getElementById("userAvatar");
 const userName = document.getElementById("userName");
 const dropdownName = document.getElementById("dropdownName");
 const dropdownEmail = document.getElementById("dropdownEmail");
-const cookieBanner = document.getElementById("cookieBanner");
-const cookieAccept = document.getElementById("cookieAccept");
-const cookieReject = document.getElementById("cookieReject");
 const liveClock = document.getElementById("liveClock");
 const presenceBtn = document.getElementById("presenceBtn");
 const presenceLabel = document.getElementById("presenceLabel");
 const presencePanel = document.getElementById("presencePanel");
 const presencePanelTitle = document.getElementById("presencePanelTitle");
 const presenceList = document.getElementById("presenceList");
-const presenceWidget = document.getElementById("presenceWidget");
+const presenceSearch = document.getElementById("presenceSearch");
 
-function setCookie(name, value, days = 30) {
-  const expires = new Date(Date.now() + days * 864e5).toUTCString();
-  document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
-}
-function getCookie(name) {
-  const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
-  return match ? decodeURIComponent(match[2]) : null;
-}
-function deleteCookie(name) {
-  document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
-}
-function cookiesAllowed() {
-  return getCookie("krillion_cookies") === "accepted";
+let allPrompts = [];
+let currentTier = "krillion";
+let autocorrectOn = true;
+let presenceMap = {};
+
+function escapeHtml(text) {
+  const el = document.createElement("div");
+  el.textContent = text == null ? "" : String(text);
+  return el.innerHTML;
 }
 
-function saveUser(user) {
-  currentUser = user;
-  const payload = JSON.stringify(user);
-  localStorage.setItem("krillion_user", payload);
-  if (cookiesAllowed()) setCookie("krillion_user", payload, 30);
-  updateAuthUI();
-  beatPresence();
-}
-
-function clearUser() {
-  currentUser = null;
-  localStorage.removeItem("krillion_user");
-  localStorage.removeItem("krillion_remember");
-  deleteCookie("krillion_user");
-  closeUserMenu();
-  updateAuthUI();
-  beatPresence();
+function showToast(msg) {
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 1600);
 }
 
 function loadUser() {
-  let raw = localStorage.getItem("krillion_user");
-  if (!raw && cookiesAllowed()) raw = getCookie("krillion_user");
-  if (!raw) return null;
   try {
-    return JSON.parse(raw);
+    const raw = localStorage.getItem(USER_KEY);
+    return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
   }
 }
 
-function updateAuthUI() {
-  if (currentUser) {
-    if (authButtons) authButtons.classList.add("hidden");
-    if (userMenu) userMenu.classList.remove("hidden");
-    const name = currentUser.name || "User";
-    const email = currentUser.email || "";
-    const picture = currentUser.picture || "";
-    if (userAvatar) {
-      userAvatar.src = picture;
-      userAvatar.alt = name;
-      userAvatar.style.display = picture ? "block" : "none";
-    }
-    if (userName) userName.textContent = name;
-    if (dropdownName) dropdownName.textContent = name;
-    if (dropdownEmail) dropdownEmail.textContent = email;
-  } else {
-    if (userMenu) userMenu.classList.add("hidden");
-    if (authButtons) authButtons.classList.remove("hidden");
-    closeUserMenu();
-  }
+function saveUser(user) {
+  if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
+  else localStorage.removeItem(USER_KEY);
+}
+
+function cookiesAllowed() {
+  return localStorage.getItem(COOKIE_KEY) === "1";
+}
+
+function updateClock() {
+  if (!liveClock) return;
+  const now = new Date();
+  liveClock.textContent = now.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  });
 }
 
 function openUserMenu() {
   if (!userDropdown || !userMenuBtn) return;
+  closeAllTopPanels("user");
   userDropdown.classList.remove("hidden");
   userMenuBtn.setAttribute("aria-expanded", "true");
   userMenuBtn.classList.add("open");
@@ -146,134 +114,158 @@ function toggleUserMenu() {
   if (userDropdown.classList.contains("hidden")) openUserMenu();
   else closeUserMenu();
 }
+
+function renderAuthUI() {
+  const user = loadUser();
+  if (user && user.email) {
+    if (authButtons) authButtons.classList.add("hidden");
+    if (userMenu) userMenu.classList.remove("hidden");
+    if (userName) userName.textContent = user.name || user.email;
+    if (dropdownName) dropdownName.textContent = user.name || "User";
+    if (dropdownEmail) dropdownEmail.textContent = user.email || "";
+    if (userAvatar) {
+      if (user.picture) {
+        userAvatar.src = user.picture;
+        userAvatar.classList.remove("hidden");
+      } else {
+        userAvatar.removeAttribute("src");
+        userAvatar.classList.add("hidden");
+      }
+    }
+  } else {
+    if (authButtons) authButtons.classList.remove("hidden");
+    if (userMenu) userMenu.classList.add("hidden");
+    closeUserMenu();
+  }
+}
+
 function signOut() {
-  clearUser();
-  showToast("Signed out.");
+  saveUser(null);
+  renderAuthUI();
+  beatPresence();
+  showToast("Signed out");
 }
 
-function showCookieBannerIfNeeded() {
-  if (!getCookie("krillion_cookies")) cookieBanner.classList.remove("hidden");
+if (userMenuBtn) {
+  userMenuBtn.addEventListener("click", event => {
+    event.stopPropagation();
+    toggleUserMenu();
+  });
 }
-function acceptCookies() {
-  setCookie("krillion_cookies", "accepted", 365);
-  cookieBanner.classList.add("hidden");
-  if (currentUser) saveUser(currentUser);
-  showToast("Cookies allowed. Preferences will be remembered.");
+if (userDropdown) {
+  userDropdown.addEventListener("click", event => {
+    const item = event.target.closest("[data-action]");
+    if (!item) return;
+    const action = item.dataset.action;
+    if (action === "signout") signOut();
+    else if (action === "settings") showToast("Settings coming soon");
+    else if (action === "help") showToast("Help coming soon");
+    closeUserMenu();
+  });
 }
-function rejectCookies() {
-  setCookie("krillion_cookies", "rejected", 365);
-  cookieBanner.classList.add("hidden");
-  localStorage.removeItem("krillion_user");
-  localStorage.removeItem("krillion_remember");
-  deleteCookie("krillion_user");
-  currentUser = null;
-  updateAuthUI();
-  showToast("Cookies rejected. Sign-in will only last this session.");
+document.addEventListener("click", event => {
+  if (userMenu && !userMenu.contains(event.target)) closeUserMenu();
+});
+
+function firebasePresenceUrl(id) {
+  const path = id ? `${FIREBASE_PRESENCE_PATH}/${id}` : FIREBASE_PRESENCE_PATH;
+  return `${FIREBASE_DB_URL}/${path}.json`;
 }
 
-function updateClock() {
-  if (!liveClock) return;
-  const now = new Date();
-  const hh = String(now.getHours()).padStart(2, "0");
-  const mm = String(now.getMinutes()).padStart(2, "0");
-  const ss = String(now.getSeconds()).padStart(2, "0");
-  liveClock.textContent = `${hh}:${mm}:${ss}`;
-}
-
-function presenceEntryUrl(id) {
-  return `${FIREBASE_DB_URL}/${PRESENCE_PATH}/${encodeURIComponent(id)}.json`;
-}
-function presenceRootUrl() {
-  return `${FIREBASE_DB_URL}/${PRESENCE_PATH}.json`;
-}
-
-function buildSelfEntry() {
-  const name = currentUser
-    ? (currentUser.name || currentUser.email || "User")
-    : "Guest";
-  const uid = currentUser && currentUser.email
-    ? "u_" + currentUser.email.toLowerCase().replace(/[^a-z0-9]/g, "_").slice(0, 48)
+function presenceSelfPayload() {
+  const user = loadUser();
+  const signedIn = Boolean(user && user.email);
+  const uid = signedIn
+    ? "u_" + user.email.toLowerCase().replace(/[^a-z0-9]/g, "_").slice(0, 48)
     : SESSION_ID;
   return {
     id: SESSION_ID,
-    uid: uid,
-    name: String(name),
-    signedIn: Boolean(currentUser),
-    email: currentUser ? (currentUser.email || "") : "",
+    uid,
+    name: signedIn ? user.name || user.email : "Guest",
+    signedIn,
     ts: Date.now(),
   };
 }
 
 async function beatPresence() {
-  const entry = buildSelfEntry();
-  presenceCache[SESSION_ID] = entry;
-  renderPresence();
+  const payload = presenceSelfPayload();
+  presenceMap[SESSION_ID] = payload;
   try {
-    await fetch(presenceEntryUrl(SESSION_ID), {
+    await fetch(firebasePresenceUrl(SESSION_ID), {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(entry),
+      body: JSON.stringify(payload),
     });
-  } catch (err) {
-    console.warn("Presence beat failed:", err);
+  } catch (e) {
+    console.warn("presence beat failed", e);
   }
+  renderPresence();
 }
 
 async function removeSelfPresence() {
-  delete presenceCache[SESSION_ID];
   try {
-    await fetch(presenceEntryUrl(SESSION_ID), {
-      method: "DELETE",
-      keepalive: true,
-    });
-  } catch {
-    /* ignore */
-  }
-}
-
-function prunePresenceMap(map) {
-  const now = Date.now();
-  const next = {};
-  if (!map || typeof map !== "object") return next;
-  for (const [id, entry] of Object.entries(map)) {
-    if (entry && typeof entry.ts === "number" && now - entry.ts < PRESENCE_STALE_MS) {
-      next[id] = entry;
-    }
-  }
-  return next;
+    await fetch(firebasePresenceUrl(SESSION_ID), { method: "DELETE", keepalive: true });
+  } catch (_) {}
 }
 
 async function fetchPresence() {
   try {
-    const res = await fetch(presenceRootUrl(), { cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const res = await fetch(firebasePresenceUrl(), { cache: "no-store" });
+    if (!res.ok) throw new Error("presence " + res.status);
     const data = await res.json();
-    presenceCache = prunePresenceMap(data || {});
-    presenceCache[SESSION_ID] = buildSelfEntry();
-    renderPresence();
-  } catch (err) {
-    console.warn("Presence fetch failed:", err);
-    presenceCache[SESSION_ID] = buildSelfEntry();
-    renderPresence();
+    const now = Date.now();
+    const next = {};
+    if (data && typeof data === "object") {
+      Object.keys(data).forEach(id => {
+        const entry = data[id];
+        if (!entry || !entry.ts) return;
+        if (now - entry.ts > PRESENCE_TTL_MS) return;
+        next[id] = entry;
+      });
+    }
+    presenceMap = next;
+    if (!presenceMap[SESSION_ID]) presenceMap[SESSION_ID] = presenceSelfPayload();
+  } catch (e) {
+    console.warn("presence fetch failed", e);
   }
+  renderPresence();
 }
 
 function getPresenceEntries() {
-  return Object.values(prunePresenceMap(presenceCache));
+  return Object.values(presenceMap || {}).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+
+function closeAllTopPanels(except) {
+  if (except !== "presence" && presencePanel) presencePanel.classList.add("hidden");
+  if (except !== "user") closeUserMenu();
+  const friendsPanel = document.getElementById("friendsPanel");
+  const notifPanel = document.getElementById("notifPanel");
+  if (except !== "friends" && friendsPanel) friendsPanel.classList.add("hidden");
+  if (except !== "notif" && notifPanel) notifPanel.classList.add("hidden");
 }
 
 function renderPresence() {
-  const list = getPresenceEntries();
+  const all = getPresenceEntries();
   if (presenceLabel) {
-    presenceLabel.textContent = `Active: ${list.length}`;
+    presenceLabel.textContent = `Active: ${all.length}`;
   }
   if (presencePanelTitle) {
     presencePanelTitle.textContent = "Active users";
   }
   if (!presenceList) return;
 
-  if (!list.length) {
+  if (!all.length) {
     presenceList.innerHTML = `<li class="presence-empty">No one here yet</li>`;
+    return;
+  }
+
+  const q = presenceSearch ? presenceSearch.value.trim().toLowerCase() : "";
+  const list = q
+    ? all.filter(e => String(e.name || "").toLowerCase().includes(q))
+    : all;
+
+  if (!list.length) {
+    presenceList.innerHTML = `<li class="presence-empty">No users match that search</li>`;
     return;
   }
 
@@ -292,9 +284,16 @@ function renderPresence() {
 }
 
 function openPresencePanel() {
+  closeAllTopPanels("presence");
+  if (presenceSearch) presenceSearch.value = "";
   beatPresence();
   fetchPresence();
   if (presencePanel) presencePanel.classList.remove("hidden");
+}
+
+if (presenceSearch) {
+  presenceSearch.addEventListener("input", () => renderPresence());
+  presenceSearch.addEventListener("click", e => e.stopPropagation());
 }
 
 function togglePresencePanel() {
@@ -313,10 +312,7 @@ function initPresence() {
     removeSelfPresence();
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
-      beatPresence();
-      fetchPresence();
-    }
+    if (document.visibilityState === "visible") beatPresence();
   });
 
   if (presenceBtn) {
@@ -325,293 +321,170 @@ function initPresence() {
       togglePresencePanel();
     });
   }
-
   document.addEventListener("click", event => {
-    if (presenceWidget && !presenceWidget.contains(event.target)) {
-      if (presencePanel) presencePanel.classList.add("hidden");
+    const widget = document.getElementById("presenceWidget");
+    if (widget && !widget.contains(event.target) && presencePanel) {
+      presencePanel.classList.add("hidden");
     }
   });
 }
 
-function escapeHtml(text) {
-  const el = document.createElement("div");
-  el.textContent = text;
-  return el.innerHTML;
+function showLoadError() {
+  if (resultsEl) {
+    resultsEl.innerHTML =
+      '<div class="empty-state">Could not load prompts. Check your connection and refresh.</div>';
+  }
 }
 
-function editDistance(a, b) {
-  const rows = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-  for (let j = 0; j <= b.length; j++) rows[0][j] = j;
-  for (let i = 1; i <= a.length; i++) {
-    for (let j = 1; j <= b.length; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      rows[i][j] = Math.min(
-        rows[i - 1][j] + 1,
-        rows[i][j - 1] + 1,
-        rows[i - 1][j - 1] + cost
-      );
-    }
-  }
-  return rows[a.length][b.length];
+function normalize(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-function similarityScore(promptText, query) {
-  const prompt = promptText.toLowerCase();
-  const queryWords = query.split(/\s+/).filter(Boolean);
-  const promptWords = prompt.replace(/[^a-z0-9\s]/g, "").split(/\s+/);
-  let wordTotal = 0;
-  for (const qWord of queryWords) {
-    let best = 0;
-    for (const pWord of promptWords) {
-      if (qWord.length >= 2 && pWord.startsWith(qWord)) {
-        best = Math.max(best, 0.92);
-        continue;
-      }
-      const maxLen = Math.max(qWord.length, pWord.length);
-      best = Math.max(best, 1 - editDistance(qWord, pWord) / maxLen);
-    }
-    wordTotal += best;
-  }
-  const wordScore = wordTotal / queryWords.length;
-  const fullScore = 1 - editDistance(query, prompt) / Math.max(query.length, prompt.length);
-  return Math.max(wordScore, fullScore) * 100;
+function scoreMatch(query, target) {
+  const q = normalize(query);
+  const t = normalize(target);
+  if (!q || !t) return 0;
+  if (t.includes(q)) return 100;
+  const qTokens = q.split(" ");
+  const tTokens = t.split(" ");
+  let hits = 0;
+  qTokens.forEach(qt => {
+    if (tTokens.some(tt => tt.startsWith(qt) || qt.startsWith(tt))) hits += 1;
+  });
+  return Math.round((hits / qTokens.length) * 80);
 }
 
-function findMatches(query) {
-  const exact = prompts.filter(p => p.prompt.toLowerCase().includes(query));
-  if (exact.length) return { items: exact };
-  if (!autocorrectEnabled) {
-    return {
-      items: [],
-      notice: "No exact matches. Turn on Autocorrect to see close suggestions.",
-      muted: true,
-    };
+function filterPrompts(query) {
+  let list = allPrompts;
+  if (currentTier !== "all") {
+    list = list.filter(p => String(p.tier || "").toLowerCase() === currentTier);
   }
-  const scored = prompts
-    .map(item => ({ item, score: similarityScore(item.prompt, query) }))
+  if (!query.trim()) return list.slice(0, 80);
+  const scored = list
+    .map(p => ({
+      p,
+      score: Math.max(
+        scoreMatch(query, p.prompt),
+        scoreMatch(query, p.answer),
+        scoreMatch(query, p.tier)
+      ),
+    }))
+    .filter(x => x.score >= (autocorrectOn ? FUZZY_THRESHOLD : 70))
     .sort((a, b) => b.score - a.score);
-  if (!scored.length) return { items: [] };
-  const close = scored.filter(s => s.score >= FUZZY_THRESHOLD);
-  if (close.length) {
-    return {
-      items: close.map(s => s.item),
-      notice: "Autocorrected to closest match:",
-      suggestion: close[0].item.prompt,
-    };
-  }
-  return {
-    items: [scored[0].item],
-    notice: "No exact match — showing closest prompt:",
-    suggestion: scored[0].item.prompt,
-  };
+  return scored.slice(0, 60).map(x => x.p);
 }
 
-function updateCounter(shown, filtered) {
-  const total = prompts.length;
-  counterDiv.innerHTML = filtered
-    ? `Showing: <strong>${shown}</strong> / <strong>${total}</strong> Prompts`
-    : `Available Prompts: <strong>${total}</strong>`;
-}
-
-function setNotice({ notice, suggestion, muted } = {}) {
-  bannerDiv.replaceChildren();
-  if (!notice) return;
-  const text = document.createElement("span");
-  text.textContent = notice;
-  if (muted) text.className = "muted";
-  bannerDiv.append(text);
-  if (suggestion) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "suggestion-btn";
-    button.textContent = suggestion;
-    button.addEventListener("click", () => {
-      searchInput.value = suggestion;
-      render();
-    });
-    bannerDiv.append(" ", button);
-  }
-}
-
-function renderTierGroup(prompt, tier) {
-  const answers = prompt.tiers[tier.key] || [];
-  const chips = answers.length
-    ? answers
-        .map(a => `<button type="button" class="answer-chip" title="Click to copy">${escapeHtml(a)}</button>`)
-        .join("")
-    : `<span class="empty-msg">No answers listed in this tier</span>`;
-  return `
-    <div class="tier-group" data-tier="${tier.key}">
-      <div class="tier-label">${tier.label}</div>
-      <div class="answers-list">${chips}</div>
-    </div>`;
-}
-
-function renderCards(items) {
-  if (!items.length) {
-    resultsDiv.innerHTML = "";
+function renderResults(list) {
+  if (!resultsEl) return;
+  if (!list.length) {
+    resultsEl.innerHTML = '<div class="empty-state">No matching prompts</div>';
     return;
   }
-  const tiers = selectedTier === "all"
-    ? TIERS
-    : TIERS.filter(t => t.key === selectedTier);
-  resultsDiv.innerHTML = items
-    .map(prompt => `
-      <div class="prompt-card">
-        <div class="prompt-title">${escapeHtml(prompt.prompt)}</div>
-        ${tiers.map(tier => renderTierGroup(prompt, tier)).join("")}
-      </div>`)
+  resultsEl.innerHTML = list
+    .map(p => {
+      const tier = String(p.tier || "").toLowerCase();
+      return `<article class="result-card" data-answer="${escapeHtml(p.answer || "")}">
+        <div class="result-tier tier-${escapeHtml(tier)}">${escapeHtml(p.tier || "")}</div>
+        <div class="result-prompt">${escapeHtml(p.prompt || "")}</div>
+        <div class="result-answer">${escapeHtml(p.answer || "")}</div>
+      </article>`;
+    })
     .join("");
 }
 
-function render() {
-  const query = searchInput.value.trim().toLowerCase();
-  if (!query) {
-    setNotice();
-    updateCounter(prompts.length, false);
-    renderCards(prompts);
+function updateCounter() {
+  if (!promptCounter) return;
+  let count = allPrompts.length;
+  if (currentTier !== "all") {
+    count = allPrompts.filter(p => String(p.tier || "").toLowerCase() === currentTier).length;
+  }
+  promptCounter.innerHTML = `Available Prompts: <strong>${count}</strong>`;
+}
+
+function runSearch() {
+  const q = searchInput ? searchInput.value : "";
+  const list = filterPrompts(q);
+  renderResults(list);
+  updateCounter();
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", runSearch);
+}
+if (resultsEl) {
+  resultsEl.addEventListener("click", event => {
+    const card = event.target.closest(".result-card");
+    if (!card) return;
+    const answer = card.dataset.answer || "";
+    if (!answer) return;
+    navigator.clipboard.writeText(answer).then(
+      () => showToast("Copied"),
+      () => showToast("Copy failed")
+    );
+  });
+}
+if (tierBar) {
+  tierBar.addEventListener("click", event => {
+    const btn = event.target.closest(".tier-btn");
+    if (!btn) return;
+    currentTier = btn.dataset.tier || "all";
+    tierBar.querySelectorAll(".tier-btn").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    runSearch();
+  });
+}
+if (autocorrectToggle) {
+  autocorrectToggle.addEventListener("click", () => {
+    autocorrectOn = !autocorrectOn;
+    autocorrectToggle.classList.toggle("on", autocorrectOn);
+    autocorrectToggle.setAttribute("aria-checked", autocorrectOn ? "true" : "false");
+    if (toggleLabel) toggleLabel.textContent = autocorrectOn ? "Autocorrect ON" : "Autocorrect OFF";
+    runSearch();
+  });
+}
+
+function initCookies() {
+  if (!cookieBanner) return;
+  if (localStorage.getItem(COOKIE_KEY) != null) {
+    cookieBanner.classList.add("hidden");
     return;
   }
-  const result = findMatches(query);
-  setNotice(result);
-  updateCounter(result.items.length, true);
-  renderCards(result.items);
-}
-
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.append(area);
-    area.select();
-    let ok = false;
-    try {
-      ok = document.execCommand("copy");
-    } catch {
-      ok = false;
-    }
-    area.remove();
-    return ok;
-  }
-}
-
-let toastTimer;
-function showToast(message) {
-  toastDiv.textContent = message;
-  toastDiv.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastDiv.classList.remove("show"), TOAST_MS);
-}
-
-resultsDiv.addEventListener("click", async event => {
-  const chip = event.target.closest(".answer-chip");
-  if (!chip) return;
-  const text = chip.textContent;
-  const ok = await copyText(text);
-  showToast(ok ? `Copied: ${text}` : "Couldn't copy. Select the text and copy it manually.");
-  if (ok) {
-    chip.classList.add("copied");
-    setTimeout(() => chip.classList.remove("copied"), TOAST_MS);
-  }
-});
-
-function setAutocorrect(enabled) {
-  autocorrectEnabled = enabled;
-  autocorrectToggle.classList.toggle("on", enabled);
-  autocorrectToggle.setAttribute("aria-checked", String(enabled));
-  toggleLabel.textContent = enabled ? "Autocorrect ON" : "Autocorrect OFF";
-  toggleLabel.classList.toggle("off", !enabled);
-  render();
-}
-
-autocorrectToggle.addEventListener("click", () => setAutocorrect(!autocorrectEnabled));
-autocorrectToggle.addEventListener("keydown", event => {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    setAutocorrect(!autocorrectEnabled);
-  }
-});
-
-tierButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    tierButtons.forEach(b => {
-      b.classList.remove("active");
-      b.setAttribute("aria-pressed", "false");
+  cookieBanner.classList.remove("hidden");
+  if (cookieAccept) {
+    cookieAccept.addEventListener("click", () => {
+      localStorage.setItem(COOKIE_KEY, "1");
+      cookieBanner.classList.add("hidden");
     });
-    button.classList.add("active");
-    button.setAttribute("aria-pressed", "true");
-    selectedTier = button.dataset.tier;
-    render();
-  });
-});
-
-searchInput.addEventListener("input", render);
-
-if (userMenuBtn) {
-  userMenuBtn.addEventListener("click", event => {
-    event.stopPropagation();
-    toggleUserMenu();
-  });
-}
-
-if (userDropdown) {
-  userDropdown.addEventListener("click", event => {
-    const item = event.target.closest("[data-action]");
-    if (!item) return;
-    const action = item.dataset.action;
-    closeUserMenu();
-    if (action === "signout") signOut();
-    else if (action === "settings") showToast("Settings coming soon.");
-    else if (action === "help") showToast("Help coming soon.");
-  });
-}
-
-document.addEventListener("click", event => {
-  if (userMenu && !userMenu.contains(event.target)) closeUserMenu();
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeUserMenu();
-    if (presencePanel) presencePanel.classList.add("hidden");
   }
-});
-
-cookieAccept.addEventListener("click", acceptCookies);
-cookieReject.addEventListener("click", rejectCookies);
-
-function showLoadError() {
-  resultsDiv.innerHTML = `
-    <div class="prompt-card">
-      <div class="prompt-title">Error loading prompts</div>
-      <p class="empty-msg">
-        Could not load prompts.json from GitHub. Check your connection and that
-        the Krillion-Data repository is public, then reload the page.
-      </p>
-    </div>`;
+  if (cookieReject) {
+    cookieReject.addEventListener("click", () => {
+      localStorage.setItem(COOKIE_KEY, "0");
+      cookieBanner.classList.add("hidden");
+    });
+  }
 }
 
-currentUser = loadUser();
-updateAuthUI();
-showCookieBannerIfNeeded();
 updateClock();
 setInterval(updateClock, 1000);
+renderAuthUI();
 initPresence();
+initCookies();
 
-resultsDiv.innerHTML = `<p class="empty-msg">Loading prompts…</p>`;
-fetch(DATA_URL)
-  .then(response => {
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
+fetch(DATA_URL, { cache: "no-store" })
+  .then(r => {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
   })
   .then(data => {
-    prompts = data;
-    render();
+    allPrompts = Array.isArray(data) ? data : data.prompts || [];
+    runSearch();
   })
   .catch(error => {
     console.error("Failed to load prompts:", error);
