@@ -11,8 +11,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
-  <link rel="stylesheet" href="style.css?v=20261211b" />
-  <script src="script.js?v=20261211b" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261211c" />
+  <script src="script.js?v=20261211c" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -31,7 +31,19 @@
           <div id="presencePanel" class="presence-panel hidden" role="dialog" aria-label="Active users">
             <div class="presence-panel-title" id="presencePanelTitle">Active users</div>
             <ul id="presenceList" class="presence-list"></ul>
-            <div class="presence-panel-hint">People currently on the site</div>
+            <div class="presence-panel-hint">Click a name to view profile</div>
+          </div>
+        </div>
+
+        <div id="friendsWidget" class="friends-widget">
+          <button type="button" id="friendsBtn" class="friends-btn" title="Friends">
+            Friends
+            <span id="friendsCount" class="friends-count hidden">0</span>
+          </button>
+          <div id="friendsPanel" class="friends-panel hidden" role="dialog" aria-label="Friends">
+            <div class="friends-panel-title">Friends</div>
+            <ul id="friendsList" class="friends-list"></ul>
+            <div class="friends-panel-hint">Sign in to save friends across visits</div>
           </div>
         </div>
 
@@ -103,6 +115,30 @@
       <div id="autocorrectBanner" class="autocorrect-banner" aria-live="polite"></div>
       <div id="results"></div>
     </main>
+  </div>
+
+  <div id="profileCard" class="profile-card hidden" role="dialog" aria-label="User profile">
+    <div class="profile-card-name" id="profileName">User</div>
+    <div class="profile-card-meta" id="profileMeta"></div>
+    <div class="profile-card-actions">
+      <button type="button" id="profileFriendBtn" class="profile-action-btn">Add friend</button>
+      <button type="button" id="profileChatBtn" class="profile-action-btn primary">Chat</button>
+    </div>
+  </div>
+
+  <div id="chatWindow" class="chat-window hidden" role="dialog" aria-label="Chat">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <span id="chatTitle" class="chat-title">Chat</span>
+        <span id="chatSubtitle" class="chat-subtitle"></span>
+      </div>
+      <button type="button" id="chatCloseBtn" class="chat-close" aria-label="Close chat">×</button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <form id="chatForm" class="chat-form">
+      <input type="text" id="chatInput" class="chat-input" placeholder="Type a message…" autocomplete="off" maxlength="500" />
+      <button type="submit" class="chat-send">Send</button>
+    </form>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
