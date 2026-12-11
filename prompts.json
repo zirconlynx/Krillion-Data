@@ -2099,5 +2099,159 @@
     "deep cut": ["Kerplop","Bada-bing","Bada-boom","Piffle","Phut","Poot","Fwoosh","Zing","Zoom","Harrumph"],
     "krillion": ["Whump","Whiffling","Trawk","Nyaa","Troom","Skritch","Flump","Tromp","Kerblam"]
   }
+},
+  {
+  "prompt": "Name something people sweep off the floor",
+  "tiers": {
+    "plankton": ["Dust","Dirt","Sand","Pet Hair","Hair","Plastic","Crumbs","Cereal","Spices","Cat Litter"],
+    "too clever": ["Soil","Mud","Ash","Sawdust","Bark","Leaves","Flower Petals","Nut Shells","Hair Clippings","Fur"],
+    "schooler": ["Grit","Pasta","Sweets","Gravel","Pebbles","Chalk Dust","Soot","Splinter","Grass","Hay","Sweat"],
+    "rare": ["Wood Mulch","Clay","Straw","Pine Cone","Seed Pods","Mulch","Compost","Grass Seed","Corn Husk","String"],
+    "deep cut": [],
+    "krillion": ["Crayon Shavings","Wax Shavings","Sticker Backing","Garlic Skin","Carpet Trimmings","Insect Wings","Insect Shells","Brick Dust"]
+  }
+},
+{
+  "prompt": "Name something people build from bricks",
+  "tiers": {
+    "plankton": ["House","Wall","Chimney","School","Temple","Fort"],
+    "too clever": ["Fireplace","Path","Bridge","Cottage","Farmhouse","Country House","Apartment Building","Elementary School","Library","Garage"],
+    "schooler": ["Oven","Garden Wall","Bungalow","Townhouse","Terraced House","Row House","Semi-Detached House","Condominium Building","Housing Block","Public Housing Building","Cabin"],
+    "rare": ["Manor House","Brownstone","Textile Mill","Industrial Mill","Storage Building","Winery","Brewery","Distillery","Storefront","Carriage House"],
+    "deep cut": ["Cider House","Boiler Firebox","Charcoal Pit","Chimney Flue","Perforated Screen Wall","Planter Pedestal","Fountain Base","Well Surround","Inspection Chamber","Drainage Vault"],
+    "krillion": ["Cheese Cellar","Blast Furnace Brick Lining","Boiler Setting Wall","Rocket Mass Heater","Groin Vault","Canal Lock Chamber"]
+  }
+},
+{
+  "prompt": "Name something that gets bigger when you add water",
+  "tiers": {
+    "plankton": ["Rice","Noodles","Bean","Plant","Pasta","Oatmeal","Kitchen Sponge","Spaghetti","Linguine"],
+    "too clever": ["Sponge","Soil","Gelatin","Seed","Diaper","Disposable Diaper","Tampon","Sunflower Seeds","Chia","Lentils"],
+    "schooler": ["Chia Seeds","Bath Sponge","Cellulose Sponge","Compressed Sponge","Pop-Up Sponge","Loofah","Loofah Sponge","Grow-in-Water Toy","Orbeez","Water Balls","Slime"],
+    "rare": ["Water Beads","Compressed Cleaning Pad","Sponge Cloth","Magic Grow Capsule","Toy Grow Capsule","Expanding Sponge Toy","Growing Dinosaur Toy","Expandable Sponge Animal","Expandable Dinosaur Egg","Hydration Beads"],
+    "deep cut": ["Potassium Polyacrylate","Absorbent Underpad","Hydrofiber Dressing","Superabsorbent Dressing","Hydrocolloid Dressing","Sugar Snap Pea Seed","Mung Bean Noodles","Dulse","Wood Ear","Tofu Skin"],
+    "krillion": ["Alginate Dressing","Hijiki","Tremella","Snow Fungus","Daylily Buds","Hydrophilic Waterstop","Water-Activated Sandless Sandbag"]
+  }
+},
+{
+  "prompt": "Name something people use to cover their eyes",
+  "tiers": {
+    "plankton": ["Blindfold","Hands","Sunglasses","Goggles","Eye Mask","Scarf","Towel","Ski Goggles","Swimming Goggles","Eyelid"],
+    "too clever": ["Eye Patch","Aviator Sunglasses","Cat-Eye Sunglasses","Safety Glasses","Safety Goggles","Welding Mask","Welding Goggles","Eye Bandage","Snorkeling Mask","Diving Goggles"],
+    "schooler": ["Sleep Mask","Handkerchief","Hood","Pilot Goggles","Helmet Visor","Clip-On Sunglasses","Photochromic Glasses","Transition Lenses","Chemical Splash Goggles","Dust Goggles"],
+    "rare": ["Fitovers","Airsoft Mask","Welding Shield","Laser Eye Shields","Engraving Goggles","Tanning Goggles","Phototherapy Goggles","Red Light Therapy Goggles","Shooting Glasses","Ballistic Glasses"],
+    "deep cut": ["Grinding Shield","Occluder","Diving Helmet","Surf Goggles","Squash Goggles","Squash Glasses","Infrared Goggles","Vision Testing Occluder","Sandblasting Helmet","Mosquito Head Net"],
+    "krillion": ["Underwater Rugby Mask","Sabre Mask","Bangerter Filter","Bullseye Occluder","Stroboscopic Vision Training Glasses","Goalball Eye Shades","Emergency Smoke Escape Hood"]
+  }
+},
+{
+  "prompt": "Name a yoga pose",
+  "tiers": {
+    "plankton": ["Downward Dog","Plank","Tree Pose","Child's Pose"],
+    "too clever": ["Warrior","Cobra","Lotus","Cat-Cow","Sun Salutation","Bridge","Headstand","Corpse Pose","Mountain Pose"],
+    "schooler": ["Triangle","Warrior II","Upward Dog","Pigeon Pose","Happy Baby","Crow Pose","Chair Pose","Boat Pose","Camel Pose","Shoulder Stand"],
+    "rare": ["Warrior III","Bound Angle","Seated Forward Bend","Dancer","Garland Pose","Low Lunge","Sphinx Pose","Reverse Warrior","Bird Dog","Thread the Needle"],
+    "deep cut": ["Extended Side Angle","Revolved Triangle","Frog Pose","Supine Twist","Scorpion","Forearm Stand","Side Crow","Cow Face Pose","Gate Pose","Half Lord of the Fishes"],
+    "krillion": ["Eight-Angle Pose","Tortoise Pose","Heron Pose","Noose Pose"]
+  }
+},
+{
+  "prompt": "Name an article of clothing",
+  "tiers": {
+    "plankton": ["Boots","Coat","Dress","Hat","Hoodie","Jacket","Jeans","Pants","Scarf","Shirt","Sweater"],
+    "too clever": ["Crop Top","Rubber Gloves","Stocking"],
+    "schooler": ["Abaya","Anklet","Balaclava","Chastity Belt","Choker","Cufflinks","G-String","Garter","Jockstrap","Jorts"],
+    "rare": ["Dirndl","Dupatta","Fruit Hat","Jump Boot","Microdress","Peshawari Chappals","Sailor Pants"],
+    "deep cut": ["Ba Tam","Puttee"],
+    "krillion": ["Backadräkten","Blangkon","Gremiale","Kinsale Cloak","Osariya","Skaramangion"]
+  }
+},
+{
+  "prompt": "Name a place people speak quietly",
+  "tiers": {
+    "plankton": ["Movie Theater","Library","Classroom","Hospital","Doctor's Office","Bedroom","Church","Mosque","Graveyard","Museum"],
+    "too clever": ["School Library","School Classroom","Reading Room","Library Reading Room","University Library","Exam Hall","Testing Center","Exam Room","Lecture Hall","Lecture Theatre"],
+    "schooler": ["Study Room","College Library","Reference Library","Reference Room","Research Library","Archives","Rare Book Library","Medical Library","Law Library","Study Hall","Pub"],
+    "rare": ["Campus Library","Archive Reading Room","State Archives","Rare Books Room","Special Collections Room","Record Office","Music Library","Language Lab","Post-Anesthesia Recovery Room","Labor and Delivery Ward"],
+    "deep cut": ["Dialysis Unit","Theater Box","Theater Sound Booth","Theater Control Booth","Film Dubbing Studio","Heritage House Museum","Bird Hide","Nature Observation Blind","Observation Hide","Duck Blind"],
+    "krillion": ["Quaker Meeting House","Zendo","Monastic Refectory","Columbarium","Foley Stage"]
+  }
+},
+{
+  "prompt": "Name something you'd find in a museum",
+  "tiers": {
+    "plankton": ["Paintings","Dinosaur Bones","Statues","Mummy","Sculptures","Artifacts"],
+    "too clever": ["Fossils","Mona Lisa","Gift Shop","Security Guard","Tour Guide","Skeletons","Exhibits","Pottery","Coins","Suit of Armor"],
+    "schooler": ["Sarcophagus","Minerals","Meteorite","Taxidermy","Totem Pole","Vase","Ancient Tools","Masks","Maps","Old Documents","Cards"],
+    "rare": ["Shrunken Head","Rosetta Stone","Venus de Milo","T. rex","Dodo","Woolly Mammoth","Megalodon Tooth","Mastodon","Terracotta Warrior","Hope Diamond"],
+    "deep cut": ["Lewis Chessmen","Sutton Hoo Helmet","Ishtar Gate","Netsuke","Astrolabe","Orrery","Fiji Mermaid"],
+    "krillion": ["Soap Lady","Mandrake Root","Einstein's Brain","Galileo's Finger","Piltdown Man","Cardiff Giant"]
+  }
+},
+{
+  "prompt": "Name a kind of cheese",
+  "tiers": {
+    "plankton": ["Cheddar","Mozzarella","Brie","Parmesan","Blue Cheese"],
+    "too clever": ["Feta","Gouda","Camembert","Stilton","Edam","Goats Cheese","Cream Cheese","Ricotta","Mascarpone","Swiss Cheese"],
+    "schooler": ["Emmental","Halloumi","Cottage Cheese","Gruyere","Monterey Jack","Provolone","Pepper Jack","Colby","Manchego","Roquefort"],
+    "rare": ["Reblochon","Munster","Tilsit","Shropshire Blue","Cambozola","Saint Agur","Bleu D'Auvergne","Cabrales","Scamorza","Caciocavallo"],
+    "deep cut": ["Fourme D'Ambert","Bleu De Gex","Bleu Des Causses","Langres","Chaource","Explorateur","Banon","Picodon","Rocamadour","Chabichou"],
+    "krillion": ["Perl Las","Y Fenni","Pantysgawn","Liederkranz","Bagoss","Puzzone Di Moena","Casciotta D'Urbino","Pallone Di Gravina","Lighvan","Korycinski"]
+  }
+},
+{
+  "prompt": "Name something people stick on their skin",
+  "tiers": {
+    "plankton": ["Bandage","Sticker","Tape","Adhesive Tape","False Eyelashes"],
+    "too clever": ["Temporary Tattoo","Patch","Fabric Bandage","Gauze Pad","First Aid Tape","Athletic Tape","Nicotine Patch","Pain Relief Patch","Birth Control Patch","Medicated Patch"],
+    "schooler": ["Plaster","Adhesive Plaster","Cloth Bandage","Liquid Bandage","Surgical Tape","Medical Tape","Surgical Dressing","Blister Plaster","Blister Bandage","Salicylic Acid Patch"],
+    "rare": ["Waterproof Bandage","Skin Glue","Wound Closure Strips","Steri-Strips","Skin Closure Strips","Micropore Tape","Silicone Medical Tape","Transparent Film Dressing","Tegaderm","Transparent Wound Film","Hydrocolloid Bandage"],
+    "deep cut": ["Toe Blister Protector","Arch Support Sticker","Nipple Shield Adhesive","Pulse Oximeter Sticker","CGM Overpatch","Infusion Set Adhesive Pad","Insulin Pump Infusion Site Cover","Catheter Stabilization Patch","Ostomy Flange","Ostomy Pouch Adhesive"],
+    "krillion": ["Eyebrow Decal","Ostomy Barrier Ring","Tracheostomy Adhesive","Rivastigmine Patch","Selegiline Patch","Rotigotine Patch","Sun Protection Indicator Patch","Tilak","Magnetic Earring Pad","Acupressure Adhesive Pellets"]
+  }
+},
+{
+  "prompt": "Name a reason people put on gloves",
+  "tiers": {
+    "plankton": ["Winter","Building a Snowman","Taking a Tray Out of the Oven","Taking Bread Out of the Oven","Painting Furniture","Picking Up Broken Glass","Gardening","Giving First Aid","Staying Warm","Cold","Protection"],
+    "too clever": ["Playing in the Snow","Shoveling Snow","Handling a Hot Pan","Washing Up","Using Cleaning Chemicals","Washing a Car","Cleaning Up Blood","Cleaning Up Vomit","Painting a Room","Applying Caulk"],
+    "schooler": ["Ice Skating","Sledding","Skiing","Snowboarding","Winter Hiking","Motorcycling","Mountain Biking","Barbecuing","Carrying Hot Dishes","Glassblowing"],
+    "rare": ["Snowmobiling","Ice Fishing","Winter Cycling","Changing a Hot Light Bulb","Refueling a Wood Stove","Tending a Fireplace","Blacksmithing","Working at a Foundry","Handling Molten Metal","Handling Liquid Nitrogen"],
+    "deep cut": ["Changing a Greasy Filter","Applying Tile Adhesive"],
+    "krillion": ["Repairing a Boat Hull","Harvesting Sea Urchins","Pulling a Lobster Trap","Feeding a Bird of Prey","Wicketkeeping","Avoiding Fingerprints on Photographic Negatives"]
+  }
+},
+{
+  "prompt": "Name a city starting with S",
+  "tiers": {
+    "plankton": ["Sydney","Seoul","Singapore","Shanghai","San Francisco"],
+    "too clever": ["Stockholm","Santiago","San Diego","Sao Paulo","Seattle","Sapporo","Sofia","Strasbourg","Salzburg","Stuttgart"],
+    "schooler": ["Surabaya","Shenzhen","Shenyang","Suzhou","Syracuse","Saskatoon","Sunderland","Swansea","Southampton","Salem","San Sebastián"],
+    "rare": ["Sabadell","Salta","Salinas","Salt Lake City","San Luis Potosi","San Miguel de Tucuman","San Pedro Sula","San Salvador","Santa Clara","Santa Cruz"],
+    "deep cut": ["Saida","Sana'a","Sahiwal","Sakarya","Salalah","Samarra","San Carlos de Bariloche","San Cristobal","San Fernando del Valle de Catamarca","San Pedro"],
+    "krillion": ["Sarpang","Sarpol-e Zahab","Satkhira","Serowe","Sighetu Marmatiei","Sinjar","Slantsy","Sokndal","Svobodny","Szczawnica"]
+  }
+},
+{
+  "prompt": "Name a named hurricane",
+  "tiers": {
+    "plankton": ["Katrina","Sandy","Harvey","Irma","Andrew","Maria","Ian"],
+    "too clever": ["Ida","Michael","Dorian","Florence","Matthew","Hugo","Rita","Wilma","Ike","Helene"],
+    "schooler": ["Isabel","Ivan","Charley","Frances","Jeanne","Dennis","Gustav","Laura","Isaac","Mitch"],
+    "rare": ["Dolly","Georges","Allen","Carol","Donna","Audrey","Alicia","Elena","Iniki","Joaquin"],
+    "deep cut": ["Danielle","Lorenzo","Epsilon","Larry","Grace","Nicholas","Gaston","Otto","Tomas","Igor"],
+    "krillion": ["Fifi","Edith","Greta","Shary","Pablo","Nana","Kenna","Pauline","Iselle","Ioke"]
+  }
+},
+{
+  "prompt": "Name a pancake or flatbread from any cuisine",
+  "tiers": {
+    "plankton": ["Naan","Tortilla","Pita"],
+    "too clever": ["Crêpe","Roti"],
+    "schooler": ["Focaccia","Lavash","Injera","Dosa","Paratha","Blini","Arepa","Pupusa","Matzo","Latke"],
+    "rare": ["Frybread"],
+    "deep cut": ["Uttapam","Pajeon"],
+    "krillion": ["Lefse","Socca","Piadina","Hotteok"]
+  }
 }
 ]
