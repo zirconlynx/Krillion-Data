@@ -94,6 +94,18 @@
     setTimeout(() => toast.classList.remove("show"), 1600);
   }
 
+  function closeOtherPanels() {
+    const presencePanel = document.getElementById("presencePanel");
+    if (presencePanel) presencePanel.classList.add("hidden");
+    const userDropdown = document.getElementById("userDropdown");
+    const userMenuBtn = document.getElementById("userMenuBtn");
+    if (userDropdown) userDropdown.classList.add("hidden");
+    if (userMenuBtn) {
+      userMenuBtn.setAttribute("aria-expanded", "false");
+      userMenuBtn.classList.remove("open");
+    }
+  }
+
   let friendsMap = {};
   let incomingRequests = {};
   let notifications = {};
@@ -665,8 +677,9 @@
       if (friendsPanel.classList.contains("hidden")) {
         if (friendsSearch) friendsSearch.value = "";
         loadFriends();
-        friendsPanel.classList.remove("hidden");
         if (notifPanel) notifPanel.classList.add("hidden");
+        closeOtherPanels();
+        friendsPanel.classList.remove("hidden");
       } else {
         friendsPanel.classList.add("hidden");
       }
@@ -700,6 +713,8 @@
       e.stopPropagation();
       if (!notifPanel) return;
       if (notifPanel.classList.contains("hidden")) {
+        if (friendsPanel) friendsPanel.classList.add("hidden");
+        closeOtherPanels();
         loadIncomingRequests()
           .then(function () {
             return loadNotifications();
@@ -707,7 +722,6 @@
           .then(function () {
             notifPanel.classList.remove("hidden");
           });
-        if (friendsPanel) friendsPanel.classList.add("hidden");
       } else {
         notifPanel.classList.add("hidden");
       }
