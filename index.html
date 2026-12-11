@@ -12,9 +12,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
   <link rel="stylesheet" href="style.css?v=20261211c" />
-  <link rel="stylesheet" href="social.css?v=20261211f" />
-  <script src="script.js?v=20261211f" defer></script>
-  <script src="social.js?v=20261211f" defer></script>
+  <link rel="stylesheet" href="social.css?v=20261211g" />
+  <script src="script.js?v=20261211g" defer></script>
+  <script src="social.js?v=20261211g" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -56,6 +56,7 @@
           </button>
           <div id="friendsPanel" class="friends-panel hidden" role="dialog" aria-label="Friends">
             <div class="friends-panel-title">Friends</div>
+            <input type="search" id="friendsSearch" class="friends-search" placeholder="Search friends…" autocomplete="off" aria-label="Search friends" />
             <ul id="friendsList" class="friends-list"></ul>
             <div class="friends-panel-hint">Sign in to save friends across visits</div>
           </div>
