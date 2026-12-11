@@ -12,9 +12,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
   <link rel="stylesheet" href="style.css?v=20261211c" />
-  <link rel="stylesheet" href="social.css?v=20261211c" />
-  <script src="script.js?v=20261211e" defer></script>
-  <script src="social.js?v=20261211e" defer></script>
+  <link rel="stylesheet" href="social.css?v=20261211f" />
+  <script src="script.js?v=20261211f" defer></script>
+  <script src="social.js?v=20261211f" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -34,6 +34,18 @@
             <div class="presence-panel-title" id="presencePanelTitle">Active users</div>
             <ul id="presenceList" class="presence-list"></ul>
             <div class="presence-panel-hint">Click a name to view profile</div>
+          </div>
+        </div>
+
+        <div id="notifWidget" class="notif-widget">
+          <button type="button" id="notifBtn" class="notif-btn" title="Notifications">
+            <span class="notif-icon">🔔</span>
+            <span id="notifCount" class="notif-count hidden">0</span>
+          </button>
+          <div id="notifPanel" class="notif-panel hidden" role="dialog" aria-label="Notifications">
+            <div class="notif-panel-title">Notifications</div>
+            <ul id="notifList" class="notif-list"></ul>
+            <div class="notif-panel-hint">Message alerts and friend requests</div>
           </div>
         </div>
 
