@@ -1,19 +1,9 @@
 "use strict";
-
-
-
-
 const DATA_URL =
   "https://raw.githubusercontent.com/zirconlynx/Krillion-Data/refs/heads/main/prompts.json";
 const FUZZY_THRESHOLD = 45; 
 const TOAST_MS = 1400;
-
-
-
-
-
 const GOOGLE_CLIENT_ID = "774598232960-1096n72epds4817t1urq0k101obfrccr.apps.googleusercontent.com";
-
 const TIERS = [
   { key: "krillion",   label: "One in a Krillion (+100)" },
   { key: "deep cut",   label: "Deep Cut (+85)" },
@@ -22,15 +12,10 @@ const TIERS = [
   { key: "too clever", label: "Too Clever (+15)" },
   { key: "plankton",   label: "Plankton (+10)" },
 ];
-
-
-
-
 let prompts = [];
 let selectedTier = "krillion";
 let autocorrectEnabled = true;
 let currentUser = null; 
-
 const searchInput = document.getElementById("searchInput");
 const resultsDiv = document.getElementById("results");
 const bannerDiv = document.getElementById("autocorrectBanner");
@@ -39,7 +24,6 @@ const toastDiv = document.getElementById("toast");
 const tierButtons = document.querySelectorAll(".tier-btn");
 const autocorrectToggle = document.getElementById("autocorrectToggle");
 const toggleLabel = document.getElementById("toggleLabel");
-
 const googleBtnContainer = document.getElementById("googleBtnContainer");
 const userChip = document.getElementById("userChip");
 const userAvatar = document.getElementById("userAvatar");
@@ -48,28 +32,20 @@ const signOutBtn = document.getElementById("signOutBtn");
 const cookieBanner = document.getElementById("cookieBanner");
 const cookieAccept = document.getElementById("cookieAccept");
 const cookieReject = document.getElementById("cookieReject");
-
-
-
-
 function setCookie(name, value, days = 30) {
   const expires = new Date(Date.now() + days * 864e5).toUTCString();
   document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
 }
-
 function getCookie(name) {
   const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
   return match ? decodeURIComponent(match[2]) : null;
 }
-
 function deleteCookie(name) {
   document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
 }
-
 function cookiesAllowed() {
   return getCookie("krillion_cookies") === "accepted";
 }
-
 function saveUser(user) {
   currentUser = user;
   const payload = JSON.stringify(user);
@@ -79,16 +55,13 @@ function saveUser(user) {
   }
   updateAuthUI();
 }
-
 function clearUser() {
   currentUser = null;
   localStorage.removeItem("krillion_user");
   deleteCookie("krillion_user");
   updateAuthUI();
 }
-
 function loadUser() {
-  
   let raw = localStorage.getItem("krillion_user");
   if (!raw && cookiesAllowed()) {
     raw = getCookie("krillion_user");
@@ -100,10 +73,6 @@ function loadUser() {
     return null;
   }
 }
-
-
-
-
 function decodeJwt(token) {
   try {
     const base64Url = token.split(".")[1];
@@ -120,34 +89,27 @@ function decodeJwt(token) {
     return null;
   }
 }
-
 function handleCredentialResponse(response) {
   const payload = decodeJwt(response.credential);
   if (!payload) {
     showToast("Sign-in failed. Could not read identity.");
     return;
   }
-
   const user = {
     name: payload.name || payload.given_name || "User",
     email: payload.email || "",
     picture: payload.picture || "",
     sub: payload.sub,
   };
-
-  
   if (!cookiesAllowed()) {
-    
     currentUser = user;
     updateAuthUI();
     showToast("Signed in for this session. Allow cookies to stay signed in.");
     return;
   }
-
   saveUser(user);
   showToast(`Welcome, ${user.name}!`);
 }
-
 function updateAuthUI() {
   if (currentUser) {
     googleBtnContainer.classList.add("hidden");
@@ -161,15 +123,11 @@ function updateAuthUI() {
     googleBtnContainer.classList.remove("hidden");
   }
 }
-
 function initGoogleSignIn() {
   if (!window.google || !google.accounts || !google.accounts.id) {
-    
     setTimeout(initGoogleSignIn, 200);
     return;
   }
-
-  
   if (GOOGLE_CLIENT_ID.includes("YOUR_GOOGLE_CLIENT_ID")) {
     googleBtnContainer.innerHTML = `
       <button type="button" class="sign-in-placeholder" title="Replace GOOGLE_CLIENT_ID in script.js">
@@ -182,14 +140,12 @@ function initGoogleSignIn() {
     });
     return;
   }
-
   google.accounts.id.initialize({
     client_id: GOOGLE_CLIENT_ID,
     callback: handleCredentialResponse,
     auto_select: false,
     cancel_on_tap_outside: true,
   });
-
   google.accounts.id.renderButton(googleBtnContainer, {
     theme: "filled_black",
     size: "medium",
@@ -198,7 +154,6 @@ function initGoogleSignIn() {
     logo_alignment: "left",
   });
 }
-
 function signOut() {
   clearUser();
   if (window.google && google.accounts && google.accounts.id) {
@@ -206,49 +161,35 @@ function signOut() {
   }
   showToast("Signed out.");
 }
-
-
-
-
 function showCookieBannerIfNeeded() {
   const decision = getCookie("krillion_cookies");
   if (!decision) {
     cookieBanner.classList.remove("hidden");
   }
 }
-
 function acceptCookies() {
   setCookie("krillion_cookies", "accepted", 365);
   cookieBanner.classList.add("hidden");
-  
   if (currentUser) {
     saveUser(currentUser);
   }
   showToast("Cookies allowed. Preferences will be remembered.");
 }
-
 function rejectCookies() {
   setCookie("krillion_cookies", "rejected", 365);
   cookieBanner.classList.add("hidden");
-  
   localStorage.removeItem("krillion_user");
   deleteCookie("krillion_user");
   showToast("Cookies rejected. Sign-in will only last this session.");
 }
-
-
-
-
 function escapeHtml(text) {
   const el = document.createElement("div");
   el.textContent = text;
   return el.innerHTML;
 }
-
 function editDistance(a, b) {
   const rows = Array.from({ length: a.length + 1 }, (_, i) => [i]);
   for (let j = 0; j <= b.length; j++) rows[0][j] = j;
-
   for (let i = 1; i <= a.length; i++) {
     for (let j = 1; j <= b.length; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
@@ -261,13 +202,10 @@ function editDistance(a, b) {
   }
   return rows[a.length][b.length];
 }
-
-
 function similarityScore(promptText, query) {
   const prompt = promptText.toLowerCase();
   const queryWords = query.split(/\s+/).filter(Boolean);
   const promptWords = prompt.replace(/[^a-z0-9\s]/g, "").split(/\s+/);
-
   let wordTotal = 0;
   for (const qWord of queryWords) {
     let best = 0;
@@ -281,20 +219,13 @@ function similarityScore(promptText, query) {
     }
     wordTotal += best;
   }
-
   const wordScore = wordTotal / queryWords.length;
   const fullScore = 1 - editDistance(query, prompt) / Math.max(query.length, prompt.length);
   return Math.max(wordScore, fullScore) * 100;
 }
-
-
-
-
-
 function findMatches(query) {
   const exact = prompts.filter(p => p.prompt.toLowerCase().includes(query));
   if (exact.length) return { items: exact };
-
   if (!autocorrectEnabled) {
     return {
       items: [],
@@ -302,13 +233,10 @@ function findMatches(query) {
       muted: true,
     };
   }
-
   const scored = prompts
     .map(item => ({ item, score: similarityScore(item.prompt, query) }))
     .sort((a, b) => b.score - a.score);
-
   if (!scored.length) return { items: [] };
-
   const close = scored.filter(s => s.score >= FUZZY_THRESHOLD);
   if (close.length) {
     return {
@@ -317,33 +245,25 @@ function findMatches(query) {
       suggestion: close[0].item.prompt,
     };
   }
-
   return {
     items: [scored[0].item],
     notice: "No exact match — showing closest prompt:",
     suggestion: scored[0].item.prompt,
   };
 }
-
-
-
-
 function updateCounter(shown, filtered) {
   const total = prompts.length;
   counterDiv.innerHTML = filtered
     ? `Showing: <strong>${shown}</strong> / <strong>${total}</strong> Prompts`
     : `Available Prompts: <strong>${total}</strong>`;
 }
-
 function setNotice({ notice, suggestion, muted } = {}) {
   bannerDiv.replaceChildren();
   if (!notice) return;
-
   const text = document.createElement("span");
   text.textContent = notice;
   if (muted) text.className = "muted";
   bannerDiv.append(text);
-
   if (suggestion) {
     const button = document.createElement("button");
     button.type = "button";
@@ -356,7 +276,6 @@ function setNotice({ notice, suggestion, muted } = {}) {
     bannerDiv.append(" ", button);
   }
 }
-
 function renderTierGroup(prompt, tier) {
   const answers = prompt.tiers[tier.key] || [];
   const chips = answers.length
@@ -364,24 +283,20 @@ function renderTierGroup(prompt, tier) {
         .map(a => `<button type="button" class="answer-chip" title="Click to copy">${escapeHtml(a)}</button>`)
         .join("")
     : `<span class="empty-msg">No answers listed in this tier</span>`;
-
   return `
     <div class="tier-group" data-tier="${tier.key}">
       <div class="tier-label">${tier.label}</div>
       <div class="answers-list">${chips}</div>
     </div>`;
 }
-
 function renderCards(items) {
   if (!items.length) {
     resultsDiv.innerHTML = "";
     return;
   }
-
   const tiers = selectedTier === "all"
     ? TIERS
     : TIERS.filter(t => t.key === selectedTier);
-
   resultsDiv.innerHTML = items
     .map(prompt => `
       <div class="prompt-card">
@@ -390,32 +305,24 @@ function renderCards(items) {
       </div>`)
     .join("");
 }
-
 function render() {
   const query = searchInput.value.trim().toLowerCase();
-
   if (!query) {
     setNotice();
     updateCounter(prompts.length, false);
     renderCards(prompts);
     return;
   }
-
   const result = findMatches(query);
   setNotice(result);
   updateCounter(result.items.length, true);
   renderCards(result.items);
 }
-
-
-
-
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
     return true;
   } catch {
-    
     const area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
@@ -433,7 +340,6 @@ async function copyText(text) {
     return ok;
   }
 }
-
 let toastTimer;
 function showToast(message) {
   toastDiv.textContent = message;
@@ -441,24 +347,17 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastDiv.classList.remove("show"), TOAST_MS);
 }
-
 resultsDiv.addEventListener("click", async event => {
   const chip = event.target.closest(".answer-chip");
   if (!chip) return;
-
   const text = chip.textContent;
   const ok = await copyText(text);
   showToast(ok ? `Copied: ${text}` : "Couldn't copy. Select the text and copy it manually.");
-
   if (ok) {
     chip.classList.add("copied");
     setTimeout(() => chip.classList.remove("copied"), TOAST_MS);
   }
 });
-
-
-
-
 function setAutocorrect(enabled) {
   autocorrectEnabled = enabled;
   autocorrectToggle.classList.toggle("on", enabled);
@@ -467,7 +366,6 @@ function setAutocorrect(enabled) {
   toggleLabel.classList.toggle("off", !enabled);
   render();
 }
-
 autocorrectToggle.addEventListener("click", () => setAutocorrect(!autocorrectEnabled));
 autocorrectToggle.addEventListener("keydown", event => {
   if (event.key === "Enter" || event.key === " ") {
@@ -475,7 +373,6 @@ autocorrectToggle.addEventListener("keydown", event => {
     setAutocorrect(!autocorrectEnabled);
   }
 });
-
 tierButtons.forEach(button => {
   button.addEventListener("click", () => {
     tierButtons.forEach(b => {
@@ -488,16 +385,10 @@ tierButtons.forEach(button => {
     render();
   });
 });
-
 searchInput.addEventListener("input", render);
-
 signOutBtn.addEventListener("click", signOut);
 cookieAccept.addEventListener("click", acceptCookies);
 cookieReject.addEventListener("click", rejectCookies);
-
-
-
-
 function showLoadError() {
   resultsDiv.innerHTML = `
     <div class="prompt-card">
@@ -508,21 +399,15 @@ function showLoadError() {
       </p>
     </div>`;
 }
-
-
 currentUser = loadUser();
 updateAuthUI();
 showCookieBannerIfNeeded();
-
-
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initGoogleSignIn);
 } else {
   initGoogleSignIn();
 }
-
 resultsDiv.innerHTML = `<p class="empty-msg">Loading prompts…</p>`;
-
 fetch(DATA_URL)
   .then(response => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
