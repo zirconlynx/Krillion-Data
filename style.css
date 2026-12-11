@@ -110,6 +110,7 @@ button {
 /* Presence widget */
 .presence-widget {
   position: relative;
+  z-index: 350;
 }
 
 .presence-btn {
@@ -117,10 +118,10 @@ button {
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: #131922;
+  border: 1px solid #232d3b;
   border-radius: 999px;
-  color: var(--text);
+  color: #e6edf3;
   font-size: 0.8rem;
   font-weight: bold;
   cursor: pointer;
@@ -129,70 +130,74 @@ button {
 }
 
 .presence-btn:hover {
-  border-color: var(--clever);
-  background: var(--card-raised);
+  border-color: #2ec4b6;
+  background: #1b232e;
 }
 
 .presence-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--schooler);
-  box-shadow: 0 0 0 3px rgba(63, 185, 80, 0.2);
+  background: #3fb950;
+  box-shadow: 0 0 0 3px rgba(63, 185, 80, 0.25);
   flex-shrink: 0;
 }
 
 .presence-label {
-  color: var(--text);
+  color: #e6edf3;
 }
 
 .presence-panel {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 10px);
   right: 0;
-  min-width: 220px;
-  max-width: 280px;
-  padding: 10px;
+  width: 260px;
+  padding: 12px;
   background: #131922;
+  background-color: #131922;
   border: 1px solid #232d3b;
   border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-  z-index: 400;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  z-index: 500;
 }
 
 .presence-panel-title {
-  padding: 2px 6px 8px;
-  font-size: 0.8rem;
+  padding: 0 4px 10px;
+  font-size: 0.78rem;
   font-weight: bold;
-  color: var(--krillion);
+  color: #e3b341;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.5px;
 }
 
 .presence-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  max-height: 200px;
+  max-height: 220px;
   overflow-y: auto;
+  background: transparent;
 }
 
 .presence-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 6px;
-  border-radius: 6px;
+  gap: 10px;
+  padding: 9px 8px;
+  border-radius: 8px;
+  background: #1b232e;
+  margin-bottom: 4px;
 }
 
-.presence-item:hover {
-  background: var(--card-raised);
+.presence-item:last-child {
+  margin-bottom: 0;
 }
 
 .presence-item-name {
   font-size: 0.85rem;
-  color: var(--text);
+  font-weight: bold;
+  color: #e6edf3;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -200,25 +205,28 @@ button {
 
 .presence-item-badge {
   flex-shrink: 0;
-  font-size: 0.7rem;
-  color: var(--muted);
+  font-size: 0.68rem;
+  color: #8b949e;
   text-transform: uppercase;
   letter-spacing: 0.3px;
 }
 
 .presence-empty {
-  padding: 10px 6px;
-  color: var(--muted);
+  padding: 14px 8px;
+  color: #8b949e;
   font-size: 0.85rem;
   font-style: italic;
+  text-align: center;
+  background: #1b232e;
+  border-radius: 8px;
 }
 
 .presence-panel-hint {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #232d3b;
   font-size: 0.7rem;
-  color: var(--muted);
+  color: #8b949e;
   text-align: center;
 }
 
@@ -283,6 +291,7 @@ button {
 .user-menu {
   position: relative;
   flex-shrink: 0;
+  z-index: 350;
 }
 
 .user-menu-btn {
@@ -334,7 +343,7 @@ button {
   border: 1px solid #232d3b;
   border-radius: 12px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-  z-index: 400;
+  z-index: 500;
   display: flex;
   flex-direction: column;
   gap: 2px;
