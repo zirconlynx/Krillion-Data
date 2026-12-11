@@ -5,8 +5,8 @@ const DATA_URL =
 const FUZZY_THRESHOLD = 45;
 const TOAST_MS = 1400;
 const PRESENCE_KEY = "krillion_presence";
-const PRESENCE_STALE_MS = 15000;
-const PRESENCE_BEAT_MS = 4000;
+const PRESENCE_STALE_MS = 20000;
+const PRESENCE_BEAT_MS = 3000;
 const SESSION_ID = (() => {
   let id = sessionStorage.getItem("krillion_sid");
   if (!id) {
@@ -54,7 +54,6 @@ const userAvatar = document.getElementById("userAvatar");
 const userName = document.getElementById("userName");
 const dropdownName = document.getElementById("dropdownName");
 const dropdownEmail = document.getElementById("dropdownEmail");
-const signOutBtn = document.getElementById("signOutBtn");
 const cookieBanner = document.getElementById("cookieBanner");
 const cookieAccept = document.getElementById("cookieAccept");
 const cookieReject = document.getElementById("cookieReject");
@@ -66,7 +65,6 @@ const presencePanelTitle = document.getElementById("presencePanelTitle");
 const presenceList = document.getElementById("presenceList");
 const presenceWidget = document.getElementById("presenceWidget");
 
-/* ---------- cookies / auth ---------- */
 function setCookie(name, value, days = 30) {
   const expires = new Date(Date.now() + days * 864e5).toUTCString();
   document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
@@ -176,7 +174,6 @@ function rejectCookies() {
   showToast("Cookies rejected. Sign-in will only last this session.");
 }
 
-/* ---------- live clock ---------- */
 function updateClock() {
   if (!liveClock) return;
   const now = new Date();
@@ -186,7 +183,6 @@ function updateClock() {
   liveClock.textContent = `${hh}:${mm}:${ss}`;
 }
 
-/* ---------- presence (local / multi-tab) ---------- */
 function readPresenceMap() {
   try {
     const raw = localStorage.getItem(PRESENCE_KEY);
@@ -200,7 +196,7 @@ function writePresenceMap(map) {
   try {
     localStorage.setItem(PRESENCE_KEY, JSON.stringify(map));
   } catch {
-    /* ignore quota */
+    /* ignore */
   }
 }
 
@@ -208,7 +204,9 @@ function prunePresence(map) {
   const now = Date.now();
   const next = {};
   for (const [id, entry] of Object.entries(map)) {
-    if (entry && now - entry.ts < PRESENCE_STALE_MS) next[id] = entry;
+    if (entry && typeof entry.ts === "number" && now - entry.ts < PRESENCE_STALE_MS) {
+      next[id] = entry;
+    }
   }
   return next;
 }
@@ -216,13 +214,13 @@ function prunePresence(map) {
 function beatPresence() {
   const map = prunePresence(readPresenceMap());
   const name = currentUser
-    ? currentUser.name || currentUser.email || "User"
+    ? (currentUser.name || currentUser.email || "User")
     : "Guest";
   map[SESSION_ID] = {
     id: SESSION_ID,
-    name,
+    name: String(name),
     signedIn: Boolean(currentUser),
-    email: currentUser ? currentUser.email || "" : "",
+    email: currentUser ? (currentUser.email || "") : "",
     ts: Date.now(),
   };
   writePresenceMap(map);
@@ -256,9 +254,10 @@ function getPresenceEntries() {
 function filteredPresence() {
   const mode = PRESENCE_MODES[presenceModeIndex].id;
   const all = getPresenceEntries();
-  if (mode === "signed") return all.filter(e => e.signedIn);
-  if (mode === "active_signed") return all.filter(e => e.signedIn);
-  return all; // active (everyone with a recent heartbeat)
+  if (mode === "signed" || mode === "active_signed") {
+    return all.filter(e => e.signedIn);
+  }
+  return all;
 }
 
 function renderPresence() {
@@ -270,41 +269,40 @@ function renderPresence() {
   if (presencePanelTitle) {
     presencePanelTitle.textContent = mode.title;
   }
-  if (presenceList) {
-    if (!list.length) {
-      presenceList.innerHTML = `<li class="presence-empty">No one here yet</li>`;
-    } else {
-      presenceList.innerHTML = list
-        .map(e => {
-          const badge = e.signedIn ? "signed in" : "guest";
-          const self = e.id === SESSION_ID ? " (you)" : "";
-          return `<li class="presence-item">
-            <span class="presence-item-name">${escapeHtml(e.name)}${self}</span>
-            <span class="presence-item-badge">${badge}</span>
-          </li>`;
-        })
-        .join("");
-    }
+  if (!presenceList) return;
+
+  if (!list.length) {
+    presenceList.innerHTML = `<li class="presence-empty">No one here yet</li>`;
+    return;
   }
+
+  presenceList.innerHTML = list
+    .map(e => {
+      const badge = e.signedIn ? "signed in" : "guest";
+      const self = e.id === SESSION_ID ? " (you)" : "";
+      return `<li class="presence-item">
+        <span class="presence-item-name">${escapeHtml(e.name || "User")}${self}</span>
+        <span class="presence-item-badge">${badge}</span>
+      </li>`;
+    })
+    .join("");
+}
+
+function openPresencePanel() {
+  beatPresence();
+  if (presencePanel) presencePanel.classList.remove("hidden");
 }
 
 function cyclePresenceMode() {
   presenceModeIndex = (presenceModeIndex + 1) % PRESENCE_MODES.length;
-  renderPresence();
+  beatPresence();
   if (presencePanel) presencePanel.classList.remove("hidden");
-}
-
-function togglePresencePanel() {
-  if (!presencePanel) return;
-  presencePanel.classList.toggle("hidden");
 }
 
 function initPresence() {
   try {
     presenceChannel = new BroadcastChannel("krillion_presence");
-    presenceChannel.onmessage = () => {
-      renderPresence();
-    };
+    presenceChannel.onmessage = () => renderPresence();
   } catch {
     presenceChannel = null;
   }
@@ -320,7 +318,12 @@ function initPresence() {
   if (presenceBtn) {
     presenceBtn.addEventListener("click", event => {
       event.stopPropagation();
-      cyclePresenceMode();
+      const isOpen = presencePanel && !presencePanel.classList.contains("hidden");
+      if (isOpen) {
+        cyclePresenceMode();
+      } else {
+        openPresencePanel();
+      }
     });
   }
 
@@ -331,7 +334,6 @@ function initPresence() {
   });
 }
 
-/* ---------- search / render ---------- */
 function escapeHtml(text) {
   const el = document.createElement("div");
   el.textContent = text;
@@ -595,7 +597,6 @@ function showLoadError() {
     </div>`;
 }
 
-/* boot */
 currentUser = loadUser();
 updateAuthUI();
 showCookieBannerIfNeeded();
