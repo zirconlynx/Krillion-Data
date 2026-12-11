@@ -12,7 +12,6 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
   <link rel="stylesheet" href="style.css" />
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -22,7 +21,10 @@
       <div class="header-right">
         <div id="promptCounter" class="prompt-counter">Available Prompts: <strong>0</strong></div>
         <div id="authArea" class="auth-area">
-          <div id="googleBtnContainer" class="google-btn-container"></div>
+          <div id="authButtons" class="auth-buttons">
+            <a href="signup.html" class="auth-btn signup-btn">Sign up</a>
+            <a href="login.html" class="auth-btn login-btn">Log in</a>
+          </div>
           <div id="userChip" class="user-chip hidden">
             <img id="userAvatar" class="user-avatar" alt="" />
             <span id="userName" class="user-name"></span>
