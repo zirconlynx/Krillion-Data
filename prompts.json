@@ -2407,5 +2407,148 @@
     "deep cut": ["Red Cap","Wrackspurt","Snooping Evil","Billywig","Graphorn","Nundu","Zouwu","Fwooper","Jobberknoll","Knarl"],
     "krillion": ["Bundimun","Chizpurfle","Glumbumble","Pogrebin","Mackled Malaclaw"]
   }
+},
+  {
+  "prompt": "Name a word people say instead of swearing",
+  "tiers": {
+    "plankton": ["Darn","Dang","Shoot","Heck","Gosh","Jeez","Frick","Freaking","Oh My Gosh","Oh My Goodness"],
+    "too clever": ["Fudge","Gee","Geez","Crud","Flipping","Fricking","Drat","Rats","Shucks","Sugar"],
+    "schooler": ["Golly","Bother","Blast","Son of a Gun","Fiddlesticks","Holy Mackerel","Holy Guacamole","Holy Cannoli","Jiminy Cricket","Gee Whiz"],
+    "rare": ["Son of a Biscuit","Gee Whillikers","Golly Gee","Dadgum","Dadburn","What the Sam Hill","Sam Hill","Dickens","Consarn It","Gadzooks","Kuso"],
+    "deep cut": ["Odds Bodkins","Pish","Pshaw","By Jingo","Lord Love a Duck","Plague Take It","Gracious Sakes Alive","Land of Goshen","Caesar's Ghost"],
+    "krillion": []
+  }
+},
+{
+  "prompt": "Name a thing that can be eaten raw",
+  "tiers": {
+    "plankton": ["Apple","Carrot","Cucumber","Banana","Tomato","Fish"],
+    "too clever": ["Lettuce","Strawberry","Grape","Celery","Bell Pepper","Onion","Radish","Avocado","Orange","Pineapple"],
+    "schooler": ["Pear","Cherry","Mango","Peach","Plum","Watermelon","Blueberry","Raspberry","Blackberry","Kiwi"],
+    "rare": ["Asparagus","Artichoke Heart","Fennel","Jicama","Kohlrabi","Endive","Arugula","Beet","Snap Pea","Snow Pea"],
+    "deep cut": ["Celeriac","Daikon","Sunchoke","Nopales","Chayote","Bok Choy","Mizuna","Tatsoi","Watercress","Sorrel"],
+    "krillion": ["Feijoa","Medlar","Atemoya","Black Sapote","Canistel","Jabuticaba","Kiwano","Pepino"]
+  }
+},
+{
+  "prompt": "Name a flower",
+  "tiers": {
+    "plankton": ["Rose","Tulip","Daisy","Sunflower","Daffodil"],
+    "too clever": ["Lily","Orchid","Carnation","Violet","Poppy","Dandelion","Bluebell","Iris","Lavender","Chrysanthemum"],
+    "schooler": ["Hyacinth","Marigold","Peony","Buttercup","Snowdrop","Crocus","Primrose","Pansy","Petunia","Geranium"],
+    "rare": ["Columbine","Yarrow","Wallflower","Stock","Phlox","Verbena","Salvia","Impatiens","Astilbe","Alstroemeria"],
+    "deep cut": ["Acidanthera","Agastache","Amsonia","Arctotis","Aubrieta","Baptisia","Bletilla","Boltonia","Brodiaea","Brunnera","Uvularia"],
+    "krillion": ["Poached Egg Plant","Kadupul Flower","Jade Vine","Chocolate Cosmos","Black Bat Flower","Monkey Face Orchid","Naked Man Orchid","Flying Duck Orchid","Holy Ghost Orchid","Swaddled Babies Orchid"]
+  }
+},
+{
+  "prompt": "Name a country in Europe",
+  "tiers": {
+    "plankton": ["France","Spain","Germany","Italy","United Kingdom"],
+    "too clever": ["Portugal","Greece","Netherlands","Ireland","Poland","Belgium","Switzerland","Sweden","Norway","Austria"],
+    "schooler": ["Denmark","Finland","Iceland","Czechia","Hungary","Croatia","Russia","Turkey","Romania","Ukraine"],
+    "rare": ["Albania","Bosnia and Herzegovina","Estonia","Latvia","Lithuania","Belarus","Luxembourg","Monaco","Cyprus","Kosovo"],
+    "deep cut": ["Georgia","Armenia","Azerbaijan","Northern Ireland","Kazakhstan","Isle of Man","Jersey","Guernsey","Gibraltar","Transnistria"],
+    "krillion": ["Faroe Islands","Northern Cyprus","Abkhazia","South Ossetia"]
+  }
+},
+{
+  "prompt": "Name a thing a coach might say",
+  "tiers": {
+    "plankton": ["Good job","Let's go","Hustle","Focus","Again"],
+    "too clever": ["One more rep","Stay with it","Dig deep","Keep moving","Lock in","Push through","Great effort","Run it back","Get there","All right, team"],
+    "schooler": ["Listen up","Take a knee","Give me ten","Pick it up","Keep your head up","Stay low","Move your feet","Finish strong","Set the tone","Play hard","GG"],
+    "rare": ["Hold the line","Keep possession","Press high","Drop back","Mark up","Check your shoulder","Support the ball","Win the rebound","Drive the lane","Set the screen"],
+    "deep cut": ["Seal your man","Scramble back","Wall up","Dig in","Swing it","Reverse the field","Overlap","Underlap","High line","Low block"],
+    "krillion": ["Cage the ball","Set the trap","Bite on the feint","Ice the screen","Hedge and recover","Blue the pick","Princeton offense","Spain pick and roll"]
+  }
+},
+{
+  "prompt": "Name a film franchise",
+  "tiers": {
+    "plankton": ["Star Wars","Harry Potter","Marvel Cinematic Universe","James Bond","The Lord of the Rings","Fast & Furious","Jurassic Park","Mission: Impossible","Pirates of the Caribbean","Toy Story"],
+    "too clever": ["Indiana Jones","The Hunger Games","Twilight","Transformers","Star Trek","The Matrix","Shrek","Spider-Man","The Avengers","X-Men"],
+    "schooler": ["Die Hard","The Godfather","Planet of the Apes","Jaws","Ice Age","Despicable Me","Kung Fu Panda","How to Train Your Dragon","Madagascar","Cars"],
+    "rare": ["Venom","MonsterVerse","Knives Out","Blade","Fifty Shades","Police Academy","The Naked Gun","The Pink Panther","Carry On","The Muppets"],
+    "deep cut": ["Annabelle","Magic Mike","The Princess Diaries","Herbie","Free Willy","Air Bud","Diary of a Wimpy Kid","Riddick","xXx","The Equalizer","Female Prisoner Scorpion"],
+    "krillion": ["Lone Wolf and Cub","Otoko wa Tsurai yo","Fantômas","Olsen Gang","Ghoulies","Andy Hardy","Ma and Pa Kettle","Francis the Talking Mule","Don Camillo","Dr. Mabuse"]
+  }
+},
+{
+  "prompt": "Name a dish made with lamb",
+  "tiers": {
+    "plankton": ["Lamb Chop","Roast Lamb","Lamb Stew","Lamb Curry","Shepherd's Pie"],
+    "too clever": ["Moussaka","Kebab","Gyro","Biryani","Rogan Josh","Tagine","Lamb Kebabs","Lamb Burger","Lamb Rack","Leg Of Lamb"],
+    "schooler": ["Moussaka With Lamb","Cottage Pie With Lamb","Lamb Hotpot","Navarin","Irish Stew","Pastitsio","Lamb Vindaloo","Lamb Korma","Lamb Saag","Lamb Masala","Lamb Soup"],
+    "rare": ["Curry Goat Style Lamb","Lamb Empanada","Lamb Pastilla","Balkan Lamb","Lamb Tagine With Apricots","Lamb Tagine With Prunes","Lamb Keema Matar","Lamb Kofta Curry","Lamb Broth","Lamb Pie With Mint"],
+    "deep cut": ["Lamb Ragu","Lamb Lasagna","Lamb Cannelloni","Lamb Stuffed Aubergine","Lamb And Spinach Pie","Lamb And Feta Pie","Lamb And Olive Tagine","Lamb And Date Tagine","Lamb And Quince Tagine","Lamb Harira"],
+    "krillion": ["Lamb Dopiaza","Lamb Bresaola","Lamb Kapsalon","Lamb Sarma","Lamb Ngoh Hiang","Lamb Usban","Lamb Harvati","Lamb Kokoretsi","Lamb Cevapi","Lamb Chitterlings"]
+  }
+},
+{
+  "prompt": "Name a chewing gum brand",
+  "tiers": {
+    "plankton": ["Wrigley's","Wrigley","Juicy Fruit","Doublemint","Extra","Orbit","Trident","Dentyne","Hubba Bubba","Wrigley's Extra"],
+    "too clever": ["Bubblicious","Bubble Yum","Bazooka","Bazooka Joe","Double Bubble","Dubble Bubble","Eclipse","Stride","Ice Breakers","Airwaves"],
+    "schooler": ["Big League Chew","Topps","Hollywood","Altoids","Nicorette","PUR","Bubble Tape","Trident Splash","Trident Vitality","Extra Professional"],
+    "rare": ["Fleer","Clorets","Freedent","Adams","Black Jack","Beemans","Teaberry","Winterfresh","Simply Gum","Glee Gum"],
+    "deep cut": ["V6","Chicza","Xylichew","Mastika","Super Bubble","Beechies","Beechnut","Chewels","Jolt","Go Gum","Marukawa"],
+    "krillion": []
+  }
+},
+{
+  "prompt": "Name a soda flavor",
+  "tiers": {
+    "plankton": ["Cola","Root Beer","Orange","Lemon-Lime","Grape"],
+    "too clever": ["Ginger Ale","Apple","Cherry","Cream Soda","Dr Pepper","Lemon","Strawberry","Mountain Dew"],
+    "schooler": ["Cherry Cola","Vanilla Cola","Lime","Pineapple","Watermelon","Peach","Raspberry","Mango","Fruit Punch","Blue Raspberry"],
+    "rare": ["Sarsaparilla","Yuzu","Tamarind","Hibiscus","Kola Champagne","Cucumber","Elderflower","Moxie","Irn-Bru","Inca Kola","Apricot"],
+    "deep cut": ["Dandelion and Burdock","Chinotto","Spruce Beer","Cel-Ray","Kvass"],
+    "krillion": ["Malta","Tarkhun","Mauby"]
+  }
+},
+{
+  "prompt": "Name something people bump into in the dark",
+  "tiers": {
+    "plankton": ["Table","Chair","Door","Wall","Bed","Sofa","Doorframe","Corner","Counter","Desk"],
+    "too clever": ["Person","Bedside Table","Ottoman","Bench","Kitchen Chair","Desk Chair","Office Chair","Armchair","Folding Chair","Piano"],
+    "schooler": ["Footstool","High Chair","Lounge Chair","Recliner","Camp Chair","Step Stool","Bar Stool","Piano Bench","Drum Kit","Shoe Rack"],
+    "rare": ["Speaker","Guitar Stand","Music Stand","Microphone Stand","Umbrella Stand","Folding Table","Camping Table","Breakfast Bar","Cabinet Handle","Drawer Pull","Soda"],
+    "deep cut": ["Cat Bed","Garden Tool Rack","Raised Garden Bed","Garden Edging"],
+    "krillion": ["Organ Bench","Firewood Rack","Pool Cover Roller","Toilet Tank","Fan Base"]
+  }
+},
+{
+  "prompt": "Name a dessert made with chocolate",
+  "tiers": {
+    "plankton": ["Chocolate Cake","Brownies","Chocolate Chip Cookies","Chocolate Ice Cream","Chocolate Mousse"],
+    "too clever": ["Chocolate Pudding","Chocolate Fudge","Chocolate Truffles","Chocolate Chip Muffins","Chocolate Cupcakes","Chocolate Cheesecake","Chocolate Tart","Chocolate Souffle","Chocolate Donut","Chocolate Eclair"],
+    "schooler": ["Devil's Food Cake","Chocolate Meringue Pie","Chocolate Swirl Cheesecake","Chocolate Lava Cake","Chocolate Bundt Cake","Chocolate Éclair Cake","Chocolate Chip Brownies","Chocolate Peanut Butter Bars","Chocolate Cream Pie","Chocolate Custard","Dubai Chocolate"],
+    "rare": ["Chocolate Fritters","Chocolate Bread Pudding","Chocolate Pumpkin Pie","Chocolate Chess Pie","Chocolate Torte","Chocolate Almond Cake","Chocolate Chip Pie","Chocolate Meringue Roll","Chocolate Bavarian Cream","Chocolate Dacquoise"],
+    "deep cut": ["Chocolate Pistachio Cake","Chocolate Hazelnut Torte","Chocolate Chestnut Cake","Chocolate Beet Cake","Chocolate Mayonnaise Cake","Chocolate Water Cake","Chocolate Tahini Brownies","Chocolate Avocado Pudding","Chocolate Kahlua Cake","Chocolate Flourless Torte"],
+    "krillion": ["Chocolate Marjolaine","Chocolate Doberge Cake","Chocolate Kransekake","Chocolate Sfenj","Chocolate Vacherin","Chocolate Sans Rival","Chocolate Merveilleux","Chocolate Pastiera","Chocolate Basler Läckerli","Chocolate Bolo de Rolo"]
+  }
+},
+{
+  "prompt": "Name a streamer or influencer",
+  "tiers": {
+    "plankton": ["MrBeast","Kai Cenat","Ninja","IShowSpeed","PewDiePie","Pokimane","Charli D'Amelio","Logan Paul","Jake Paul","Addison Rae"],
+    "too clever": ["xQc","Adin Ross","Khaby Lame","Kim Kardashian","Kylie Jenner","Dr Disrespect","KSI","Markiplier","Dream","Andrew Tate"],
+    "schooler": ["Shroud","Tfue","Amouranth","Ludwig","Sykkuno","Disguised Toast","Corpse Husband","TommyInnit","Technoblade","Jacksepticeye"],
+    "rare": ["Mizkif","Summit1g","Sodapoppin","Destiny","GeorgeNotFound","Sapnap","Tubbo","Lazarbeam","Clix","Bugha","Ironmouse"],
+    "deep cut": ["Fuslie","LilyPichu","Rubius","AuronPlay","TheGrefg","Avani Gregg","Nessa Barrett","Baby Ariel","Unspeakable","Typical Gamer"],
+    "krillion": ["Forsen","Kripparrian","CohhCarnage","Giantwaffle","Pestily","Distortion2","Maximilian Dood","Erobb221","Pokelawls"]
+  }
+},
+{
+  "prompt": "Name a type of structure built underground",
+  "tiers": {
+    "plankton": ["Tunnel","Basement","Subway","Bunker"],
+    "too clever": ["Mine","Cellar","Sewer"],
+    "schooler": ["Catacombs","Storm Shelter","Underground Car Park","Crypt","Well","Missile Silo","Septic Tank","Storm Drain","Tomb","Crawl Space"],
+    "rare": ["Cistern","Underground City","Particle Accelerator"],
+    "deep cut": ["Kiva"],
+    "krillion": ["Hypogeum","Souterrain","Qanat"]
+  }
 }
 ]
