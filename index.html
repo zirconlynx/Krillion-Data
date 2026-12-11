@@ -7,7 +7,6 @@
   <meta name="referrer" content="no-referrer-when-downgrade" />
   <title>Krillion Answer Key Search</title>
   <link rel="stylesheet" href="style.css" />
-  
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="script.js" defer></script>
 </head>
@@ -18,7 +17,6 @@
       <div class="header-right">
         <div id="promptCounter" class="prompt-counter">Available Prompts: <strong>0</strong></div>
         <div id="authArea" class="auth-area">
-          
           <div id="googleBtnContainer" class="google-btn-container"></div>
           <div id="userChip" class="user-chip hidden">
             <img id="userAvatar" class="user-avatar" alt="" />
@@ -29,7 +27,6 @@
       </div>
     </header>
     <p class="subtitle">Pick a rarity, type a keyword, then click any answer to copy it.</p>
-
     <div class="tier-bar" id="tierBar" role="group" aria-label="Rarity">
       <button type="button" class="tier-btn active" data-tier="krillion" aria-pressed="true">ONE IN A KRILLION (+100)</button>
       <button type="button" class="tier-btn" data-tier="deep cut" aria-pressed="false">DEEP CUT (+85)</button>
@@ -39,7 +36,6 @@
       <button type="button" class="tier-btn" data-tier="plankton" aria-pressed="false">PLANKTON (+10)</button>
       <button type="button" class="tier-btn" data-tier="all" aria-pressed="false">ALL TIERS</button>
     </div>
-
     <div class="controls-row">
       <input
         type="search"
@@ -55,15 +51,10 @@
         <span id="toggleLabel" class="toggle-label">Autocorrect ON</span>
       </div>
     </div>
-
     <div id="autocorrectBanner" class="autocorrect-banner" aria-live="polite"></div>
-
     <div id="results"></div>
   </main>
-
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  
   <div id="cookieBanner" class="cookie-banner hidden" role="dialog" aria-label="Cookie consent">
     <div class="cookie-content">
       <p>
