@@ -2990,5 +2990,159 @@
     "deep cut": ["Clute","Richwood","Brazoria","Sweeny","Palacios","Falfurrias","Hebbronville","Premont","Fort Stockton","Pecos"],
     "krillion": ["Venus","Giddings","Bellville","Hempstead","West","Groesbeck","Teague","Marlin","Hearne","Westworth Village"]
     }
+  },
+  {
+    "prompt": "Name an animal with four legs",
+    "tiers": {
+    "plankton": ["Dog","Cat","Horse","Cow","Elephant"],
+    "too clever": ["Lion","Tiger","Bear","Sheep","Pig","Goat","Zebra","Giraffe","Rabbit","Donkey"],
+    "schooler": ["Rhinoceros","Hippopotamus","Camel","Llama","Alpaca","Fox","Wolf","Squirrel","Hamster","Guinea Pig","Lynx"],
+    "rare": ["Tapir","Okapi","Aardvark","Wolverine","Stoat","Caracal","Serval","Ocelot","Snow Leopard","Giant Anteater"],
+    "deep cut": ["Quoll","Numbat","Bilby","Tenrec","Zorilla","Grison","Tayra","Kinkajou","Gerenuk","Saiga"],
+    "krillion": ["Solenodon","Desman","Pacarana","Kodkod","Kouprey","Dibatag","Hirola","Zoker","Tuco-Tuco","Titicaca Water Frog"]
+    }
+  },
+  {
+    "prompt": "Name something that glows",
+    "tiers": {
+    "plankton": ["Firefly","Glow Stick","Light Bulb","Moon","Sun","Candle","Fire"],
+    "too clever": ["Night Light","Glow-in-the-Dark Stars","Embers","Neon Sign","Rudolph's Nose","Christmas Lights","Phone","Stars","Flashlight","Lamp"],
+    "schooler": ["Jellyfish","Anglerfish","Glowworm","Lava","Lava Lamp","Lightsaber","Jack-o'-Lantern","Lantern","Screen","Exit Sign"],
+    "rare": ["Bioluminescent Plankton","Radium","Kryptonite","E.T.'s Finger","Tinker Bell","Watch Dial","Bride","Face","Comet","Meteor"],
+    "deep cut": ["Will-o'-the-Wisp","Lanternfish"],
+    "krillion": ["Uranium Glass","Tonic Water","Firefly Squid","Ball Lightning","Click Beetle","Railroad Worm","Sea Firefly","Tritium"]
+    }
+  },
+  {
+    "prompt": "Name something people use to soften a landing",
+    "tiers": {
+    "plankton": ["Cushion","Pillow","Mat","Mattress","Trampoline","Sofa"],
+    "too clever": ["Parachute","Foam","Airbag","Water","Blanket","Gym Mat","Exercise Mat","Tumbling Mat","Crash Mat","Bounce House"],
+    "schooler": ["Sand","Snow","Padded Mat","Foam Pad","Landing Mat","Yoga Mat","Floor Exercise Mat","Sprung Floor","Floor Padding","Foam Floor Tiles"],
+    "rare": ["Tumbling Track","Spring Floor","Sprung Dance Floor","Rubber Floor Tiles","Playground Flooring","Rubber Playground Tiles","Rubber Mulch","Foam Block","Spotting Mat","Air Track"],
+    "deep cut": ["Foam Jump Pad","Inflatable Stunt Mat","Stunt Boxes","Rescue Air Cushion","Inflatable Jump Bag","Landing Leg Shock Absorber","Airplane Float","Pontoon Float"],
+    "krillion": ["Engineered Wood Fiber","Parawing","Model Rocket Recovery System","Drone Airbag","Honeycomb Crush Pad","Oleo-Pneumatic Strut","Landing Shock Strut","Helicopter Skid Gear"]
+    }
+  },
+  {
+    "prompt": "Name a type of investment",
+    "tiers": {
+    "plankton": ["Stocks","Stock","Shares","Bonds","Mutual Fund","Real Estate","Gold","Commodity","Bitcoin","Savings Account","House"],
+    "too clever": ["ETF","Index Fund","Silver","Cryptocurrency","Ethereum","Certificate of Deposit","Money Market","Treasury Bond","Corporate Bond","401(k)"],
+    "schooler": ["REIT","Treasury Bill","Municipal Bond","Annuity","Futures","Angel Investing","Crowdfunding","Peer-to-Peer Lending","Wine","Antiques"],
+    "rare": ["Junk Bonds","Timberland","MLP","Warrant","Swap","Structured Note","Mortgage-Backed Securities","CMBS","Self-Storage","Laundromat"],
+    "deep cut": ["Collateralized Loan Obligation","Cat Bond","Life Settlement","Viatical Settlement"],
+    "krillion": []
+    }
+  },
+  {
+    "prompt": "Name something with holes to let water through",
+    "tiers": {
+    "plankton": ["Colander","Vegetable Strainer","Tea Bag","Shower Head","Plant Pot","Earth"],
+    "too clever": ["Strainer","Sieve","Pasta Strainer","Slotted Spoon","Tea Strainer","Coffee Filter","Water Filter","Handheld Showerhead","Garden Sprinkler","Lawn Sprinkler"],
+    "schooler": ["Rice Strainer","Mesh Strainer","Berry Basket","Pasta Pot Insert","Frying Basket","Deep Fryer Basket","Air Fryer Basket","Steamer Basket","Bamboo Steamer","Vegetable Steamer Insert"],
+    "rare": ["Rice Washing Basket","Rice Sieve","Noodle Basket","Wire Strainer","Salad Spinner Basket","Spaghetti Insert","Pot Lid","Straining Lid","Soup Skimmer","Skimmer"],
+    "deep cut": ["Strain-and-Pour Saucepan Lid","Espresso Puck Screen","Espresso Group Head Shower Screen","Portafilter Basket","Jam Bag","Mash Basket","False Bottom","Brew Kettle Screen","Drip Ring","Tree Watering Bag"],
+    "krillion": ["Hops Basket","Mash Tun Screen","Oyster Cage","Trash Rack","Fish Screen","Drain Dome","Centrifuge Basket","Gold Pan Classifier"]
+    }
+  },
+  {
+    "prompt": "Name a job in fashion",
+    "tiers": {
+    "plankton": ["Model","Fashion Designer","Designer"],
+    "too clever": ["Stylist","Fashion Photographer"],
+    "schooler": ["Seamstress","Tailor","Makeup Artist","Fashion Editor","Hairdresser","Creative Director","Shoemaker"],
+    "rare": ["Fashion Buyer","Pattern Maker","Textile Designer","Fashion Illustrator","Publicist","Fit Model","Sample Maker","Fashion Journalist","Showroom Manager"],
+    "deep cut": ["Visual Merchandiser","Milliner","Casting Director"],
+    "krillion": ["Trend Forecaster","Dresser"]
+    }
+  },
+  {
+    "prompt": "Name a country ending in a consonant",
+    "tiers": {
+    "plankton": ["Japan","Spain","Brazil","Egypt","Ireland","Sweden","Poland","Portugal","United States","England"],
+    "too clever": ["United Kingdom","Scotland","Thailand","Vietnam","Finland","Iceland","Denmark","Belgium","Switzerland","New Zealand"],
+    "schooler": ["Wales","Sudan","Lebanon","Jordan","Nepal","Ecuador","Qatar","Kuwait","Yemen","Oman","Saint Kitts and Nevis"],
+    "rare": ["Uzbekistan","Bahrain","Bhutan","Niger","Maldives","Azerbaijan","South Sudan","Liechtenstein","Mauritius","Gabon"],
+    "deep cut": [],
+    "krillion": ["Seychelles","East Timor"]
+    }
+  },
+  {
+    "prompt": "Name a word that can follow \"sea\"",
+    "tiers": {
+    "plankton": ["Food","Shell","Weed","Side","Horse","Gull","Lion","Shore","Sick","Level"],
+    "too clever": ["Water","Bed","Breeze","Turtle","Star","Urchin","Otter","Cucumber","Bass","Monkey"],
+    "schooler": ["Man","Captain","Anemone","Snake","Serpent","Dog","Legs","Plane","Board","Coast"],
+    "rare": ["Mount","Way","Ward","Fan","Trout","Squirt","Angel","Trials","Fowl","King"],
+    "deep cut": ["Biscuit","Butterfly","Bag","Craft","Lettuce","Grapes","Perch","Spider","Lavender","Cook"],
+    "krillion": ["New","Pen","Hare","Pie","Room","Pink","Robin","Wasp","Kale","Holly"]
+    }
+  },
+  {
+    "prompt": "Name a piece of sports equipment",
+    "tiers": {
+    "plankton": ["Ball","Bat","Glove","Helmet","Racket"],
+    "too clever": ["Football","Basketball","Baseball","Tennis Ball","Hockey Stick","Skateboard","Golf Club","Sneakers","Stopwatch","Whistle"],
+    "schooler": ["Tennis Racket","Baseball Glove","Baseball Bat","Basketball Hoop","Golf Ball","Golf Tee","Golf Bag","Ice Skate","Roller Skate","Inline Skate","Stud"],
+    "rare": ["Tackle Pad","Practice Cone","Starting Block","Relay Baton","Hurdle","Hammer Throw Hammer","Pole Vault Pole","Cricket Pad","Wicket Keeper Gloves","Goalkeeper Gloves"],
+    "deep cut": ["Quiver","Archery Target","Crossbow","Fencing Foil","Epee","Sabre","Fencing Mask","Sailing Helmet","Rowing Seat","Starting Pistol"],
+    "krillion": ["Surf Wax","Mogul Ski","Curling Broom","Curling Stone","Sepaktakraw Ball","Sepaktakraw Net","Korfball Pole","Petanque Ball","Batting Tee","Pommel Horse"]
+    }
+  },
+  {
+    "prompt": "Name something you find in a kitchen pantry",
+    "tiers": {
+    "plankton": ["Cereal","Pasta","Rice","Canned Food","Flour"],
+    "too clever": ["Sugar","Salt","Bread","Cooking Oil","Coffee","Tea","Spices","Peanut Butter","Beans","Crackers"],
+    "schooler": ["Soup","Baking Soda","Baking Powder","Honey","Jam","Potatoes","Onions","Garlic","Oatmeal","Pasta Sauce"],
+    "rare": ["Instant Coffee","Powdered Milk","Evaporated Milk","Condensed Milk","Rice Cakes","Granola","Trail Mix","Dried Fruit","Nuts","Almonds","Plutonium"],
+    "deep cut": ["Nutritional Yeast","Tapioca Pearls","Millet","Buckwheat","Wheat Germ","Soup Base","Star Anise","Cardamom Pods","Rapadura","Fonio"],
+    "krillion": ["Date Sugar","Arrowroot Powder","Sorghum","Amaranth","Crystallized Ginger"]
+    }
+  },
+  {
+    "prompt": "Name a team sport",
+    "tiers": {
+    "plankton": ["Soccer","Basketball","Baseball","American Football","Ice Hockey","Volleyball","Cricket","Rugby","Softball","Lacrosse"],
+    "too clever": ["Netball","Water Polo"],
+    "schooler": ["Handball","Field Hockey","Ultimate Frisbee","Dodgeball","Rowing","Curling","Cheerleading","Polo","Bobsled","Tug of War","Formula One"],
+    "rare": ["Camogie","Ringette","Sepak Takraw","Kho Kho","Underwater Hockey","Underwater Rugby","Canoe Polo","Bicycle Polo","Horseball","Elephant Polo"],
+    "deep cut": ["Jugger","Buzkashi","Calcio Storico","Bo-Taoshi","Hornussen","Chinlone","Jokgu","Oina","Lapta","Brannboll"],
+    "krillion": ["Episkyros","Harpastum","Knattleikr","Pitz","Chunkey","Pelota Mixteca","Kok Boru","Nzango","Yubi Lakpi","Ulak Tartysh"]
+    }
+  },
+  {
+    "prompt": "Name a job in a grocery store",
+    "tiers": {
+    "plankton": ["Cashier","Stocker","Bagger","Manager","Clerk"],
+    "too clever": ["Customer Service Representative","Assistant Manager","Deli Clerk","Produce Clerk","Bakery Clerk","Cart Attendant","Cash Office Clerk","Meat Clerk","Pharmacy Technician","Night Stocker"],
+    "schooler": ["Assistant Store Director","Department Manager","Front End Supervisor","Shift Supervisor","Head Cashier","Courtesy Clerk","Checker","Frozen Food Clerk","Dairy Clerk","Seafood Clerk"],
+    "rare": ["Frozen Food Manager","Seafood Manager","Meat Manager","Dairy Manager","Floral Manager","Lead Bagger","Night Crew Lead","Receiving Manager","Produce Receiver","Bakery Production Clerk"],
+    "deep cut": ["Meat Wrapper Clerk","HBC Clerk","GM Clerk","Center Store Manager","Perishable Manager","Deli Wrapper","Bakery Fryer","Cake Artist","Frozen Associate","Seafood Counter Worker"],
+    "krillion": ["Scale Clerk","Demonstrator","Tare Clerk","Facing Clerk","Aisle Reset Clerk","Sign Maker","Sticker Clerk","Coupon Clerk","Deli Trimmer","Shelf Tag Clerk"]
+    }
+  },
+  {
+    "prompt": "Name a symptom of a cold",
+    "tiers": {
+    "plankton": ["Runny Nose","Sneezing","Cough","Sore Throat","Stuffy Nose","Can't Breathe"],
+    "too clever": ["Congestion","Fever","Headache","Fatigue","Malaise","Chills","Watery Eyes","Sniffles"],
+    "schooler": ["Body Aches","Hoarseness","Postnasal Drip","Sinus Pressure","Swollen Nasal Passages","Nasal Drip","Mucus","Loss of Appetite","Mild Fever","Scratchy Throat"],
+    "rare": ["Ear Pressure","Ear Fullness","Mild Chills","Runny Eyes","Postnasal Mucus","Nasal Stuffiness","Throat Irritation","Throat Pain","Coughing Up Mucus","Dry Throat"],
+    "deep cut": ["Coryza","Nasal Discharge","Laryngitis","Slight Fever","Warm Skin","Heavy Head","Irritable Throat","Inflamed Throat","Mucus Build-Up","Respiratory Congestion"],
+    "krillion": ["Acute Coryza","Epiphora","Faucial Irritation","Subfebrile Temperature"]
+    }
+  },
+  {
+    "prompt": "Name a compound word with \"house\"",
+    "tiers": {
+    "plankton": ["Household","Housewife","Housework","Housekeeper","Greenhouse","Lighthouse","Warehouse","Treehouse","Farmhouse","Doghouse"],
+    "too clever": ["Houseboat","Houseplant","Housefly","Houseguest","Housemate","Housewarming","Birdhouse","Clubhouse","Courthouse","Firehouse"],
+    "schooler": ["Housecoat","Housebroken","Housebound","Housemaid","Househusband","Schoolhouse","Madhouse","Boathouse","Bathhouse","Henhouse"],
+    "rare": ["Housebreaking","Housetrain","Housemaster","Housemother","Housetop","Housewares","Housesitter","Houselights","Roundhouse","Alehouse"],
+    "deep cut": ["Houseroom","Housedress","Housefather","Houseboy","Houseparent","Houseproud","Housebreaker","Blockhouse","Customhouse","Meetinghouse"],
+    "krillion": ["Barrelhouse","Countinghouse","Packinghouse","Charterhouse","Deckhouse","Dosshouse","Gashouse"]
+    }
   }
 ]
