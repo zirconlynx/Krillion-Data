@@ -18,15 +18,33 @@
   <nav class="top-bar" id="topBar">
     <div class="top-bar-inner">
       <span class="top-bar-brand">KRILLION PROMPTS</span>
-      <div class="top-bar-right">
-        <div id="authButtons" class="auth-buttons">
-          <a href="auth.html?mode=signup" class="auth-btn signup-btn">Sign up</a>
-          <a href="auth.html?mode=login" class="auth-btn login-btn">Log in</a>
-        </div>
-        <div id="userChip" class="user-chip hidden">
+
+      <div id="authButtons" class="auth-buttons">
+        <a href="auth.html?mode=signup" class="auth-btn signup-btn">Sign up</a>
+        <a href="auth.html?mode=login" class="auth-btn login-btn">Log in</a>
+      </div>
+
+      <div id="userMenu" class="user-menu hidden">
+        <button type="button" id="userMenuBtn" class="user-menu-btn" aria-haspopup="true" aria-expanded="false">
           <img id="userAvatar" class="user-avatar" alt="" />
           <span id="userName" class="user-name"></span>
-          <button type="button" id="signOutBtn" class="sign-out-btn" title="Sign out">Sign out</button>
+        </button>
+        <div id="userDropdown" class="user-dropdown hidden" role="menu">
+          <div class="user-dropdown-header">
+            <div id="dropdownName" class="dropdown-name"></div>
+            <div id="dropdownEmail" class="dropdown-email"></div>
+          </div>
+          <div class="user-dropdown-divider"></div>
+          <button type="button" class="user-dropdown-item" role="menuitem" data-action="settings">
+            <span class="dropdown-icon">⚙</span> Settings
+          </button>
+          <button type="button" class="user-dropdown-item" role="menuitem" data-action="help">
+            <span class="dropdown-icon">?</span> Help
+          </button>
+          <div class="user-dropdown-divider"></div>
+          <button type="button" class="user-dropdown-item danger" role="menuitem" id="signOutBtn" data-action="signout">
+            <span class="dropdown-icon">→</span> Sign out
+          </button>
         </div>
       </div>
     </div>

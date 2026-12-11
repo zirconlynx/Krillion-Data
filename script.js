@@ -1,7 +1,7 @@
 "use strict";
 const DATA_URL =
   "https://raw.githubusercontent.com/zirconlynx/Krillion-Data/refs/heads/main/prompts.json";
-const FUZZY_THRESHOLD = 45; 
+const FUZZY_THRESHOLD = 45;
 const TOAST_MS = 1400;
 const TIERS = [
   { key: "krillion",   label: "One in a Krillion (+100)" },
@@ -14,7 +14,8 @@ const TIERS = [
 let prompts = [];
 let selectedTier = "krillion";
 let autocorrectEnabled = true;
-let currentUser = null; 
+let currentUser = null;
+
 const searchInput = document.getElementById("searchInput");
 const resultsDiv = document.getElementById("results");
 const bannerDiv = document.getElementById("autocorrectBanner");
@@ -24,13 +25,18 @@ const tierButtons = document.querySelectorAll(".tier-btn");
 const autocorrectToggle = document.getElementById("autocorrectToggle");
 const toggleLabel = document.getElementById("toggleLabel");
 const authButtons = document.getElementById("authButtons");
-const userChip = document.getElementById("userChip");
+const userMenu = document.getElementById("userMenu");
+const userMenuBtn = document.getElementById("userMenuBtn");
+const userDropdown = document.getElementById("userDropdown");
 const userAvatar = document.getElementById("userAvatar");
 const userName = document.getElementById("userName");
+const dropdownName = document.getElementById("dropdownName");
+const dropdownEmail = document.getElementById("dropdownEmail");
 const signOutBtn = document.getElementById("signOutBtn");
 const cookieBanner = document.getElementById("cookieBanner");
 const cookieAccept = document.getElementById("cookieAccept");
 const cookieReject = document.getElementById("cookieReject");
+
 function setCookie(name, value, days = 30) {
   const expires = new Date(Date.now() + days * 864e5).toUTCString();
   document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
@@ -45,6 +51,7 @@ function deleteCookie(name) {
 function cookiesAllowed() {
   return getCookie("krillion_cookies") === "accepted";
 }
+
 function saveUser(user) {
   currentUser = user;
   const payload = JSON.stringify(user);
@@ -54,13 +61,16 @@ function saveUser(user) {
   }
   updateAuthUI();
 }
+
 function clearUser() {
   currentUser = null;
   localStorage.removeItem("krillion_user");
   localStorage.removeItem("krillion_remember");
   deleteCookie("krillion_user");
+  closeUserMenu();
   updateAuthUI();
 }
+
 function loadUser() {
   let raw = localStorage.getItem("krillion_user");
   if (!raw && cookiesAllowed()) {
@@ -73,37 +83,68 @@ function loadUser() {
     return null;
   }
 }
+
 function updateAuthUI() {
   if (currentUser) {
     if (authButtons) authButtons.classList.add("hidden");
-    userChip.classList.remove("hidden");
-    userAvatar.src = currentUser.picture || "";
-    userAvatar.alt = currentUser.name || "";
-    userName.textContent = currentUser.name || "User";
-    userName.title = currentUser.email || "";
+    if (userMenu) userMenu.classList.remove("hidden");
+    const name = currentUser.name || "User";
+    const email = currentUser.email || "";
+    const picture = currentUser.picture || "";
+    if (userAvatar) {
+      userAvatar.src = picture;
+      userAvatar.alt = name;
+      userAvatar.style.display = picture ? "block" : "none";
+    }
+    if (userName) userName.textContent = name;
+    if (dropdownName) dropdownName.textContent = name;
+    if (dropdownEmail) dropdownEmail.textContent = email;
   } else {
-    userChip.classList.add("hidden");
+    if (userMenu) userMenu.classList.add("hidden");
     if (authButtons) authButtons.classList.remove("hidden");
+    closeUserMenu();
   }
 }
+
+function openUserMenu() {
+  if (!userDropdown || !userMenuBtn) return;
+  userDropdown.classList.remove("hidden");
+  userMenuBtn.setAttribute("aria-expanded", "true");
+  userMenuBtn.classList.add("open");
+}
+
+function closeUserMenu() {
+  if (!userDropdown || !userMenuBtn) return;
+  userDropdown.classList.add("hidden");
+  userMenuBtn.setAttribute("aria-expanded", "false");
+  userMenuBtn.classList.remove("open");
+}
+
+function toggleUserMenu() {
+  if (!userDropdown) return;
+  if (userDropdown.classList.contains("hidden")) openUserMenu();
+  else closeUserMenu();
+}
+
 function signOut() {
   clearUser();
   showToast("Signed out.");
 }
+
 function showCookieBannerIfNeeded() {
   const decision = getCookie("krillion_cookies");
   if (!decision) {
     cookieBanner.classList.remove("hidden");
   }
 }
+
 function acceptCookies() {
   setCookie("krillion_cookies", "accepted", 365);
   cookieBanner.classList.add("hidden");
-  if (currentUser) {
-    saveUser(currentUser);
-  }
+  if (currentUser) saveUser(currentUser);
   showToast("Cookies allowed. Preferences will be remembered.");
 }
+
 function rejectCookies() {
   setCookie("krillion_cookies", "rejected", 365);
   cookieBanner.classList.add("hidden");
@@ -114,11 +155,13 @@ function rejectCookies() {
   updateAuthUI();
   showToast("Cookies rejected. Sign-in will only last this session.");
 }
+
 function escapeHtml(text) {
   const el = document.createElement("div");
   el.textContent = text;
   return el.innerHTML;
 }
+
 function editDistance(a, b) {
   const rows = Array.from({ length: a.length + 1 }, (_, i) => [i]);
   for (let j = 0; j <= b.length; j++) rows[0][j] = j;
@@ -134,6 +177,7 @@ function editDistance(a, b) {
   }
   return rows[a.length][b.length];
 }
+
 function similarityScore(promptText, query) {
   const prompt = promptText.toLowerCase();
   const queryWords = query.split(/\s+/).filter(Boolean);
@@ -155,6 +199,7 @@ function similarityScore(promptText, query) {
   const fullScore = 1 - editDistance(query, prompt) / Math.max(query.length, prompt.length);
   return Math.max(wordScore, fullScore) * 100;
 }
+
 function findMatches(query) {
   const exact = prompts.filter(p => p.prompt.toLowerCase().includes(query));
   if (exact.length) return { items: exact };
@@ -183,12 +228,14 @@ function findMatches(query) {
     suggestion: scored[0].item.prompt,
   };
 }
+
 function updateCounter(shown, filtered) {
   const total = prompts.length;
   counterDiv.innerHTML = filtered
     ? `Showing: <strong>${shown}</strong> / <strong>${total}</strong> Prompts`
     : `Available Prompts: <strong>${total}</strong>`;
 }
+
 function setNotice({ notice, suggestion, muted } = {}) {
   bannerDiv.replaceChildren();
   if (!notice) return;
@@ -208,6 +255,7 @@ function setNotice({ notice, suggestion, muted } = {}) {
     bannerDiv.append(" ", button);
   }
 }
+
 function renderTierGroup(prompt, tier) {
   const answers = prompt.tiers[tier.key] || [];
   const chips = answers.length
@@ -221,6 +269,7 @@ function renderTierGroup(prompt, tier) {
       <div class="answers-list">${chips}</div>
     </div>`;
 }
+
 function renderCards(items) {
   if (!items.length) {
     resultsDiv.innerHTML = "";
@@ -237,6 +286,7 @@ function renderCards(items) {
       </div>`)
     .join("");
 }
+
 function render() {
   const query = searchInput.value.trim().toLowerCase();
   if (!query) {
@@ -250,6 +300,7 @@ function render() {
   updateCounter(result.items.length, true);
   renderCards(result.items);
 }
+
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -272,6 +323,7 @@ async function copyText(text) {
     return ok;
   }
 }
+
 let toastTimer;
 function showToast(message) {
   toastDiv.textContent = message;
@@ -279,6 +331,7 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastDiv.classList.remove("show"), TOAST_MS);
 }
+
 resultsDiv.addEventListener("click", async event => {
   const chip = event.target.closest(".answer-chip");
   if (!chip) return;
@@ -290,6 +343,7 @@ resultsDiv.addEventListener("click", async event => {
     setTimeout(() => chip.classList.remove("copied"), TOAST_MS);
   }
 });
+
 function setAutocorrect(enabled) {
   autocorrectEnabled = enabled;
   autocorrectToggle.classList.toggle("on", enabled);
@@ -298,6 +352,7 @@ function setAutocorrect(enabled) {
   toggleLabel.classList.toggle("off", !enabled);
   render();
 }
+
 autocorrectToggle.addEventListener("click", () => setAutocorrect(!autocorrectEnabled));
 autocorrectToggle.addEventListener("keydown", event => {
   if (event.key === "Enter" || event.key === " ") {
@@ -305,6 +360,7 @@ autocorrectToggle.addEventListener("keydown", event => {
     setAutocorrect(!autocorrectEnabled);
   }
 });
+
 tierButtons.forEach(button => {
   button.addEventListener("click", () => {
     tierButtons.forEach(b => {
@@ -317,10 +373,46 @@ tierButtons.forEach(button => {
     render();
   });
 });
+
 searchInput.addEventListener("input", render);
-if (signOutBtn) signOutBtn.addEventListener("click", signOut);
+
+/* User menu */
+if (userMenuBtn) {
+  userMenuBtn.addEventListener("click", event => {
+    event.stopPropagation();
+    toggleUserMenu();
+  });
+}
+
+if (userDropdown) {
+  userDropdown.addEventListener("click", event => {
+    const item = event.target.closest("[data-action]");
+    if (!item) return;
+    const action = item.dataset.action;
+    closeUserMenu();
+    if (action === "signout") {
+      signOut();
+    } else if (action === "settings") {
+      showToast("Settings coming soon.");
+    } else if (action === "help") {
+      showToast("Help coming soon.");
+    }
+  });
+}
+
+document.addEventListener("click", event => {
+  if (userMenu && !userMenu.contains(event.target)) {
+    closeUserMenu();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeUserMenu();
+});
+
 cookieAccept.addEventListener("click", acceptCookies);
 cookieReject.addEventListener("click", rejectCookies);
+
 function showLoadError() {
   resultsDiv.innerHTML = `
     <div class="prompt-card">
@@ -331,9 +423,11 @@ function showLoadError() {
       </p>
     </div>`;
 }
+
 currentUser = loadUser();
 updateAuthUI();
 showCookieBannerIfNeeded();
+
 resultsDiv.innerHTML = `<p class="empty-msg">Loading prompts…</p>`;
 fetch(DATA_URL)
   .then(response => {
