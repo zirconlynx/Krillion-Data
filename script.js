@@ -24,6 +24,7 @@ const toastDiv = document.getElementById("toast");
 const tierButtons = document.querySelectorAll(".tier-btn");
 const autocorrectToggle = document.getElementById("autocorrectToggle");
 const toggleLabel = document.getElementById("toggleLabel");
+const authButtons = document.getElementById("authButtons");
 const googleBtnContainer = document.getElementById("googleBtnContainer");
 const userChip = document.getElementById("userChip");
 const userAvatar = document.getElementById("userAvatar");
@@ -58,6 +59,7 @@ function saveUser(user) {
 function clearUser() {
   currentUser = null;
   localStorage.removeItem("krillion_user");
+  localStorage.removeItem("krillion_remember");
   deleteCookie("krillion_user");
   updateAuthUI();
 }
@@ -112,14 +114,16 @@ function handleCredentialResponse(response) {
 }
 function updateAuthUI() {
   if (currentUser) {
+    if (authButtons) authButtons.classList.add("hidden");
     googleBtnContainer.classList.add("hidden");
     userChip.classList.remove("hidden");
     userAvatar.src = currentUser.picture || "";
-    userAvatar.alt = currentUser.name;
-    userName.textContent = currentUser.name;
-    userName.title = currentUser.email;
+    userAvatar.alt = currentUser.name || "";
+    userName.textContent = currentUser.name || "User";
+    userName.title = currentUser.email || "";
   } else {
     userChip.classList.add("hidden");
+    if (authButtons) authButtons.classList.remove("hidden");
     googleBtnContainer.classList.remove("hidden");
   }
 }
@@ -179,7 +183,10 @@ function rejectCookies() {
   setCookie("krillion_cookies", "rejected", 365);
   cookieBanner.classList.add("hidden");
   localStorage.removeItem("krillion_user");
+  localStorage.removeItem("krillion_remember");
   deleteCookie("krillion_user");
+  currentUser = null;
+  updateAuthUI();
   showToast("Cookies rejected. Sign-in will only last this session.");
 }
 function escapeHtml(text) {

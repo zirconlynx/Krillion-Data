@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign up or log in to Krillion Prompts." />
+  <title>Sign in — Krillion Prompts</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a href="index.html" class="auth-back">← Back to prompts</a>
+
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" data-mode="login">Log in</button>
+      <button type="button" class="auth-tab" id="tabSignup" role="tab" aria-selected="false" data-mode="signup">Sign up</button>
+    </div>
+
+    <!-- Login form -->
+    <form id="loginForm" class="auth-form" novalidate>
+      <h1 class="auth-title">Log in</h1>
+      <p class="auth-subtitle">Welcome back. Enter your details to continue.</p>
+
+      <label class="auth-label" for="loginEmail">Email</label>
+      <input
+        type="email"
+        id="loginEmail"
+        name="email"
+        class="auth-input"
+        placeholder="you@example.com"
+        autocomplete="email"
+        required
+      />
+
+      <label class="auth-label" for="loginPassword">Password</label>
+      <input
+        type="password"
+        id="loginPassword"
+        name="password"
+        class="auth-input"
+        placeholder="••••••••"
+        autocomplete="current-password"
+        required
+        minlength="6"
+      />
+
+      <div class="auth-row">
+        <label class="auth-check">
+          <input type="checkbox" id="remember" name="remember" />
+          <span>Remember me</span>
+        </label>
+        <a href="#" class="auth-link" id="forgotLink">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="auth-submit">Log in</button>
+    </form>
+
+    <!-- Signup form -->
+    <form id="signupForm" class="auth-form hidden" novalidate>
+      <h1 class="auth-title">Sign up</h1>
+      <p class="auth-subtitle">Create an account to save preferences and more.</p>
+
+      <label class="auth-label" for="signupName">Display name</label>
+      <input
+        type="text"
+        id="signupName"
+        name="name"
+        class="auth-input"
+        placeholder="Your name"
+        autocomplete="name"
+        required
+      />
+
+      <label class="auth-label" for="signupEmail">Email</label>
+      <input
+        type="email"
+        id="signupEmail"
+        name="email"
+        class="auth-input"
+        placeholder="you@example.com"
+        autocomplete="email"
+        required
+      />
+
+      <label class="auth-label" for="signupPassword">Password</label>
+      <input
+        type="password"
+        id="signupPassword"
+        name="password"
+        class="auth-input"
+        placeholder="At least 6 characters"
+        autocomplete="new-password"
+        required
+        minlength="6"
+      />
+
+      <label class="auth-label" for="signupConfirm">Confirm password</label>
+      <input
+        type="password"
+        id="signupConfirm"
+        name="confirm"
+        class="auth-input"
+        placeholder="Repeat password"
+        autocomplete="new-password"
+        required
+        minlength="6"
+      />
+
+      <label class="auth-check terms">
+        <input type="checkbox" id="terms" name="terms" required />
+        <span>I agree to the terms and cookie policy</span>
+      </label>
+
+      <button type="submit" class="auth-submit">Create account</button>
+    </form>
+
+    <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    (function () {
+      const loginForm = document.getElementById("loginForm");
+      const signupForm = document.getElementById("signupForm");
+      const tabLogin = document.getElementById("tabLogin");
+      const tabSignup = document.getElementById("tabSignup");
+      const message = document.getElementById("authMessage");
+      const forgot = document.getElementById("forgotLink");
+
+      function showMsg(text, isError) {
+        message.textContent = text;
+        message.className = "auth-message" + (isError ? " error" : " success");
+      }
+
+      function setMode(mode) {
+        const isLogin = mode === "login";
+        loginForm.classList.toggle("hidden", !isLogin);
+        signupForm.classList.toggle("hidden", isLogin);
+        tabLogin.classList.toggle("active", isLogin);
+        tabSignup.classList.toggle("active", !isLogin);
+        tabLogin.setAttribute("aria-selected", String(isLogin));
+        tabSignup.setAttribute("aria-selected", String(!isLogin));
+        message.textContent = "";
+        message.className = "auth-message";
+        // keep URL in sync
+        const url = new URL(window.location.href);
+        url.searchParams.set("mode", mode);
+        history.replaceState(null, "", url);
+      }
+
+      // Initial mode from query string
+      const params = new URLSearchParams(window.location.search);
+      const initial = params.get("mode") === "signup" ? "signup" : "login";
+      setMode(initial);
+
+      tabLogin.addEventListener("click", () => setMode("login"));
+      tabSignup.addEventListener("click", () => setMode("signup"));
+
+      loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const remember = document.getElementById("remember").checked;
+
+        if (!email || !password) {
+          showMsg("Please enter both email and password.", true);
+          return;
+        }
+
+        const user = {
+          name: email.split("@")[0] || "User",
+          email: email,
+          picture: "",
+          sub: "local-" + btoa(email).slice(0, 12),
+        };
+
+        try {
+          localStorage.setItem("krillion_user", JSON.stringify(user));
+          if (remember) localStorage.setItem("krillion_remember", "1");
+          showMsg("Logged in successfully. Redirecting…", false);
+          setTimeout(() => { window.location.href = "index.html"; }, 700);
+        } catch {
+          showMsg("Could not save session. Check browser storage.", true);
+        }
+      });
+
+      signupForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("signupName").value.trim();
+        const email = document.getElementById("signupEmail").value.trim();
+        const password = document.getElementById("signupPassword").value;
+        const confirm = document.getElementById("signupConfirm").value;
+        const terms = document.getElementById("terms").checked;
+
+        if (!name || !email || !password) {
+          showMsg("Please fill in all fields.", true);
+          return;
+        }
+        if (password.length < 6) {
+          showMsg("Password must be at least 6 characters.", true);
+          return;
+        }
+        if (password !== confirm) {
+          showMsg("Passwords do not match.", true);
+          return;
+        }
+        if (!terms) {
+          showMsg("Please accept the terms to continue.", true);
+          return;
+        }
+
+        const user = {
+          name: name,
+          email: email,
+          picture: "",
+          sub: "local-" + btoa(email).slice(0, 12),
+        };
+
+        try {
+          localStorage.setItem("krillion_user", JSON.stringify(user));
+          localStorage.setItem("krillion_remember", "1");
+          showMsg("Account created. Redirecting…", false);
+          setTimeout(() => { window.location.href = "index.html"; }, 700);
+        } catch {
+          showMsg("Could not save session. Check browser storage.", true);
+        }
+      });
+
+      forgot.addEventListener("click", function (e) {
+        e.preventDefault();
+        showMsg("Password reset is not available in this demo.", true);
+      });
+    })();
+  </script>
+</body>
+</html>
