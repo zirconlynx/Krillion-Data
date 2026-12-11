@@ -3,7 +3,6 @@
   display: none !important;
 }
 
-/* ===== Friends widget ===== */
 .friends-widget {
   position: relative;
   z-index: 350;
@@ -138,7 +137,6 @@
   outline: 1px solid #2ec4b6;
 }
 
-/* ===== Profile card ===== */
 .profile-card {
   position: fixed;
   z-index: 600;
@@ -200,7 +198,6 @@
   cursor: default;
 }
 
-/* ===== Chat window ===== */
 .chat-window {
   position: fixed;
   right: 16px;
@@ -343,6 +340,165 @@
 
 .chat-send:hover {
   background: #f0c75a;
+}
+
+.notif-widget {
+  position: relative;
+  z-index: 350;
+}
+
+.notif-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: #131922;
+  border: 1px solid #232d3b;
+  border-radius: 999px;
+  color: #e6edf3;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.notif-btn:hover {
+  border-color: #e3b341;
+  background: #1b232e;
+}
+
+.notif-count {
+  min-width: 18px;
+  padding: 1px 6px;
+  background: #f85149;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.notif-count.hidden {
+  display: none !important;
+}
+
+.notif-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 300px;
+  padding: 12px;
+  background: #131922;
+  border: 1px solid #232d3b;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  z-index: 500;
+}
+
+.notif-panel.hidden {
+  display: none !important;
+}
+
+.notif-panel-title {
+  padding: 0 4px 10px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  color: #e3b341;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.notif-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.notif-item {
+  padding: 10px 8px;
+  border-radius: 8px;
+  background: #1b232e;
+  margin-bottom: 6px;
+}
+
+.notif-item-text {
+  font-size: 0.82rem;
+  color: #e6edf3;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.notif-item-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.notif-action {
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid #232d3b;
+  border-radius: 6px;
+  color: #e6edf3;
+  font-size: 0.72rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.notif-action:hover {
+  border-color: #e3b341;
+}
+
+.notif-action.primary {
+  background: #e3b341;
+  border-color: #e3b341;
+  color: #0b0f14;
+}
+
+.notif-action.primary:hover {
+  background: #f0c75a;
+}
+
+.notif-empty {
+  padding: 14px 8px;
+  color: #8b949e;
+  font-size: 0.82rem;
+  font-style: italic;
+  text-align: center;
+  background: #1b232e;
+  border-radius: 8px;
+}
+
+.notif-panel-hint {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #232d3b;
+  font-size: 0.7rem;
+  color: #8b949e;
+  text-align: center;
+}
+
+.friends-item-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.friends-unfriend-btn {
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid #232d3b;
+  border-radius: 6px;
+  color: #8b949e;
+  font-size: 0.7rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.friends-unfriend-btn:hover {
+  border-color: #f85149;
+  color: #f85149;
 }
 
 @media (max-width: 640px) {
