@@ -267,7 +267,7 @@
     "prompt": "Name a sauce or condiment",
     "tiers": {
     "plankton": ["Ketchup","Mustard","Mayonnaise","Barbecue Sauce","Hot Sauce","Soy Sauce","Ranch","Salsa","Relish","Gravy"],
-    "too clever": ["Sriracha","Tabasco","Worcestershire Sauce","Tartar Sauce","Honey Mustard","Vinegar","Hollandaise","Alfredo Sauce","Marinara","Tomato Sauce"],
+    "too clever": ["Sriracha","Tabasco","Worcestershire Sauce","Tartar Sauce","Honey Mustard","Vinegar","Hollandaise","Alfredo Sauce","Marinara","Tomato Sauce","Wasabi"],
     "schooler": ["Aioli","Guacamole","Sweet Chili Sauce","Cheese Sauce","Dijon Mustard","Tzatziki","Chutney","Mint Sauce","Cranberry Sauce","Apple Sauce"],
     "rare": ["Marie Rose Sauce","Piccalilli","Bread Sauce","Velouté","Espagnole","Demi-Glace","Mornay","Bordelaise","Amatriciana","Adobo"],
     "deep cut": ["Beurre Blanc","Romesco","Zhug","Toum","Ajvar","Nuoc Cham","XO Sauce","Cumberland Sauce","Parsley Sauce","Banana Ketchup"],
