@@ -1,17 +1,17 @@
 "use strict";
 
-// ---------------------------------------------------------------
-// Config
-// ---------------------------------------------------------------
+
+
+
 const DATA_URL =
   "https://raw.githubusercontent.com/zirconlynx/Krillion-Data/refs/heads/main/prompts.json";
-const FUZZY_THRESHOLD = 45; // minimum similarity (0-100) to count as a close match
+const FUZZY_THRESHOLD = 45; 
 const TOAST_MS = 1400;
 
-// ★ Replace this with your real Google OAuth 2.0 Web Client ID
-// Create one at https://console.cloud.google.com/apis/credentials
-// Authorized JavaScript origins must include the origin you host this page on
-// (e.g. http://localhost:5500 or https://yourdomain.com)
+
+
+
+
 const GOOGLE_CLIENT_ID = "774598232960-1096n72epds4817t1urq0k101obfrccr.apps.googleusercontent.com";
 
 const TIERS = [
@@ -23,13 +23,13 @@ const TIERS = [
   { key: "plankton",   label: "Plankton (+10)" },
 ];
 
-// ---------------------------------------------------------------
-// State + elements
-// ---------------------------------------------------------------
+
+
+
 let prompts = [];
 let selectedTier = "krillion";
 let autocorrectEnabled = true;
-let currentUser = null; // { name, email, picture, sub }
+let currentUser = null; 
 
 const searchInput = document.getElementById("searchInput");
 const resultsDiv = document.getElementById("results");
@@ -49,9 +49,9 @@ const cookieBanner = document.getElementById("cookieBanner");
 const cookieAccept = document.getElementById("cookieAccept");
 const cookieReject = document.getElementById("cookieReject");
 
-// ---------------------------------------------------------------
-// Cookie + localStorage helpers
-// ---------------------------------------------------------------
+
+
+
 function setCookie(name, value, days = 30) {
   const expires = new Date(Date.now() + days * 864e5).toUTCString();
   document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
@@ -88,7 +88,7 @@ function clearUser() {
 }
 
 function loadUser() {
-  // Prefer localStorage, fall back to cookie
+  
   let raw = localStorage.getItem("krillion_user");
   if (!raw && cookiesAllowed()) {
     raw = getCookie("krillion_user");
@@ -101,9 +101,9 @@ function loadUser() {
   }
 }
 
-// ---------------------------------------------------------------
-// Google Sign-In
-// ---------------------------------------------------------------
+
+
+
 function decodeJwt(token) {
   try {
     const base64Url = token.split(".")[1];
@@ -135,9 +135,9 @@ function handleCredentialResponse(response) {
     sub: payload.sub,
   };
 
-  // Require cookie consent before persisting
+  
   if (!cookiesAllowed()) {
-    // Still sign in for this session, but warn
+    
     currentUser = user;
     updateAuthUI();
     showToast("Signed in for this session. Allow cookies to stay signed in.");
@@ -164,12 +164,12 @@ function updateAuthUI() {
 
 function initGoogleSignIn() {
   if (!window.google || !google.accounts || !google.accounts.id) {
-    // Library not ready yet — retry shortly
+    
     setTimeout(initGoogleSignIn, 200);
     return;
   }
 
-  // Skip if placeholder client id is still present
+  
   if (GOOGLE_CLIENT_ID.includes("YOUR_GOOGLE_CLIENT_ID")) {
     googleBtnContainer.innerHTML = `
       <button type="button" class="sign-in-placeholder" title="Replace GOOGLE_CLIENT_ID in script.js">
@@ -207,9 +207,9 @@ function signOut() {
   showToast("Signed out.");
 }
 
-// ---------------------------------------------------------------
-// Cookie consent
-// ---------------------------------------------------------------
+
+
+
 function showCookieBannerIfNeeded() {
   const decision = getCookie("krillion_cookies");
   if (!decision) {
@@ -220,7 +220,7 @@ function showCookieBannerIfNeeded() {
 function acceptCookies() {
   setCookie("krillion_cookies", "accepted", 365);
   cookieBanner.classList.add("hidden");
-  // If user is already signed in this session, persist them
+  
   if (currentUser) {
     saveUser(currentUser);
   }
@@ -230,15 +230,15 @@ function acceptCookies() {
 function rejectCookies() {
   setCookie("krillion_cookies", "rejected", 365);
   cookieBanner.classList.add("hidden");
-  // Clear any stored user data
+  
   localStorage.removeItem("krillion_user");
   deleteCookie("krillion_user");
   showToast("Cookies rejected. Sign-in will only last this session.");
 }
 
-// ---------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------
+
+
+
 function escapeHtml(text) {
   const el = document.createElement("div");
   el.textContent = text;
@@ -262,7 +262,7 @@ function editDistance(a, b) {
   return rows[a.length][b.length];
 }
 
-// Returns a 0-100 similarity between a search query and a prompt.
+
 function similarityScore(promptText, query) {
   const prompt = promptText.toLowerCase();
   const queryWords = query.split(/\s+/).filter(Boolean);
@@ -287,10 +287,10 @@ function similarityScore(promptText, query) {
   return Math.max(wordScore, fullScore) * 100;
 }
 
-// ---------------------------------------------------------------
-// Searching
-// ---------------------------------------------------------------
-// Returns { items, notice?, suggestion? }
+
+
+
+
 function findMatches(query) {
   const exact = prompts.filter(p => p.prompt.toLowerCase().includes(query));
   if (exact.length) return { items: exact };
@@ -325,9 +325,9 @@ function findMatches(query) {
   };
 }
 
-// ---------------------------------------------------------------
-// Rendering
-// ---------------------------------------------------------------
+
+
+
 function updateCounter(shown, filtered) {
   const total = prompts.length;
   counterDiv.innerHTML = filtered
@@ -407,15 +407,15 @@ function render() {
   renderCards(result.items);
 }
 
-// ---------------------------------------------------------------
-// Copy to clipboard
-// ---------------------------------------------------------------
+
+
+
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
     return true;
   } catch {
-    // Fallback for browsers or contexts where the Clipboard API is blocked.
+    
     const area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
@@ -456,9 +456,9 @@ resultsDiv.addEventListener("click", async event => {
   }
 });
 
-// ---------------------------------------------------------------
-// Controls
-// ---------------------------------------------------------------
+
+
+
 function setAutocorrect(enabled) {
   autocorrectEnabled = enabled;
   autocorrectToggle.classList.toggle("on", enabled);
@@ -495,9 +495,9 @@ signOutBtn.addEventListener("click", signOut);
 cookieAccept.addEventListener("click", acceptCookies);
 cookieReject.addEventListener("click", rejectCookies);
 
-// ---------------------------------------------------------------
-// Boot
-// ---------------------------------------------------------------
+
+
+
 function showLoadError() {
   resultsDiv.innerHTML = `
     <div class="prompt-card">
@@ -509,12 +509,12 @@ function showLoadError() {
     </div>`;
 }
 
-// Restore session
+
 currentUser = loadUser();
 updateAuthUI();
 showCookieBannerIfNeeded();
 
-// Initialize Google button once library is ready
+
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initGoogleSignIn);
 } else {
