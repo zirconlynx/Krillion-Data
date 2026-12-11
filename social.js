@@ -1,11 +1,14 @@
 "use strict";
 
-/* Friends + Chat extension (loads after script.js) */
+/* Friends requests, chat notifications, unfriend */
 (function () {
   const FIREBASE_DB_URL = "https://project-f51d8-default-rtdb.firebaseio.com";
   const FRIENDS_PATH = "friends";
+  const REQUESTS_PATH = "friendRequests";
   const CHATS_PATH = "chats";
+  const NOTIFS_PATH = "notifications";
   const CHAT_POLL_MS = 2500;
+  const NOTIF_POLL_MS = 4000;
 
   function sessionId() {
     let id = sessionStorage.getItem("krillion_sid");
@@ -73,6 +76,10 @@
     return res.json();
   }
 
+  async function fbDelete(path) {
+    await fetch(fbUrl(path), { method: "DELETE", keepalive: true });
+  }
+
   function escapeHtml(text) {
     const el = document.createElement("div");
     el.textContent = text == null ? "" : String(text);
@@ -84,14 +91,23 @@
     if (!toast) return;
     toast.textContent = msg;
     toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 1400);
+    setTimeout(() => toast.classList.remove("show"), 1600);
   }
 
   let friendsMap = {};
+  let incomingRequests = {};
+  let notifications = {};
   let activeChat = null;
   let chatPollTimer = null;
   let localChatMessages = {};
   let profileTarget = null;
+  let ignoredNotifs = {};
+
+  try {
+    ignoredNotifs = JSON.parse(sessionStorage.getItem("krillion_ignored_notifs") || "{}");
+  } catch {
+    ignoredNotifs = {};
+  }
 
   const friendsBtn = document.getElementById("friendsBtn");
   const friendsPanel = document.getElementById("friendsPanel");
@@ -112,6 +128,15 @@
   const chatForm = document.getElementById("chatForm");
   const chatInput = document.getElementById("chatInput");
   const chatCloseBtn = document.getElementById("chatCloseBtn");
+  const notifBtn = document.getElementById("notifBtn");
+  const notifPanel = document.getElementById("notifPanel");
+  const notifList = document.getElementById("notifList");
+  const notifCount = document.getElementById("notifCount");
+  const notifWidget = document.getElementById("notifWidget");
+
+  function isFriend(uid) {
+    return Boolean(friendsMap && friendsMap[uid]);
+  }
 
   async function loadFriends() {
     if (!isSignedIn()) {
@@ -133,6 +158,34 @@
     renderFriends();
   }
 
+  async function loadIncomingRequests() {
+    if (!isSignedIn()) {
+      incomingRequests = {};
+      return;
+    }
+    try {
+      const data = await fbGet(REQUESTS_PATH + "/" + myUid());
+      incomingRequests = data && typeof data === "object" ? data : {};
+    } catch (e) {
+      incomingRequests = {};
+    }
+  }
+
+  async function loadNotifications() {
+    if (!isSignedIn()) {
+      notifications = {};
+      renderNotifications();
+      return;
+    }
+    try {
+      const data = await fbGet(NOTIFS_PATH + "/" + myUid());
+      notifications = data && typeof data === "object" ? data : {};
+    } catch (e) {
+      notifications = {};
+    }
+    renderNotifications();
+  }
+
   function renderFriends() {
     const entries = Object.values(friendsMap || {});
     if (friendsCount) {
@@ -145,7 +198,8 @@
     }
     if (!friendsList) return;
     if (!entries.length) {
-      friendsList.innerHTML = '<li class="friends-empty">No friends yet — add someone from Active users</li>';
+      friendsList.innerHTML =
+        '<li class="friends-empty">No friends yet — send a request from Active users</li>';
       return;
     }
     friendsList.innerHTML = entries
@@ -159,47 +213,243 @@
           (f.signedIn ? "1" : "0") +
           '"><span class="friends-item-name">' +
           escapeHtml(f.name || "User") +
-          '</span><button type="button" class="friends-chat-btn" data-action="chat">Chat</button></li>'
+          '</span><div class="friends-item-actions">' +
+          '<button type="button" class="friends-chat-btn" data-action="chat">Chat</button>' +
+          '<button type="button" class="friends-unfriend-btn" data-action="unfriend">Unfriend</button>' +
+          "</div></li>"
         );
       })
       .join("");
   }
 
-  function isFriend(uid) {
-    return Boolean(friendsMap && friendsMap[uid]);
+  function notifEntries() {
+    const list = [];
+    Object.keys(incomingRequests || {}).forEach(function (fromUid) {
+      const r = incomingRequests[fromUid];
+      if (!r) return;
+      list.push({
+        id: "req_" + fromUid,
+        type: "friend_request",
+        fromUid: fromUid,
+        name: r.name || "User",
+        ts: r.ts || 0,
+        text: (r.name || "Someone") + " sent you a friend request",
+      });
+    });
+    Object.keys(notifications || {}).forEach(function (id) {
+      const n = notifications[id];
+      if (!n || n.read) return;
+      if (ignoredNotifs[id]) return;
+      list.push({
+        id: id,
+        type: n.type || "message",
+        fromUid: n.fromUid,
+        name: n.name || "User",
+        ts: n.ts || 0,
+        text: n.text || "New message",
+      });
+    });
+    list.sort(function (a, b) {
+      return (b.ts || 0) - (a.ts || 0);
+    });
+    return list;
   }
 
-  async function addFriend(peer) {
+  function renderNotifications() {
+    const list = notifEntries();
+    if (notifCount) {
+      if (list.length) {
+        notifCount.textContent = String(list.length);
+        notifCount.classList.remove("hidden");
+      } else {
+        notifCount.classList.add("hidden");
+      }
+    }
+    if (!notifList) return;
+    if (!list.length) {
+      notifList.innerHTML = '<li class="notif-empty">No new notifications</li>';
+      return;
+    }
+    notifList.innerHTML = list
+      .map(function (n) {
+        if (n.type === "friend_request") {
+          return (
+            '<li class="notif-item" data-id="' +
+            escapeHtml(n.id) +
+            '" data-type="friend_request" data-from="' +
+            escapeHtml(n.fromUid) +
+            '" data-name="' +
+            escapeHtml(n.name) +
+            '"><div class="notif-item-text">' +
+            escapeHtml(n.text) +
+            '</div><div class="notif-item-actions">' +
+            '<button type="button" class="notif-action primary" data-action="accept">Accept</button>' +
+            '<button type="button" class="notif-action" data-action="decline">Decline</button>' +
+            "</div></li>"
+          );
+        }
+        return (
+          '<li class="notif-item" data-id="' +
+          escapeHtml(n.id) +
+          '" data-type="message" data-from="' +
+          escapeHtml(n.fromUid || "") +
+          '" data-name="' +
+          escapeHtml(n.name || "User") +
+          '"><div class="notif-item-text">' +
+          escapeHtml(n.text) +
+          '</div><div class="notif-item-actions">' +
+          '<button type="button" class="notif-action primary" data-action="open">Open chat</button>' +
+          '<button type="button" class="notif-action" data-action="ignore">Ignore</button>' +
+          "</div></li>"
+        );
+      })
+      .join("");
+  }
+
+  async function sendFriendRequest(peer) {
     if (!peer || !peer.uid || peer.uid === myUid()) return;
-    const entry = {
-      uid: peer.uid,
-      name: peer.name || "User",
-      signedIn: Boolean(peer.signedIn),
+    if (!isSignedIn()) {
+      showToast("Sign in to send friend requests.");
+      return;
+    }
+    if (!peer.signedIn) {
+      showToast("You can only send requests to signed-in users.");
+      return;
+    }
+    if (isFriend(peer.uid)) {
+      showToast("Already friends.");
+      return;
+    }
+    try {
+      const theirs = await fbGet(REQUESTS_PATH + "/" + myUid() + "/" + peer.uid);
+      if (theirs) {
+        await acceptFriendRequest(peer.uid, peer.name || theirs.name || "User");
+        return;
+      }
+      await fbPut(REQUESTS_PATH + "/" + peer.uid + "/" + myUid(), {
+        fromUid: myUid(),
+        name: myName(),
+        ts: Date.now(),
+      });
+      showToast("Friend request sent to " + (peer.name || "user") + ".");
+      updateProfileFriendBtn("pending");
+    } catch (e) {
+      console.warn(e);
+      showToast("Could not send request. Check Firebase rules.");
+    }
+  }
+
+  async function acceptFriendRequest(fromUid, name) {
+    if (!isSignedIn()) return;
+    const entryMine = {
+      uid: fromUid,
+      name: name || "User",
+      signedIn: true,
       since: Date.now(),
     };
-    friendsMap[peer.uid] = entry;
-    renderFriends();
-    if (isSignedIn() && peer.signedIn) {
+    const entryTheirs = {
+      uid: myUid(),
+      name: myName(),
+      signedIn: true,
+      since: Date.now(),
+    };
+    try {
+      await fbPut(FRIENDS_PATH + "/" + myUid() + "/" + fromUid, entryMine);
+      await fbPut(FRIENDS_PATH + "/" + fromUid + "/" + myUid(), entryTheirs);
+      await fbDelete(REQUESTS_PATH + "/" + myUid() + "/" + fromUid);
       try {
-        await fbPut(FRIENDS_PATH + "/" + myUid() + "/" + peer.uid, entry);
-        await fbPut(FRIENDS_PATH + "/" + peer.uid + "/" + myUid(), {
-          uid: myUid(),
-          name: myName(),
-          signedIn: true,
-          since: Date.now(),
-        });
-        showToast("You and " + peer.name + " are now friends.");
-      } catch (e) {
-        console.warn(e);
-        showToast("Could not save friend. Check Firebase rules.");
-      }
-    } else {
+        await fbDelete(REQUESTS_PATH + "/" + fromUid + "/" + myUid());
+      } catch (_) {}
+      friendsMap[fromUid] = entryMine;
+      delete incomingRequests[fromUid];
+      renderFriends();
+      renderNotifications();
+      showToast("You are now friends with " + (name || "user") + ".");
+      updateProfileFriendBtn();
+    } catch (e) {
+      console.warn(e);
+      showToast("Could not accept request.");
+    }
+  }
+
+  async function declineFriendRequest(fromUid) {
+    try {
+      await fbDelete(REQUESTS_PATH + "/" + myUid() + "/" + fromUid);
+      delete incomingRequests[fromUid];
+      renderNotifications();
+      showToast("Request declined.");
+    } catch (e) {
+      console.warn(e);
+      showToast("Could not decline request.");
+    }
+  }
+
+  async function unfriend(uid, name) {
+    if (!uid) return;
+    if (!isSignedIn()) {
+      delete friendsMap[uid];
       try {
         sessionStorage.setItem("krillion_guest_friends", JSON.stringify(friendsMap));
       } catch (_) {}
-      showToast("Added " + peer.name + " (session only for guests).");
+      renderFriends();
+      showToast("Removed " + (name || "user") + ".");
+      return;
     }
-    updateProfileFriendBtn();
+    try {
+      await fbDelete(FRIENDS_PATH + "/" + myUid() + "/" + uid);
+      await fbDelete(FRIENDS_PATH + "/" + uid + "/" + myUid());
+      delete friendsMap[uid];
+      renderFriends();
+      showToast("Unfriended " + (name || "user") + ".");
+      updateProfileFriendBtn();
+    } catch (e) {
+      console.warn(e);
+      showToast("Could not unfriend.");
+    }
+  }
+
+  async function pushMessageNotification(toUid, preview) {
+    if (!toUid || !isSignedIn()) return;
+    const id = "msg_" + myUid() + "_" + Date.now();
+    try {
+      await fbPut(NOTIFS_PATH + "/" + toUid + "/" + id, {
+        type: "message",
+        fromUid: myUid(),
+        name: myName(),
+        text: myName() + ": " + (preview || "sent you a message"),
+        ts: Date.now(),
+        read: false,
+      });
+    } catch (e) {
+      console.warn("notif failed", e);
+    }
+  }
+
+  async function markNotifRead(id) {
+    if (!isSignedIn() || !id) return;
+    try {
+      await fbPut(NOTIFS_PATH + "/" + myUid() + "/" + id + "/read", true);
+    } catch (_) {}
+    if (notifications[id]) notifications[id].read = true;
+  }
+
+  function ignoreNotif(id) {
+    ignoredNotifs[id] = true;
+    try {
+      sessionStorage.setItem("krillion_ignored_notifs", JSON.stringify(ignoredNotifs));
+    } catch (_) {}
+    markNotifRead(id);
+    renderNotifications();
+  }
+
+  async function checkOutgoingPending(peerUid) {
+    if (!isSignedIn() || !peerUid) return false;
+    try {
+      const data = await fbGet(REQUESTS_PATH + "/" + peerUid + "/" + myUid());
+      return Boolean(data);
+    } catch {
+      return false;
+    }
   }
 
   function openProfile(peer, anchor) {
@@ -211,9 +461,16 @@
     profileCard.classList.remove("hidden");
     if (anchor && anchor.getBoundingClientRect) {
       const r = anchor.getBoundingClientRect();
-      profileCard.style.top = Math.min(window.innerHeight - 140, r.bottom + 8) + "px";
+      profileCard.style.top = Math.min(window.innerHeight - 160, r.bottom + 8) + "px";
       profileCard.style.left = Math.min(window.innerWidth - 240, Math.max(8, r.left)) + "px";
       profileCard.style.right = "auto";
+    }
+    if (peer.signedIn && isSignedIn() && !isFriend(peer.uid)) {
+      checkOutgoingPending(peer.uid).then(function (pending) {
+        if (pending && profileTarget && profileTarget.uid === peer.uid) {
+          updateProfileFriendBtn("pending");
+        }
+      });
     }
   }
 
@@ -222,14 +479,23 @@
     profileTarget = null;
   }
 
-  function updateProfileFriendBtn() {
+  function updateProfileFriendBtn(state) {
     if (!profileFriendBtn || !profileTarget) return;
+    profileFriendBtn.disabled = false;
     if (isFriend(profileTarget.uid)) {
-      profileFriendBtn.textContent = "Friends ✓";
+      profileFriendBtn.textContent = "Unfriend";
+      profileFriendBtn.dataset.mode = "unfriend";
+    } else if (state === "pending") {
+      profileFriendBtn.textContent = "Request sent";
       profileFriendBtn.disabled = true;
+      profileFriendBtn.dataset.mode = "pending";
+    } else if (!profileTarget.signedIn || !isSignedIn()) {
+      profileFriendBtn.textContent = "Sign in to add";
+      profileFriendBtn.disabled = true;
+      profileFriendBtn.dataset.mode = "disabled";
     } else {
       profileFriendBtn.textContent = "Add friend";
-      profileFriendBtn.disabled = false;
+      profileFriendBtn.dataset.mode = "request";
     }
   }
 
@@ -330,6 +596,7 @@
           participants: [myUid(), activeChat.peer.uid],
           updated: Date.now(),
         });
+        await pushMessageNotification(activeChat.peer.uid, msg.text.slice(0, 80));
       } catch (e) {
         console.warn(e);
         showToast("Message failed. Check Firebase rules.");
@@ -377,6 +644,7 @@
       if (friendsPanel.classList.contains("hidden")) {
         loadFriends();
         friendsPanel.classList.remove("hidden");
+        if (notifPanel) notifPanel.classList.add("hidden");
       } else {
         friendsPanel.classList.add("hidden");
       }
@@ -385,7 +653,6 @@
 
   if (friendsList) {
     friendsList.addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-action=chat]");
       var item = e.target.closest(".friends-item");
       if (!item) return;
       e.stopPropagation();
@@ -394,18 +661,70 @@
         name: item.dataset.name,
         signedIn: item.dataset.signed === "1",
       };
-      if (btn) {
+      var action = e.target.closest("[data-action]");
+      if (action && action.dataset.action === "chat") {
         openChat(peer);
         if (friendsPanel) friendsPanel.classList.add("hidden");
+      } else if (action && action.dataset.action === "unfriend") {
+        unfriend(peer.uid, peer.name);
       } else {
         openProfile(peer, item);
       }
     });
   }
 
+  if (notifBtn) {
+    notifBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (!notifPanel) return;
+      if (notifPanel.classList.contains("hidden")) {
+        loadIncomingRequests()
+          .then(function () {
+            return loadNotifications();
+          })
+          .then(function () {
+            notifPanel.classList.remove("hidden");
+          });
+        if (friendsPanel) friendsPanel.classList.add("hidden");
+      } else {
+        notifPanel.classList.add("hidden");
+      }
+    });
+  }
+
+  if (notifList) {
+    notifList.addEventListener("click", function (e) {
+      var item = e.target.closest(".notif-item");
+      if (!item) return;
+      e.stopPropagation();
+      var action = e.target.closest("[data-action]");
+      if (!action) return;
+      var type = item.dataset.type;
+      var from = item.dataset.from;
+      var name = item.dataset.name;
+      var id = item.dataset.id;
+      if (type === "friend_request") {
+        if (action.dataset.action === "accept") acceptFriendRequest(from, name);
+        else if (action.dataset.action === "decline") declineFriendRequest(from);
+      } else if (type === "message") {
+        if (action.dataset.action === "open") {
+          markNotifRead(id);
+          openChat({ uid: from, name: name, signedIn: true });
+          if (notifPanel) notifPanel.classList.add("hidden");
+          renderNotifications();
+        } else if (action.dataset.action === "ignore") {
+          ignoreNotif(id);
+        }
+      }
+    });
+  }
+
   if (profileFriendBtn) {
     profileFriendBtn.addEventListener("click", function () {
-      if (profileTarget) addFriend(profileTarget);
+      if (!profileTarget) return;
+      var mode = profileFriendBtn.dataset.mode;
+      if (mode === "unfriend") unfriend(profileTarget.uid, profileTarget.name);
+      else if (mode === "request") sendFriendRequest(profileTarget);
     });
   }
   if (profileChatBtn) {
@@ -432,6 +751,9 @@
     if (friendsWidget && !friendsWidget.contains(e.target)) {
       if (friendsPanel) friendsPanel.classList.add("hidden");
     }
+    if (notifWidget && !notifWidget.contains(e.target)) {
+      if (notifPanel) notifPanel.classList.add("hidden");
+    }
     if (
       profileCard &&
       !profileCard.contains(e.target) &&
@@ -447,8 +769,13 @@
       closeProfile();
       closeChat();
       if (friendsPanel) friendsPanel.classList.add("hidden");
+      if (notifPanel) notifPanel.classList.add("hidden");
     }
   });
 
   loadFriends();
+  loadIncomingRequests().then(loadNotifications);
+  setInterval(function () {
+    loadIncomingRequests().then(loadNotifications);
+  }, NOTIF_POLL_MS);
 })();
