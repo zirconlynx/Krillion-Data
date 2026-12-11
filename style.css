@@ -6,7 +6,6 @@
   --border-chip: #2b3646;
   --text: #e6edf3;
   --muted: #8b949e;
-
   --plankton: #4f86f7;
   --clever: #2ec4b6;
   --schooler: #3fb950;
@@ -14,13 +13,11 @@
   --deep: #f85149;
   --krillion: #e3b341;
 }
-
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
   padding: 24px;
@@ -30,23 +27,18 @@ body {
   color: var(--text);
   font-family: "Courier New", Courier, monospace;
 }
-
 button,
 input {
   font-family: inherit;
 }
-
 :focus-visible {
   outline: 2px solid var(--krillion);
   outline-offset: 2px;
 }
-
 .container {
   width: 100%;
   max-width: 820px;
 }
-
-/* Header */
 .header-row {
   display: flex;
   flex-wrap: wrap;
@@ -55,21 +47,18 @@ input {
   gap: 12px;
   margin-bottom: 6px;
 }
-
 .header-right {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
-
 h1 {
   margin: 0;
   font-size: 1.5rem;
   letter-spacing: 1px;
   color: var(--krillion);
 }
-
 .prompt-counter {
   padding: 6px 12px;
   background: var(--card);
@@ -78,24 +67,19 @@ h1 {
   font-size: 0.85rem;
   font-weight: bold;
 }
-
 .prompt-counter strong {
   color: var(--krillion);
 }
-
 .subtitle {
   margin: 0 0 20px;
   color: var(--muted);
   font-size: 0.9rem;
 }
-
-/* Auth / Sign-in */
 .auth-area {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-
 .google-btn-container {
   min-height: 40px;
   display: flex;
@@ -103,13 +87,11 @@ h1 {
   align-items: flex-end;
   gap: 4px;
 }
-
 .google-btn-container.hidden,
 .user-chip.hidden,
 .cookie-banner.hidden {
   display: none !important;
 }
-
 .sign-in-placeholder {
   padding: 8px 14px;
   background: #fff;
@@ -123,11 +105,9 @@ h1 {
   align-items: center;
   gap: 8px;
 }
-
 .sign-in-placeholder:hover {
   background: #f1f3f4;
 }
-
 .client-id-hint {
   margin: 0;
   font-size: 0.7rem;
@@ -135,7 +115,6 @@ h1 {
   max-width: 160px;
   text-align: right;
 }
-
 .user-chip {
   display: flex;
   align-items: center;
@@ -145,7 +124,6 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 999px;
 }
-
 .user-avatar {
   width: 28px;
   height: 28px;
@@ -153,7 +131,6 @@ h1 {
   object-fit: cover;
   background: var(--card-raised);
 }
-
 .user-name {
   font-size: 0.85rem;
   font-weight: bold;
@@ -162,7 +139,6 @@ h1 {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .sign-out-btn {
   padding: 4px 10px;
   background: transparent;
@@ -173,20 +149,16 @@ h1 {
   cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-
 .sign-out-btn:hover {
   color: var(--deep);
   border-color: var(--deep);
 }
-
-/* Rarity buttons */
 .tier-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 16px;
 }
-
 .tier-btn {
   padding: 8px 12px;
   background: var(--card);
@@ -198,24 +170,19 @@ h1 {
   cursor: pointer;
   transition: transform 0.1s ease;
 }
-
 .tier-btn:hover {
   transform: translateY(-1px);
 }
-
 .tier-btn.active {
   background: #1d2633;
   box-shadow: 0 0 0 1px currentColor;
 }
-
 .tier-btn[data-tier="plankton"]   { color: var(--plankton); }
 .tier-btn[data-tier="too clever"] { color: var(--clever); }
 .tier-btn[data-tier="schooler"]   { color: var(--schooler); }
 .tier-btn[data-tier="rare"]       { color: var(--rare); }
 .tier-btn[data-tier="deep cut"]   { color: var(--deep); }
 .tier-btn[data-tier="krillion"]   { color: var(--krillion); }
-
-/* Search + autocorrect toggle */
 .controls-row {
   display: flex;
   flex-wrap: wrap;
@@ -223,7 +190,6 @@ h1 {
   gap: 12px;
   margin-bottom: 12px;
 }
-
 .search-box {
   flex: 1;
   min-width: 0;
@@ -234,12 +200,10 @@ h1 {
   color: var(--text);
   font-size: 1rem;
 }
-
 .search-box:focus {
   outline: none;
   border-color: var(--krillion);
 }
-
 .toggle-wrap {
   display: flex;
   align-items: center;
@@ -248,7 +212,6 @@ h1 {
   font-size: 0.85rem;
   user-select: none;
 }
-
 .toggle-switch {
   position: relative;
   flex-shrink: 0;
@@ -260,7 +223,6 @@ h1 {
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
-
 .toggle-switch::after {
   content: "";
   position: absolute;
@@ -272,38 +234,30 @@ h1 {
   border-radius: 50%;
   transition: transform 0.2s ease, background 0.2s ease;
 }
-
 .toggle-switch.on {
   background: #1a3a2a;
   border-color: var(--clever);
 }
-
 .toggle-switch.on::after {
   background: var(--clever);
   transform: translateX(20px);
 }
-
 .toggle-label {
   color: var(--text);
   font-weight: bold;
 }
-
 .toggle-label.off {
   color: var(--muted);
 }
-
-/* Autocorrect notice */
 .autocorrect-banner {
   min-height: 18px;
   margin-bottom: 14px;
   color: var(--clever);
   font-size: 0.85rem;
 }
-
 .autocorrect-banner .muted {
   color: var(--muted);
 }
-
 .suggestion-btn {
   padding: 0;
   background: none;
@@ -314,8 +268,6 @@ h1 {
   text-decoration: underline;
   cursor: pointer;
 }
-
-/* Prompt cards */
 .prompt-card {
   margin-bottom: 14px;
   padding: 16px;
@@ -323,7 +275,6 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 8px;
 }
-
 .prompt-title {
   margin: 0 0 12px;
   padding-bottom: 8px;
@@ -333,23 +284,19 @@ h1 {
   font-weight: bold;
   text-transform: uppercase;
 }
-
 .tier-group {
   margin-bottom: 10px;
   --tier-color: var(--text);
 }
-
 .tier-group:last-child {
   margin-bottom: 0;
 }
-
 .tier-group[data-tier="plankton"]   { --tier-color: var(--plankton); }
 .tier-group[data-tier="too clever"] { --tier-color: var(--clever); }
 .tier-group[data-tier="schooler"]   { --tier-color: var(--schooler); }
 .tier-group[data-tier="rare"]       { --tier-color: var(--rare); }
 .tier-group[data-tier="deep cut"]   { --tier-color: var(--deep); }
 .tier-group[data-tier="krillion"]   { --tier-color: var(--krillion); }
-
 .tier-label {
   display: inline-block;
   margin-bottom: 6px;
@@ -358,14 +305,11 @@ h1 {
   font-weight: bold;
   text-transform: uppercase;
 }
-
 .answers-list {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
-
-/* Clickable answers */
 .answer-chip {
   padding: 5px 10px;
   background: var(--card-raised);
@@ -376,30 +320,24 @@ h1 {
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
-
 .answer-chip:hover {
   border-color: var(--tier-color);
 }
-
 .answer-chip:active {
   transform: translateY(1px);
 }
-
 .answer-chip.copied {
   background: var(--tier-color);
   border-color: var(--tier-color);
   color: var(--bg);
   font-weight: bold;
 }
-
 .empty-msg {
   margin: 0;
   color: var(--muted);
   font-size: 0.88rem;
   font-style: italic;
 }
-
-/* Copy confirmation */
 .toast {
   position: fixed;
   bottom: 24px;
@@ -420,13 +358,10 @@ h1 {
   transition: opacity 0.15s ease, transform 0.15s ease;
   z-index: 100;
 }
-
 .toast.show {
   opacity: 1;
   transform: translate(-50%, 0);
 }
-
-/* Cookie consent banner */
 .cookie-banner {
   position: fixed;
   bottom: 0;
@@ -438,7 +373,6 @@ h1 {
   border-top: 1px solid var(--border);
   box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.4);
 }
-
 .cookie-content {
   max-width: 820px;
   margin: 0 auto;
@@ -448,7 +382,6 @@ h1 {
   justify-content: space-between;
   gap: 16px;
 }
-
 .cookie-content p {
   margin: 0;
   flex: 1;
@@ -457,13 +390,11 @@ h1 {
   font-size: 0.9rem;
   line-height: 1.4;
 }
-
 .cookie-actions {
   display: flex;
   gap: 10px;
   flex-shrink: 0;
 }
-
 .cookie-btn {
   padding: 10px 18px;
   border-radius: 6px;
@@ -473,45 +404,37 @@ h1 {
   border: 1px solid transparent;
   transition: background 0.15s ease, border-color 0.15s ease;
 }
-
 .cookie-btn.primary {
   background: var(--krillion);
   color: var(--bg);
   border-color: var(--krillion);
 }
-
 .cookie-btn.primary:hover {
   background: #f0c75a;
 }
-
 .cookie-btn.secondary {
   background: transparent;
   color: var(--muted);
   border-color: var(--border);
 }
-
 .cookie-btn.secondary:hover {
   color: var(--text);
   border-color: var(--text);
 }
-
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
   }
 }
-
 @media (max-width: 560px) {
   .header-row {
     flex-direction: column;
     align-items: flex-start;
   }
-
   .header-right {
     width: 100%;
     justify-content: space-between;
   }
-
   .user-name {
     max-width: 80px;
   }
