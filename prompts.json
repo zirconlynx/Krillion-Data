@@ -2253,5 +2253,159 @@
     "deep cut": ["Uttapam","Pajeon"],
     "krillion": ["Lefse","Socca","Piadina","Hotteok"]
   }
+},
+  {
+  "prompt": "Name something people do on their lunch break",
+  "tiers": {
+    "plankton": ["Eat Lunch","Go for a Walk","Read","Buy Food","Listen to Music","Rest","Reheat Leftovers","Make a Sandwich","Make Toast","Eat Fruit"],
+    "too clever": ["Study","Eat Leftovers","Peel an Orange","Have a Picnic","Eat at a Restaurant","Order Food Online","Make Coffee","Brew Tea","Drink Tea","Buy a Smoothie"],
+    "schooler": ["Call a Friend","Heat Up Soup","Cook Noodles","Eat Outside","Pick Up Takeout","Make a Smoothie","Fill a Water Bottle","Wash Dishes","Call a Parent","Call Their Partner","Masturbate"],
+    "rare": ["Boil an Egg","Rinse Dishes","Wash a Lunch Box","Put Away Leftovers","Put Dishes Away","Wipe the Table","Clear a Tray","Put Food in the Fridge","Throw Out Trash","Book a Doctor's Appointment"],
+    "deep cut": ["Wipe Kitchen Counters","Wash a Car"],
+    "krillion": ["Juggle","Hopscotch","Vacuum the Car","Get an Eye Exam","Sew a Button","String Beads"]
+  }
+},
+{
+  "prompt": "Name something that freezes",
+  "tiers": {
+    "plankton": ["Water","Computer","Lake","Elsa"],
+    "too clever": ["Phone","Pond","River","Ice Cream","Popsicle","Pipes","Puddle","Freezer","Hands","Video Game"],
+    "schooler": ["Car Windshield","Road","Feet","People","Deer in Headlights","Television","Video Call","Bank Account","Meat","Vegetables"],
+    "rare": ["Ocean","Ears","Stage Fright","Streaming Video","Web Browser","App","Credit","Wages","Hiring","Prices","Hydrogen Peroxide"],
+    "deep cut": ["Permafrost","Sprinkler System","Eyelashes","Cryonics","Ice King","Freeze Ray"],
+    "krillion": ["Han Solo","Mannequin Challenge","Fuel Line","Diesel","Embryos"]
+  }
+},
+{
+  "prompt": "Name a character from Disney",
+  "tiers": {
+    "plankton": ["Mickey Mouse","Donald Duck","Goofy","Minnie Mouse"],
+    "too clever": ["Daisy Duck","Pluto","Simba","Ariel","Belle","Elsa","Anna","Aladdin","Cinderella","Buzz Lightyear"],
+    "schooler": ["Woody","Snow White","Aurora","Jasmine","Mulan","Pocahontas","Tiana","Rapunzel","Merida","Moana","Jim"],
+    "rare": ["Negara","Jane Porter","Mrs. Potts","Chip","Cogsworth","Prince Eric","King Triton","LeFou","Frollo","Quasimodo"],
+    "deep cut": ["King Louie","Shere Khan","Kaa","Bagheera","Sarabi","Kovu","Kiara","Neeko","Grandmother Willow","Cri-Kee"],
+    "krillion": ["Yen Sid","Chernabog","The Horned King","Horace Horsecollar","Fenton Crackshell-Cabrera","Webby Vanderquack","Anastasia Tremaine","Drizella Tremaine","Scroop","Eilonwy"]
+  }
+},
+{
+  "prompt": "Name an Olympic sport with a medal event",
+  "tiers": {
+    "plankton": ["Swimming","Athletics","Football","Basketball","Tennis"],
+    "too clever": ["Gymnastics","Cycling","Volleyball","Boxing","Baseball","Softball","Rowing","Judo","Handball","Diving"],
+    "schooler": ["Sailing","Badminton","Table Tennis","Archery","Fencing","Wrestling","Weightlifting","Shooting","Equestrian","Taekwondo"],
+    "rare": ["Canoe Sprint","Canoe Slalom","Kayaking","Freestyle Skiing","Nordic Combined","Moguls","Aerials","Halfpipe","Big Air","Ski Cross","Javelin Throw"],
+    "deep cut": ["Squash","Croquet","Tug Of War","Jeu De Paume","Basque Pelota","Motorboating","Pony Riding","Rope Climbing","Tandem Cycling","Military Patrol"],
+    "krillion": ["Roque","Live Pigeon Shooting","Running Deer Shooting","Water Motorsports"]
+  }
+},
+{
+  "prompt": "Name something people use to weigh things down",
+  "tiers": {
+    "plankton": ["Rock","Brick","Weight","Anchor","Dumbbell","Dictionary","Concrete Block","Bucket of Water","Books"],
+    "too clever": ["Paperweight","Barbell","Cinder Block","Kettlebell","Chain","Tent Stake","Water Jug","Rice","Salt","Cat Litter","Ass"],
+    "schooler": ["Sandbag","Tent Weight","Ballast","Concrete Slab","Stone Slab","Potted Plant","Planter","Paint Can","Sign Base","Flagpole Base"],
+    "rare": ["Ballast Bag","Fence Base","Stage Weight","Tablecloth Weight","Ankle Weight","Wrist Weight","Slam Ball","Shot Put","Mooring Weight","Lead Shot"],
+    "deep cut": ["Tripod Weight","Curtain Weight","Shower Curtain Weight","Banner Stand Weight","Boom Stand Weight","Tire Ballast","Traffic Barrier Base","Construction Barrier Weight","Temporary Fence Block","Display Stand Weight"],
+    "krillion": ["Danforth Anchor","Mooring Block","Shot Bag","Downrigger Weight","Cast Net Weights","Tractor Wheel Weight","Grapnel Anchor","Crab Pot Weight","Seine Net Weights","Decoy Sinker"]
+  }
+},
+{
+  "prompt": "Name a part of a smartphone you can see or touch",
+  "tiers": {
+    "plankton": ["Screen","Camera"],
+    "too clever": ["Home Button","Power Button","Volume Button","Charging Port"],
+    "schooler": ["Loudspeaker","Microphone","Headphone Jack","Camera Flash","SIM Tray","Lens","Notch","Bezel","Fingerprint Sensor","Frame","SIM Card"],
+    "rare": ["Earpiece","Mute Switch","Back Glass","Camera Bump","Dynamic Island"],
+    "deep cut": [],
+    "krillion": ["Antenna Bands","Proximity Sensor"]
+  }
+},
+{
+  "prompt": "Name a birthday tradition",
+  "tiers": {
+    "plankton": ["Birthday Cake","Blowing Out Candles","Happy Birthday to You","Gift","Birthday Party","Candles"],
+    "too clever": ["Making a Wish","Balloon"],
+    "schooler": ["Birthday Card","Party Hat","Birthday Crown","Piñata","Party Bag","Surprise Party","Birthday Dinner","Birthday Banner","Sweet Sixteen","Quinceañera"],
+    "rare": ["Birthday Spankings","Ear Pulling"],
+    "deep cut": ["Nordida","Miyeok-guk","Fairy Bread"],
+    "krillion": ["Longevity Noodles","Buttered Nose"]
+  }
+},
+{
+  "prompt": "Name something people do while waiting",
+  "tiers": {
+    "plankton": ["Read","Check Their Phone","Talk","Listen to Music","Sleep","Sit","Stand","Eat","Drink","Check the Time"],
+    "too clever": ["Look Around","Play a Game","Text a Friend","Taking a Walk","Read a Novel","Study","Review Flashcards","Listen to an Audiobook","Listen to a Podcast","Listen to the Radio"],
+    "schooler": ["Call Someone","Read a Guidebook","Read a Map","Watch a Movie","Browse a Store","Order Food","Delete Old Photos","Write a Song","Paint","Fold Paper","Juggle"],
+    "rare": ["Read a Recipe","Set an Alarm","Clear Email","Origami","Crochet","Embroider","Sew","Make a Bracelet","String Beads","Checkers"],
+    "deep cut": [],
+    "krillion": ["Use an Inhaler","Play Peekaboo","Practice Gratitude","Stir a Pot","Practice Calligraphy","Practice Juggling"]
+  }
+},
+{
+  "prompt": "Name an animal that can climb a wall",
+  "tiers": {
+    "plankton": ["Spider","Ant","Snail","Cockroach","Ladybird","Lizard","Squirrel","Caterpillar","Fruit Fly","Frog"],
+    "too clever": ["Gecko","House Mouse","Tree Frog","Rat","Fly","Beetle","Raccoon","Bat","Grasshopper","House Spider","Lynx"],
+    "schooler": ["Slug","Wall Lizard","Anole","Opossum","Centipede","Millipede","Termite","Silverfish","Cricket","Earwig"],
+    "rare": ["Roof Rat","Tree Snail","Flying Gecko","Leaf-Tailed Gecko","Mediterranean House Gecko","Common Wall Lizard","Cobweb Spider","Sac Spider","Crab Spider","Fishing Spider"],
+    "deep cut": ["Gold Dust Day Gecko","Nursery Web Spider","Gargoyle Gecko","Madagascar Ground Gecko","Bibron's Gecko","Flat-Tailed Gecko","Barking Gecko","New Caledonian Giant Gecko","Orange-Spotted Day Gecko","Satanic Leaf-Tailed Gecko"],
+    "krillion": ["Bolas Spider","Turtle Ant","Banded Sugar Ant","Waxy Monkey Frog","Painted Reed Frog","Foam-Nest Tree Frog","Splendid Leaf Frog"]
+  }
+},
+{
+  "prompt": "Name a two-player board game",
+  "tiers": {
+    "plankton": ["Chess","Checkers","Backgammon","Battleship","Connect Four"],
+    "too clever": ["Go","Othello","Mancala","Stratego","Scrabble","Mastermind","Nine Men's Morris","Jaipur","Quoridor","Hive"],
+    "schooler": ["Fox and Geese","Fox and Hounds","Pente","Tak","Santorini","Hive Pocket","Star Realms","Lost Cities","Targi","Schotten Totten"],
+    "rare": ["Tetrad","Hasami Shogi","Makruk","Hnefatafl","Tablut","Brandubh","Adugo","Amazons","Gipf","Yinsh"],
+    "deep cut": ["Skaak","Kurku","Alquerque","Bagh Chal","Puluc","Tantrix","Master of Orion","Sequence For Two","Jungle Speed Duel","Captain Sonar"],
+    "krillion": ["Mehen","Ludus Latrunculorum","Shatar","Achi","Bagh Bandi","Kharbaga","Hare and Hounds","Pong Hau K'i","Tiger and Buffalo","Tash Kalar"]
+  }
+},
+{
+  "prompt": "Name something soft",
+  "tiers": {
+    "plankton": ["Pillow","Blanket"],
+    "too clever": ["Cotton Ball","Kitten","Teddy Bear","Marshmallow","Feather","Cloud","Butt"],
+    "schooler": ["Fur","Bread","Velvet","Silk","Cashmere","Butter","Rabbit"],
+    "rare": ["Down Feather","Fleece","Memory Foam","Play-Doh","Slipper","Moss","Tofu"],
+    "deep cut": [],
+    "krillion": ["Chinchilla","Angora Wool","Chamois Leather"]
+  }
+},
+{
+  "prompt": "Name something that uses steam",
+  "tiers": {
+    "plankton": ["Boat","Coffee Maker","Engine","Games","Iron","Kettle","Oven","PC","Steam Engine","Tea Kettle"],
+    "too clever": ["Boiler","Clothes Steamer","Espresso Machine","Geyser","Locomotive","Nuclear Power Plant","Pressure Cooker","Sauna","Steam Locomotive","Steamboat"],
+    "schooler": ["Aircraft Carrier","Geothermal Power Plant","Heritage Railway","Lake Freighter","Nuclear Submarine","Steam Sterilization","Vape","Coal-Fired Power Plant"],
+    "rare": ["Alcohol Still","Drum Dryer","Food Steamer","Industrial Fermenter","Pellet Mill","Rack Oven","Steam Bending","Steam Catapult","Steam Condenser","Steam Humidifier"],
+    "deep cut": ["Bread Cloche","Crude Oil Distillation Unit"],
+    "krillion": ["Arnold Sterilizer","Clyde Puffer","Moisture Separator Reheater","Steam Uncapping Knife"]
+  }
+},
+{
+  "prompt": "Name a body part people have exactly two of",
+  "tiers": {
+    "plankton": ["Eyes","Arms","Legs","Hands","Feet"],
+    "too clever": ["Lungs","Kidneys","Knees","Elbows","Shoulders"],
+    "schooler": ["Hips","Nostrils","Eyebrows","Cheeks","Wrists","Ankles","Thumbs","Armpits","Thighs"],
+    "rare": ["Big Toes","Clavicles","Ovaries","Adrenal Glands","Fallopian Tubes","Adductors"],
+    "deep cut": [],
+    "krillion": ["Tonsils"]
+  }
+},
+{
+  "prompt": "Name a Harry Potter creature",
+  "tiers": {
+    "plankton": ["Hippogriff","Dementor","House-Elf","Basilisk","Phoenix","Dragon","Goblin","Centaur","Werewolf","Troll"],
+    "too clever": ["Acromantula","Unicorn","Thestral","Niffler","Owl","Giant","Cornish Pixie","Boggart","Buckbeak","Dobby"],
+    "schooler": ["Three-Headed Dog","Merpeople","Grindylow","Blast-Ended Skrewt","Bowtruckle","Flobberworm","Gnome","Veela","Nargle","Ghoul"],
+    "rare": ["Erumpent","Crumple-Horned Snorkack","Hinkypunk","Kappa","Grim","Demiguise","Occamy","Murtlap","Mooncalf","Swedish Short-Snout"],
+    "deep cut": ["Red Cap","Wrackspurt","Snooping Evil","Billywig","Graphorn","Nundu","Zouwu","Fwooper","Jobberknoll","Knarl"],
+    "krillion": ["Bundimun","Chizpurfle","Glumbumble","Pogrebin","Mackled Malaclaw"]
+  }
 }
 ]
