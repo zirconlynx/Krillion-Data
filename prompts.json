@@ -1192,7 +1192,7 @@
     "tiers": {
     "plankton": ["The Odyssey","Harry Potter","The Hunger Games","The Lord of the Rings","Twilight","Jurassic Park","The Godfather","Gone with the Wind","To Kill a Mockingbird","The Great Gatsby","Jaws"],
     "too clever": ["Forrest Gump","The Wonderful Wizard of Oz","Little Women","Pride and Prejudice","Fight Club","The Hobbit","The Fault in Our Stars","Gone Girl","The Notebook","It"],
-    "schooler": ["Divergent","The Maze Runner","Matilda","Frankenstein","Dracula","The Help","The Martian","Ready Player One","The Princess Bride","Rita Hayworth and Shawshank Redemption"],
+    "schooler": ["Divergent","The Maze Runner","Matilda","Frankenstein","Dracula","The Help","The Martian","Ready Player One","The Princess Bride","Rita Hayworth and Shawshank Redemption","Jujutsu Kaisen 0"],
     "rare": ["Carrie","Misery","Pet Sematary","The Body","The Exorcist","Rosemary's Baby","Stardust","Howl's Moving Castle","Madame Doubtfire","Cloudy with a Chance of Meatballs"],
     "deep cut": ["Zathura","The Last Unicorn","Mrs. Frisby and the Rats of NIMH","The Sheep-Pig","Contact","Sphere","Congo","The Andromeda Strain","All the Pretty Horses","Spartacus"],
     "krillion": ["Solaris","One Shot","Q & A","The Accidental Billionaires","Nothing Lasts Forever","Shoeless Joe","The Hundred-Foot Journey","Who Censored Roger Rabbit?"]
@@ -2703,6 +2703,292 @@
     "rare": ["Oil Pressure Gauge","Voltmeter","Boost Gauge","Ammeter","Clock Radio","Cassette Deck","CD Player","Radio Preset Button","Air Vents","Vent Register","Bird Poop"],
     "deep cut": ["Air Quality Sensor","Altitude Gauge","Transmission Temperature Gauge","Oil Temperature Gauge","Cylinder Head Temperature Gauge","Fuel Economy Display","Compass Display","Outside Air Temperature Gauge","Boost Controller","Throttle Response Button"],
     "krillion": ["Air Suspension Height Knob","Turbo Timer","G Meter","Exhaust Temperature Gauge","Manifold Pressure Gauge","Vacuum Gauge","Pyrometer","Limp Mode Indicator"]
+    }
+  },
+  {
+    "prompt": "Name something you find on a beach",
+    "tiers": {
+    "plankton": ["Sand","Water","Shells","Rocks","Seaweed"],
+    "too clever": ["Seashells","Pebbles","Waves","Sunbathers","Towels","Umbrellas","Flip-Flops","Sunscreen","Beach Ball","Ice Cream"],
+    "schooler": ["Sandcastle","Driftwood","Sea Glass","Crabs","Seagulls","Kelp","Barnacles","Footprints","Shell Fragments","Surfboards"],
+    "rare": ["Conch Shells","Mussel Shells","Whelk Shells","Clamshells","Flotsam","Jetsam","Wrack","Beach Grass","Dunes","Coconut","Krill"],
+    "deep cut": ["Maine Sea Smoke","Sea Hare Egg Ribbons","Moon Snail Egg Casings","Worm Castings","Urchin Tests","Octopus Shells","Cuttlebones","Nudibranch Egg Ribbons","Sea Pottery","Chinese Fish Tails"],
+    "krillion": ["Sea Beans","Fulgurite","Piddock Holes","Foraminifera Sand","By-The-Wind Sailors","Sand Bubbler Casts","Sea Mouse"]
+    }
+  },
+  {
+    "prompt": "Name a holy book",
+    "tiers": {
+    "plankton": ["Bible","Quran","Torah","Bhagavad Gita","Book of Mormon","New Testament","Old Testament"],
+    "too clever": ["Vedas","Talmud","Tanakh","Guru Granth Sahib","Upanishads","Tripitaka","Tao Te Ching"],
+    "schooler": ["King James Bible","Rigveda","Ramayana","Mahabharata","Dhammapada","Avesta","Book of the Dead","Tibetan Book of the Dead","Analects","I Ching"],
+    "rare": ["Kitáb-i-Aqdas","Mishnah","Zohar","Book of Enoch","Puranas","Lotus Sutra","Heart Sutra","Septuagint","Vulgate","Gospel of Thomas"],
+    "deep cut": ["Bhagavata Purana","Yajurveda","Samaveda","Atharvaveda","Manusmriti","Zhuangzi","Kojiki","Kebra Nagast","Science and Health","Book of Shadows"],
+    "krillion": ["Dasam Granth","Ginza Rabba","Urantia Book","The Book of the Law","Principia Discordia","Kangyur","Devi Mahatmya","Tirukkural","Kitáb-i-Íqán","Divine Principle"]
+    }
+  },
+  {
+    "prompt": "Name a flavor",
+    "tiers": {
+    "plankton": ["Vanilla","Chocolate","Strawberry","Cherry","Mint"],
+    "too clever": ["Lemon","Orange","Grape","Watermelon","Caramel","Coffee","Banana","Blueberry","Sweet","Sour"],
+    "schooler": ["Raspberry","Mango","Peach","Lime","Coconut","Cinnamon","Pineapple","Cotton Candy","Bubblegum","Peanut Butter","Apricot"],
+    "rare": ["Lavender","Matcha","Lychee","Umami","Dill Pickle","Tutti Frutti","Pina Colada","Ube","Taro","Smoky"],
+    "deep cut": ["Elderflower","Yuzu","Black Sesame","Pandan","Cardamom","Tamarind","Horchata","Bergamot","Calamansi","Soursop"],
+    "krillion": ["Kokum","Sumac","Mastic","Shiso","Salmiakki","Asafoetida"]
+    }
+  },
+  {
+    "prompt": "Name a type of insurance",
+    "tiers": {
+    "plankton": ["Auto Insurance","Car Insurance","Health Insurance","Life Insurance","Home Insurance","Homeowners Insurance","Renters Insurance","Travel Insurance","Flood Insurance","Dental Insurance"],
+    "too clever": ["Motor Insurance","Term Life Insurance","Whole Life Insurance","Property Insurance","Buildings Insurance","Building Insurance","Condo Insurance","Trip Cancellation Insurance","Pet Insurance","Disability Insurance"],
+    "schooler": ["Universal Life Insurance","Burial Insurance","Funeral Insurance","Contents Insurance","Landlord Insurance","Mortgage Insurance","Private Mortgage Insurance","PMI","Title Insurance","Fire Insurance"],
+    "rare": ["Variable Life Insurance","Final Expense Insurance","Windstorm Insurance","Aircraft Insurance","Livestock Insurance","Cyber Liability Insurance","Key Person Insurance","Hospital Indemnity Insurance","Medigap","Catastrophe Insurance"],
+    "deep cut": ["Political Risk Insurance"],
+    "krillion": []
+    }
+  },
+  {
+    "prompt": "Name a talent show",
+    "tiers": {
+    "plankton": ["America's Got Talent","Britain's Got Talent","The X Factor","American Idol","The Voice"],
+    "too clever": ["Pop Idol","Strictly Come Dancing","Dancing with the Stars","So You Think You Can Dance","Star Search","The Masked Singer","The Voice UK","Australia's Got Talent","Dancing on Ice"],
+    "schooler": ["Popstars","Fame Academy","Opportunity Knocks","New Faces","Stars in Their Eyes","The Gong Show","Showtime at the Apollo","World of Dance","America's Best Dance Crew","The Voice Kids"],
+    "rare": ["Let It Shine","Any Dream Will Do","I'd Do Anything","Over the Rainbow","Rock Star: INXS","Nashville Star","Rising Star","The Four: Battle for Stardom","Songland","American Song Contest"],
+    "deep cut": ["Soapstar Superstar","Just the Two of Us","Popstar to Operastar","Superstar","Must Be the Music","Pitch Battle","Sing: Ultimate A Cappella","Last Choir Standing","Dance Dance Dance","Tumble"],
+    "krillion": ["My Kind of People","Search for a Star","30 Seconds to Fame","Your Big Break","Supergirl","The One: Making a Music Star","Rock the Cradle","Can You Duet","Sing Your Face Off","Boy Band"]
+    }
+  },
+  {
+    "prompt": "Name a Seinfeld character",
+    "tiers": {
+    "plankton": ["Jerry Seinfeld","George Costanza","Elaine Benes","Cosmo Kramer","Newman"],
+    "too clever": ["Puddy","Frank Costanza","Estelle Costanza","Morty Seinfeld","Helen Seinfeld","Mr. Peterman","The Soup Nazi","Babu Bhatt","Kenny Bania","Susan Ross"],
+    "schooler": ["Mr. Wilhelm","Peterman","J. Peterman","The Maestro","Crazy Joe Davola","Lloyd Braun","Tim Whatley","Syd Fields","Mickey Abbott","Cynthia"],
+    "rare": ["Cosmo's Mother","Gail Cunningham","Poppie","Dr. Reston","Celia","Enid","Sergio","Helene","Silvio","Sophie","Jenna"],
+    "deep cut": ["J. Peterman's Assistant","George Steinbrenner's Assistant","Mr. Morgan","The Library Cop","Crazy Bernie","The Bubble Boy","Mickey","Biff Loman","Mandelbaum Senior","Sidra"],
+    "krillion": ["Yev Kassem","Mr. Heyman","Stan the Caddy","Steve Gendason","Stu Chermak","Tia Van Camp","Tor Eckman"]
+    }
+  },
+  {
+    "prompt": "Name a thing with a neck",
+    "tiers": {
+    "plankton": ["Person","Bottle","Giraffe","Dog","Cat"],
+    "too clever": ["Horse","Chicken","Violin","Guitar","Swan","Duck","Turtle","Goose","Shirt","Sweater"],
+    "schooler": ["Llama","Camel","Deer","Cow","Sheep","Pig","Rabbit","Fox","Wolf","Lion","Spider"],
+    "rare": ["Swan Lake Figurine","Longneck Bottle","Decanter","Pitcher","Ewer","Urn","Teapot","Kettle Drum","Harp","Lute"],
+    "deep cut": ["Ankylosaurus","Sauropod","Kokopelli Flute","Serpentinite Vase","Ampulla","Aigrette","Baryton","Basset Horn","Bugle","Cornet"],
+    "krillion": ["Giraffe Necked Weevil","Borosilicate Retort","Alchemy Alembic","Anhinga","Viola d'Amore","Tenor Viola da Gamba","Rebec","Pipa","Surbahar","Serpent Bassoon"]
+    }
+  },
+  {
+    "prompt": "Name an animal that brings food to its young",
+    "tiers": {
+    "plankton": ["Bird","Robin","Sparrow","Eagle","Penguin","Fox","Cat","Owl","Wolf","Pigeon"],
+    "too clever": ["Crow","Wasp","Bee","Cheetah","Cougar","Gray Wolf","Honey Bee","European Robin","Cardinal","Raven"],
+    "schooler": ["Wildcat","Bobcat","Lynx","Canada Lynx","Caracal","Serval","Ocelot","Leopard","Arctic Wolf","Coyote"],
+    "rare": ["European Wildcat","Red Wolf","Black-Backed Jackal","Swift Fox","Kit Fox","Bat-Eared Fox","Island Fox","Tamarin","Emperor Tamarin","Vampire Bat"],
+    "deep cut": ["Eurasian Lynx","Golden Jackal","Ethiopian Wolf","Dhole","Striped Hyena","Dwarf Mongoose","Common Marmoset","Cotton-Top Tamarin","Burying Beetle","American Burying Beetle"],
+    "krillion": ["Pyrrhuloxia","Spotted Kingfisher","Green Violet-Ear","Striped Earwig","Ammophila pubescens","Sand Digger Wasp"]
+    }
+  },
+  {
+    "prompt": "Name an after-school club or activity",
+    "tiers": {
+    "plankton": ["Chess Club","Drama Club","Band","Soccer"],
+    "too clever": ["Debate","Robotics","Choir","Student Council","Art Club","Basketball"],
+    "schooler": ["Yearbook","School Newspaper","Model United Nations","Math Team","Coding Club","Book Club","Color Guard","Anime Club"],
+    "rare": ["Key Club","Mock Trial","DECA","Quiz Bowl","JROTC","National FFA Organization"],
+    "deep cut": ["Future Business Leaders of America"],
+    "krillion": ["Odyssey of the Mind"]
+    }
+  },
+  {
+    "prompt": "Name a job that talks to the public",
+    "tiers": {
+    "plankton": ["Teacher","Salesperson","Cashier","Waiter","Receptionist","Bartender"],
+    "too clever": ["Tour Guide","Customer Service Representative","News Reporter","Flight Attendant","Real Estate Agent","Bank Teller","Hairdresser","Librarian","Doctor","Police Officer"],
+    "schooler": ["Nurse","Pharmacist","Dentist","Lawyer","Pastor","Priest","Bus Driver","Taxi Driver","Hotel Concierge","Mail Carrier"],
+    "rare": ["Flight Instructor","Museum Guide","Museum Docent","Court Clerk","Probation Officer","Parole Officer","Immigration Officer","Customs Officer","Tourist Information Officer","Library Assistant"],
+    "deep cut": ["Flight Nurse","Emergency Medical Technician","Veterinary Technician","Dental Hygienist","Optometrist","Podiatrist","Audiologist","Speech Therapist","Physical Therapist","Occupational Therapist","Political Investigator"],
+    "krillion": ["Hall Porter","Shoe Shine Attendant","Court Usher","Parish Clerk","Town Clerk","Ring Announcer","Cruise Ship Purser","Toll Collector","Interpretive Ranger","Carnival Barker"]
+    }
+  },
+  {
+    "prompt": "Name an ethnic group or people",
+    "tiers": {
+    "plankton": ["Han Chinese","Arabs","Jews","Native Americans","African Americans","Hispanic","Irish","Maori","Kurds"],
+    "too clever": ["Zulu","Inuit","Navajo","Cherokee","Roma","Japanese","Koreans","Italians","Germans","Aboriginal Australians"],
+    "schooler": ["Aztecs","Sioux","Apache","Celts","Slavs","Bantu","Maasai","Yoruba","Igbo","Hausa","French Polynesians"],
+    "rare": ["Fulani","Amhara","Oromo","Shona","Gujaratis","Hazaras","Bamar","Karen","Aymara","Guarani"],
+    "deep cut": ["Wolof","Mandinka","Akan","Ewe","Ndebele","Tswana","Sotho","Luo","Dinka","Nuer"],
+    "krillion": ["Karelians","Hadza","Jarawa","Toda","Korowai","Asmat","Dani","Ket","Selk'nam","Moriori"]
+    }
+  },
+  {
+    "prompt": "Name a character from the Cars movies",
+    "tiers": {
+    "plankton": ["Lightning McQueen","Water"],
+    "too clever": ["Doc Hudson","Guido","Luigi","Mia and Tia","Mack"],
+    "schooler": ["Chick Hicks","Cruz Ramirez","Darrell Cartrip","Fillmore","Finn McMissile","Flo","Lewis Hamilton","Mario Andretti","Miss Fritter","Sally Carrera"],
+    "rare": ["Fred","Hamm","Jeff Gorvette","Miles Axlerod","Professor Zündapp","Rusty","Snot Rod"],
+    "deep cut": ["Acer","Mary"],
+    "krillion": ["Leland Turbo","Mama Topolino","Rip Clutchgoneski"]
+    }
+  },
+  {
+    "prompt": "Name an animal that lays eggs",
+    "tiers": {
+    "plankton": ["Chicken","Duck","Turtle","Snake","Platypus"],
+    "too clever": ["Penguin","Ostrich","Eagle","Goose","Frog","Lizard","Crocodile","Swan","Salmon","Bee"],
+    "schooler": ["Bird","Alligator","Tortoise","Gecko","Iguana","Chameleon","Kangaroo","Echidna","Kiwi","Emu","Spinosaurus"],
+    "rare": ["Nautilus","Tuatara","Monotreme","Cassowary","Rhea","Kea","Puffin","Albatross","Heron","Ibis"],
+    "deep cut": ["Puffadder","Shyshark","Dogfish","Skate","Lamprey","Eel","Pipefish","Goby","Killifish","Sturgeon","Spiny Anteater"],
+    "krillion": ["Port Jackson Shark","Horn Shark","Swamp Eel","Elephantnose Fish","Ghost Shark","Sea Spider","Whip Spider","Pseudoscorpion","Bess Beetle","Lancelet"]
+    }
+  },
+  {
+    "prompt": "Name something you keep by your bed",
+    "tiers": {
+    "plankton": ["Phone","Water","Lamp","Alarm Clock","Charger"],
+    "too clever": ["Book","Tissues","Glasses","Remote","Medication","Notebook","Earbuds","Wallet","Hand Lotion","Blanket"],
+    "schooler": ["Teddy Bear","Flashlight","Fan","Alarm","Bible","Magazine","Pen","Notebook Paper","Lip Balm","Eye Mask"],
+    "rare": ["Shoe Horn","Metronome","Book Light","CPAP Machine","Humidifier","Diffuser","Remote Battery Charger","Reading Glasses Case","Prescription Bottle","Earplugs","Wrench"],
+    "deep cut": ["Remote Dock","Bedside Caddy","Charging Dock","UV Sanitizer","Blue Light Glasses","Handheld Mirror","Sewing Kit","Nail Clippers","Tweezers","Inhaler"],
+    "krillion": ["Pedometer","Book of Psalms","Hourglass","Stamp Album","Etui","Needle Case","Eye Saline","CPR Mask"]
+    }
+  },
+  {
+    "prompt": "Name something you can borrow",
+    "tiers": {
+    "plankton": ["Book","Money","Pen","Car","Clothes","Phone"],
+    "too clever": ["Cup of Sugar","Charger","Jacket","Sweater","Hoodie","Umbrella","Tools","Ladder","Lawn Mower","Movie"],
+    "schooler": ["Eggs","Milk","Butter","Flour","Salt","Ketchup","Tupperware","Blender","Mixer","Crockpot","Torque Wrench"],
+    "rare": ["Tuxedo","Wedding Dress","Veil","Something Borrowed","Seeds","Instrument","Guitar","Violin","Projector","Camera"],
+    "deep cut": ["Identity","Plot"],
+    "krillion": ["Calque","Horn Section","Pseudonym","Shakkei","Borrowed Light"]
+    }
+  },
+  {
+    "prompt": "Name a board game with a board",
+    "tiers": {
+    "plankton": ["Monopoly","Chess","Checkers","Scrabble","Clue"],
+    "too clever": ["Risk","Sorry!","Backgammon","Othello","Battleship","Stratego","Candy Land","The Game of Life","Connect Four","Pictionary"],
+    "schooler": ["Trivial Pursuit","Catan","Ticket to Ride","Carcassonne","Mahjong","Go","Yahtzee","Twister","Operation","Mouse Trap"],
+    "rare": ["Sine Qua Non","7 Wonders","The Resistance","Mysterium","Dixit","Aztec","Suburbia","Forbidden Desert","Hive Pocket","7 Wonders Duel"],
+    "deep cut": ["Evo","Through the Desert","The Crew","The King is Dead","Java","Chinatown","For Sale","Railroad Tycoon","The Princes of Florence","Thebes","4D Chess"],
+    "krillion": ["The Awful Green Things from Outer Space","Wabash Cannonball","Railroad Revolution","A Course of Action","Neuroshima Hex","Mare Nostrum","Busen Memo","Chicago Railways","Steam Time","Maharani"]
+    }
+  },
+  {
+    "prompt": "Name something people hand out for free",
+    "tiers": {
+    "plankton": ["Flyer","Coupon","Sample","Bottled Water","Water","Water Cup","Tea","Coffee","Snack","Cookie"],
+    "too clever": ["Brochure","Discount Coupon","Food Sample","Cheese Sample","Coffee Sample","Chocolate Sample","Perfume Sample","Soap","Body Wash Sample","Granola Bar"],
+    "schooler": ["Pamphlet","Voucher","Tea Sample","Juice Sample","Smoothie Sample","Cologne Sample","Fragrance Vial","Lotion Sample","Skin Cream Sample","Toothpaste Sample","Self-Esteem"],
+    "rare": ["Shampoo Sample","Conditioner Sample","Lipstick Sample","Sunscreen Sample","Sunscreen Packet","Baby Wipe Sample","Dog Treat Sample","Cat Food Sample","Biscuit Sample","Cereal Sample Pouch"],
+    "deep cut": [],
+    "krillion": ["Earbud Pouch","Pedometer","Reflective Sticker","Cloth Diaper","Houseplant Cutting","Seed Paper"]
+    }
+  },
+  {
+    "prompt": "Name something people build in a backyard",
+    "tiers": {
+    "plankton": ["Shed","Deck","Fence","Garden","Playhouse","Tool Shed","Pool","Swimming Pool","Sandbox","Slide"],
+    "too clever": ["Treehouse","Patio","Birdhouse","Fire Pit","Doghouse","Dog Kennel","Bird Feeder","Stepping-Stone Path","Brick Wall","Porch"],
+    "schooler": ["Raised Bed","Dog Run","Dog Shelter","Chicken Coop","Chicken Run","Henhouse","Rabbit Hutch","Rabbit Run","Aviary","Goat Shelter","Windmill"],
+    "rare": ["Squirrel Feeder","Bat Box","Bee House","Bee Hotel","Butterfly House","Insect Hotel","Poultry Run","Chicken Tractor","Duck House","Pigeon Loft"],
+    "deep cut": ["Obelisk","Compost Tumbler Stand","Mulch Bin","Rain Barrel Stand","Rainwater Tank Stand","Sauna Bench","Shower Enclosure","Bulletin Board","Birdbath Stand","Beehive Stand"],
+    "krillion": ["Dovecote","Kindling Box","Weather Station Mast","Wind Turbine Mast","Telescope Pier","Canoe Rack"]
+    }
+  },
+  {
+    "prompt": "Name a dish you'd bring to a potluck",
+    "tiers": {
+    "plankton": ["Potato Salad","Mac and Cheese","Casserole","Lasagna","Pasta Salad","Chili"],
+    "too clever": ["Deviled Eggs","Brownies","Cookies","Green Bean Casserole","Meatballs","Coleslaw","Salad","Baked Beans","Cornbread","Seven Layer Dip"],
+    "schooler": ["Buffalo Chicken Dip","Spinach Dip","Cupcakes","Pie","Banana Pudding","Jello Salad","Rice Krispie Treats","Fried Chicken","Pulled Pork","Sliders"],
+    "rare": ["Funeral Potatoes","Watergate Salad","Snickers Salad","Frog Eye Salad","Hotdish","Little Smokies","King Ranch Chicken","Chicken Spaghetti","Lumpia","Pancit","Suspicious Stew"],
+    "deep cut": ["Kugel","Hoppin' John","Cowboy Caviar","Calico Beans","Ham Balls","Scotcheroos","Dirt Cake","Pea Salad","Strawberry Pretzel Salad","Lomi Lomi Salmon"],
+    "krillion": ["Glorified Rice","Seafoam Salad","Tomato Aspic","Lutefisk","Bierocks"]
+    }
+  },
+  {
+    "prompt": "Name something people rinse under a tap",
+    "tiers": {
+    "plankton": ["Hands","Face","Toothbrush","Razor","Sponge","Glasses","Fork","Spoon","Knife","Kitchen Knife"],
+    "too clever": ["Fingers","Toothbrush Head","Shaving Razor","Washcloth","Comb","Hairbrush","Ring","Swimming Goggles","Water Bottle","Bottle"],
+    "schooler": ["Fingertips","Electric Toothbrush Head","Toothbrush Bristles","Toothbrush Holder","Denture","Retainer","Orthodontic Retainer","Mouthguard","Razor Blade","Razor Cartridge"],
+    "rare": ["Dentures","Dental Appliance","Dental Guard","Night Guard","Clear Aligner","Aligner Tray","Interdental Brush","Tongue Scraper","Floss Holder","Denture Brush","Torque Wrench"],
+    "deep cut": ["Brush Pen Reservoir","Ink Roller","Watering Can Nozzle","Orchid Pot"],
+    "krillion": ["Coffee Grinder Hopper","Engraving Brush","Fountain Pen Nib","Inkwell","Dip Pen Nib","Water Brush","Pet Fountain Filter","Pool Skimmer Basket"]
+    }
+  },
+  {
+    "prompt": "Name a sportswear brand",
+    "tiers": {
+    "plankton": ["Nike","Adidas","Puma","Reebok","Under Armour","Champion"],
+    "too clever": ["New Balance","Fila","Asics","Skechers","Umbro","Kappa","Mizuno","Le Coq Sportif","Diadora","Lotto"],
+    "schooler": ["Jordan","Converse","The North Face","Columbia","Lululemon","Patagonia","Helly Hansen","Decathlon","Domyos","Everlast"],
+    "rare": ["Joma","Erima","Macron","Kelme","Castore","Oiselle","Tuff Athletics","Sondico","Jaked","AussieBum"],
+    "deep cut": ["Icebreaker","Inov-8","Altra","Topo Athletic","Karhu","Feiyue","Haili","Bauer","CCM","Easton"],
+    "krillion": ["Bioracer","Ciele Athletics","Etxeondo","Isadore","Norda","Pas Normal Studios","Poivre Blanc","Q36.5","Zimtstern","Bjørn Dæhlie"]
+    }
+  },
+  {
+    "prompt": "Name something people put in a compost bin",
+    "tiers": {
+    "plankton": ["Vegetable Scraps","Lemon Peel","Lettuce Leaves","Food Scraps","Vegetable Peelings","Apple Core","Banana Peel","Leaves","Plant Trimmings","Eggshells"],
+    "too clever": ["Apple Peel","Orange Peel","Tangerine Peel","Clementine Peel","Citrus Peel","Watermelon Rind","Carrot Peel","Potato Peel","Celery","Lettuce Core"],
+    "schooler": ["Lime Peel","Grapefruit Peel","Mandarin Peel","Pineapple Peel","Mango Peel","Papaya Peel","Kiwi Peel","Avocado Pit","Peach Pit","Cherry Pit"],
+    "rare": ["Plum Pit","Grape Stems","Leek Tops","Eggplant Peel","Bell Pepper Cores","Beet Peel","Turnip Peel","Parsnip Peel","Ginger Peel","Artichoke Leaves","Bonemeal"],
+    "deep cut": ["Crackers","Flour","Chili Stems"],
+    "krillion": ["Date Pit","Corn Silk","Wooden Stirrer","Paper Tea Filter","Paper Confetti"]
+    }
+  },
+  {
+    "prompt": "Name a Batman character",
+    "tiers": {
+    "plankton": ["Batman","Joker","Robin","Catwoman","Alfred Pennyworth","Superman"],
+    "too clever": ["Batgirl","Two-Face","Penguin","Riddler","Harley Quinn","Poison Ivy","Scarecrow","Bane","Mr. Freeze","Commissioner Gordon"],
+    "schooler": ["Nightwing","Red Hood","Red Robin","Oracle","Lucius Fox","Gordon","Huntress","Azrael","Man-Bat","Clayface"],
+    "rare": ["Romano Falcone","Crispus Allen","Ethan Bennett","Michael Lane","The Phantasm","Kite Man","Polka-Dot Man","Tweedledum","Tweedledee","Professor Pyg"],
+    "deep cut": ["Bane of the Dunes","Great White Shark","Mister Camera","Calendar Girl","Dollmaker","Nocturna","Onomatopoeia","Rag Doll","Ratcatcher","Ratcatcher 2"],
+    "krillion": ["Zur-En-Arrh Batman","Bat-Cow","Mister Zumbado","The Door","Silvery St. Cloud","Thomas Wayne Jr.","Roxy Rocket","Harold Allnut","Amygdala"]
+    }
+  },
+  {
+    "prompt": "Name something Italy is known for",
+    "tiers": {
+    "plankton": ["Pizza","Pasta"],
+    "too clever": ["Leaning Tower of Pisa","Colosseum","Rome","Wine","Accent"],
+    "schooler": ["Venice","Gelato","Ferrari","Fashion","Roman Empire","Renaissance","Espresso","Olive Oil","Michelangelo","Leonardo da Vinci"],
+    "rare": ["Opera","Tiramisu","Vespa","Mount Vesuvius","Lamborghini"],
+    "deep cut": [],
+    "krillion": ["Parmigiano-Reggiano","Amalfi Coast"]
+    }
+  },
+  {
+    "prompt": "Name a position in American football",
+    "tiers": {
+    "plankton": ["Quarterback","Running Back","Wide Receiver","Linebacker","Offensive Lineman"],
+    "too clever": ["Center","Defensive End","Cornerback","Tight End","Safety","Guard","Tackle","Kicker","Punter","Fullback"],
+    "schooler": ["Slot Receiver","Nickelback","Sam Linebacker","Will Linebacker","Mike Linebacker","Long Snapper","Return Specialist","H-Back","Flanker","Split End","Snapper"],
+    "rare": ["Defensive Specialist","Slot Corner","Dime Back","Dime Corner","Will","Sam","Mike","Rush End","Edge Rusher","Edge Defender"],
+    "deep cut": ["Mack Linebacker","Buck Linebacker","Rover Back","Monster Back","Lobo Safety","Boundary Corner","Field Corner","Quarter Corner","Star Nickel","Money Backer"],
+    "krillion": ["Stud Safety","Bandit Safety","Lobo Linebacker","Whip Linebacker","Bumper","Peel Backer","Joker Back","Wing Backer","4i Technique Tackle","Wishbone Halfback"]
+    }
+  },
+  {
+    "prompt": "Name a city in Texas",
+    "tiers": {
+    "plankton": ["Houston","Dallas","Austin","San Antonio","Fort Worth"],
+    "too clever": ["El Paso","Corpus Christi","Arlington","Plano","Lubbock","Irving","Garland","Frisco","Amarillo","McKinney"],
+    "schooler": ["Waco","Beaumont","Laredo","Brownsville","Midland","Odessa","Killeen","Round Rock","Abilene","Tyler"],
+    "rare": ["Texas City","Bastrop","Brenham","Nacogdoches","Corsicana","Mount Pleasant","Boerne","Rockwall","Murphy","Harker Heights"],
+    "deep cut": ["Clute","Richwood","Brazoria","Sweeny","Palacios","Falfurrias","Hebbronville","Premont","Fort Stockton","Pecos"],
+    "krillion": ["Venus","Giddings","Bellville","Hempstead","West","Groesbeck","Teague","Marlin","Hearne","Westworth Village"]
     }
   }
 ]
