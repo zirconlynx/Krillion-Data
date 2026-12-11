@@ -12,7 +12,7 @@ const TOAST_MS = 1400;
 // Create one at https://console.cloud.google.com/apis/credentials
 // Authorized JavaScript origins must include the origin you host this page on
 // (e.g. http://localhost:5500 or https://yourdomain.com)
-const GOOGLE_CLIENT_ID = "your-real-id.apps.googleusercontent.com";
+const GOOGLE_CLIENT_ID = "774598232960-1096n72epds4817t1urq0k101obfrccr.apps.googleusercontent.com";
 
 const TIERS = [
   { key: "krillion",   label: "One in a Krillion (+100)" },
