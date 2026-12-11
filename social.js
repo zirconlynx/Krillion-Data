@@ -114,6 +114,7 @@
   const friendsList = document.getElementById("friendsList");
   const friendsCount = document.getElementById("friendsCount");
   const friendsWidget = document.getElementById("friendsWidget");
+  const friendsSearch = document.getElementById("friendsSearch");
   const presenceList = document.getElementById("presenceList");
   const presencePanel = document.getElementById("presencePanel");
   const profileCard = document.getElementById("profileCard");
@@ -187,19 +188,30 @@
   }
 
   function renderFriends() {
-    const entries = Object.values(friendsMap || {});
+    const all = Object.values(friendsMap || {});
     if (friendsCount) {
-      if (entries.length) {
-        friendsCount.textContent = String(entries.length);
+      if (all.length) {
+        friendsCount.textContent = String(all.length);
         friendsCount.classList.remove("hidden");
       } else {
         friendsCount.classList.add("hidden");
       }
     }
     if (!friendsList) return;
-    if (!entries.length) {
+    if (!all.length) {
       friendsList.innerHTML =
         '<li class="friends-empty">No friends yet — send a request from Active users</li>';
+      return;
+    }
+    const q = friendsSearch ? friendsSearch.value.trim().toLowerCase() : "";
+    const entries = q
+      ? all.filter(function (f) {
+          return String(f.name || "").toLowerCase().indexOf(q) !== -1;
+        })
+      : all;
+    if (!entries.length) {
+      friendsList.innerHTML =
+        '<li class="friends-empty">No friends match that search</li>';
       return;
     }
     friendsList.innerHTML = entries
@@ -637,11 +649,21 @@
     enhancePresenceItems();
   }
 
+  if (friendsSearch) {
+    friendsSearch.addEventListener("input", function () {
+      renderFriends();
+    });
+    friendsSearch.addEventListener("click", function (e) {
+      e.stopPropagation();
+    });
+  }
+
   if (friendsBtn) {
     friendsBtn.addEventListener("click", function (e) {
       e.stopPropagation();
       if (!friendsPanel) return;
       if (friendsPanel.classList.contains("hidden")) {
+        if (friendsSearch) friendsSearch.value = "";
         loadFriends();
         friendsPanel.classList.remove("hidden");
         if (notifPanel) notifPanel.classList.add("hidden");
