@@ -4,9 +4,14 @@ const DATA_URL =
   "https://raw.githubusercontent.com/zirconlynx/Krillion-Data/refs/heads/main/prompts.json";
 const FUZZY_THRESHOLD = 45;
 const TOAST_MS = 1400;
-const PRESENCE_KEY = "krillion_presence";
+
+/* Firebase Realtime Database (global presence) */
+const FIREBASE_DB_URL = "https://project-f51d8-default-rtdb.firebaseio.com";
+const PRESENCE_PATH = "presence";
 const PRESENCE_STALE_MS = 20000;
-const PRESENCE_BEAT_MS = 3000;
+const PRESENCE_BEAT_MS = 4000;
+const PRESENCE_POLL_MS = 5000;
+
 const SESSION_ID = (() => {
   let id = sessionStorage.getItem("krillion_sid");
   if (!id) {
@@ -36,7 +41,7 @@ let selectedTier = "krillion";
 let autocorrectEnabled = true;
 let currentUser = null;
 let presenceModeIndex = 0;
-let presenceChannel = null;
+let presenceCache = {};
 
 const searchInput = document.getElementById("searchInput");
 const resultsDiv = document.getElementById("results");
@@ -183,26 +188,59 @@ function updateClock() {
   liveClock.textContent = `${hh}:${mm}:${ss}`;
 }
 
-function readPresenceMap() {
+/* ---------- Firebase presence (global) ---------- */
+function presenceEntryUrl(id) {
+  return `${FIREBASE_DB_URL}/${PRESENCE_PATH}/${encodeURIComponent(id)}.json`;
+}
+function presenceRootUrl() {
+  return `${FIREBASE_DB_URL}/${PRESENCE_PATH}.json`;
+}
+
+function buildSelfEntry() {
+  const name = currentUser
+    ? (currentUser.name || currentUser.email || "User")
+    : "Guest";
+  return {
+    id: SESSION_ID,
+    name: String(name),
+    signedIn: Boolean(currentUser),
+    email: currentUser ? (currentUser.email || "") : "",
+    ts: Date.now(),
+  };
+}
+
+async function beatPresence() {
+  const entry = buildSelfEntry();
+  presenceCache[SESSION_ID] = entry;
+  renderPresence();
   try {
-    const raw = localStorage.getItem(PRESENCE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
+    await fetch(presenceEntryUrl(SESSION_ID), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(entry),
+    });
+  } catch (err) {
+    console.warn("Presence beat failed:", err);
   }
 }
 
-function writePresenceMap(map) {
+async function removeSelfPresence() {
+  delete presenceCache[SESSION_ID];
   try {
-    localStorage.setItem(PRESENCE_KEY, JSON.stringify(map));
+    // keepalive so the request can finish during page unload
+    await fetch(presenceEntryUrl(SESSION_ID), {
+      method: "DELETE",
+      keepalive: true,
+    });
   } catch {
     /* ignore */
   }
 }
 
-function prunePresence(map) {
+function prunePresenceMap(map) {
   const now = Date.now();
   const next = {};
+  if (!map || typeof map !== "object") return next;
   for (const [id, entry] of Object.entries(map)) {
     if (entry && typeof entry.ts === "number" && now - entry.ts < PRESENCE_STALE_MS) {
       next[id] = entry;
@@ -211,44 +249,25 @@ function prunePresence(map) {
   return next;
 }
 
-function beatPresence() {
-  const map = prunePresence(readPresenceMap());
-  const name = currentUser
-    ? (currentUser.name || currentUser.email || "User")
-    : "Guest";
-  map[SESSION_ID] = {
-    id: SESSION_ID,
-    name: String(name),
-    signedIn: Boolean(currentUser),
-    email: currentUser ? (currentUser.email || "") : "",
-    ts: Date.now(),
-  };
-  writePresenceMap(map);
-  if (presenceChannel) {
-    try {
-      presenceChannel.postMessage({ type: "beat", entry: map[SESSION_ID] });
-    } catch {
-      /* ignore */
-    }
-  }
-  renderPresence();
-}
-
-function removeSelfPresence() {
-  const map = readPresenceMap();
-  delete map[SESSION_ID];
-  writePresenceMap(map);
-  if (presenceChannel) {
-    try {
-      presenceChannel.postMessage({ type: "leave", id: SESSION_ID });
-    } catch {
-      /* ignore */
-    }
+async function fetchPresence() {
+  try {
+    const res = await fetch(presenceRootUrl(), { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    presenceCache = prunePresenceMap(data || {});
+    // always keep self visible even if write lagged
+    presenceCache[SESSION_ID] = buildSelfEntry();
+    renderPresence();
+  } catch (err) {
+    console.warn("Presence fetch failed:", err);
+    // fall back to at least showing self
+    presenceCache[SESSION_ID] = buildSelfEntry();
+    renderPresence();
   }
 }
 
 function getPresenceEntries() {
-  return Object.values(prunePresence(readPresenceMap()));
+  return Object.values(prunePresenceMap(presenceCache));
 }
 
 function filteredPresence() {
@@ -290,40 +309,38 @@ function renderPresence() {
 
 function openPresencePanel() {
   beatPresence();
+  fetchPresence();
   if (presencePanel) presencePanel.classList.remove("hidden");
 }
 
 function cyclePresenceMode() {
   presenceModeIndex = (presenceModeIndex + 1) % PRESENCE_MODES.length;
-  beatPresence();
+  renderPresence();
   if (presencePanel) presencePanel.classList.remove("hidden");
 }
 
 function initPresence() {
-  try {
-    presenceChannel = new BroadcastChannel("krillion_presence");
-    presenceChannel.onmessage = () => renderPresence();
-  } catch {
-    presenceChannel = null;
-  }
-
   beatPresence();
+  fetchPresence();
   setInterval(beatPresence, PRESENCE_BEAT_MS);
+  setInterval(fetchPresence, PRESENCE_POLL_MS);
 
-  window.addEventListener("beforeunload", removeSelfPresence);
-  window.addEventListener("storage", event => {
-    if (event.key === PRESENCE_KEY) renderPresence();
+  window.addEventListener("beforeunload", () => {
+    removeSelfPresence();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      beatPresence();
+      fetchPresence();
+    }
   });
 
   if (presenceBtn) {
     presenceBtn.addEventListener("click", event => {
       event.stopPropagation();
       const isOpen = presencePanel && !presencePanel.classList.contains("hidden");
-      if (isOpen) {
-        cyclePresenceMode();
-      } else {
-        openPresencePanel();
-      }
+      if (isOpen) cyclePresenceMode();
+      else openPresencePanel();
     });
   }
 
