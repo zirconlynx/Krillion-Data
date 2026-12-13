@@ -419,9 +419,7 @@
       renderChatList();
     } else {
       chatDock.classList.add("hidden");
-      if (chatListPanel) chatListPanel.classList.add("hidden");
-      if (chatDockBtn) chatDockBtn.classList.remove("open");
-      document.body.classList.remove("chat-list-open");
+      setListOpen(false);
     }
   }
 
@@ -464,22 +462,27 @@
 
   function setListOpen(open) {
     if (!chatListPanel) return;
+    var unit = document.getElementById("friendsDockUnit");
     if (open) {
-      chatListPanel.classList.remove("hidden");
-      if (chatDockBtn) chatDockBtn.classList.add("open");
-      if (chatDock) chatDock.classList.add("list-open");
-      document.body.classList.add("chat-list-open");
+      chatListPanel.hidden = false;
+      if (unit) unit.classList.add("open");
+      if (chatDockBtn) {
+        chatDockBtn.classList.add("open");
+        chatDockBtn.setAttribute("aria-expanded", "true");
+      }
     } else {
-      chatListPanel.classList.add("hidden");
-      if (chatDockBtn) chatDockBtn.classList.remove("open");
-      if (chatDock) chatDock.classList.remove("list-open");
-      document.body.classList.remove("chat-list-open");
+      chatListPanel.hidden = true;
+      if (unit) unit.classList.remove("open");
+      if (chatDockBtn) {
+        chatDockBtn.classList.remove("open");
+        chatDockBtn.setAttribute("aria-expanded", "false");
+      }
     }
   }
 
   function toggleChatList() {
     if (!chatListPanel) return;
-    if (chatListPanel.classList.contains("hidden")) {
+    if (chatListPanel.hidden) {
       loadPresenceIndex().then(loadFriends).then(function () {
         if (chatListSearch) chatListSearch.value = "";
         renderChatList();
@@ -809,7 +812,7 @@
     chatDockBtn.addEventListener("click", function (e) {
       e.stopPropagation();
       if (e.target.closest(".friends-tab-close") || e.target.closest("#friendsTabClose")) {
-        if (chatListPanel && !chatListPanel.classList.contains("hidden")) {
+        if (chatListPanel && !chatListPanel.hidden) {
           setListOpen(false);
         }
         return;
@@ -918,7 +921,7 @@
       if (friendsPanel && !friendsPanel.classList.contains("hidden")) renderFriends();
       renderChatTabs();
       updateChatDockVisibility();
-      if (chatListPanel && !chatListPanel.classList.contains("hidden")) renderChatList();
+      if (chatListPanel && !chatListPanel.hidden) renderChatList();
       if (activeChat && chatSubtitle) {
         const info = presenceInfo(activeChat.peer.uid);
         chatSubtitle.textContent = info.label;
