@@ -4,6 +4,10 @@
 }
 
 .friends-widget {
+  display: none !important; /* moved to bottom Friends tab */
+}
+
+.friends-widget-legacy {
   position: relative;
   z-index: 350;
 }
@@ -674,12 +678,46 @@ body.chat-list-open .chat-window {
   display: none !important;
 }
 
-/* Bottom bar: tabs only (no Chat launcher button) */
 .chat-dock-btn {
-  display: none !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #252525;
+  border: 1px solid #333;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.15s ease, background 0.15s ease;
+  flex-shrink: 0;
+  order: 1;
+}
+
+.chat-dock-btn:hover,
+.chat-dock-btn.open {
+  border-color: #00a2ff;
+  background: #2e2e2e;
+}
+
+.chat-dock-btn .chat-dock-label {
+  font-weight: 700;
 }
 
 .chat-dock-badge {
+  min-width: 18px;
+  padding: 1px 6px;
+  background: #f85149;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.chat-dock-badge.hidden {
   display: none !important;
 }
 
@@ -863,6 +901,7 @@ body.chat-list-open .chat-window {
   align-items: center;
   gap: 6px;
   pointer-events: none;
+  order: 0;
 }
 
 .chat-tabs:empty {
