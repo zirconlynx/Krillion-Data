@@ -12,9 +12,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
   <link rel="stylesheet" href="style.css?v=20261211c" />
-  <link rel="stylesheet" href="social.css?v=20261213i" />
+  <link rel="stylesheet" href="social.css?v=20261213j" />
   <script src="script.js?v=20261213a" defer></script>
-  <script src="social.js?v=20261213i" defer></script>
+  <script src="social.js?v=20261213j" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -181,9 +181,10 @@
       <ul id="chatList" class="chat-list"></ul>
     </div>
     <div id="chatTabs" class="chat-tabs" aria-label="Open chats"></div>
-    <button type="button" id="chatDockBtn" class="chat-dock-btn" title="Friends">
-      <span class="chat-dock-label">Friends</span>
-      <span id="chatDockBadge" class="chat-dock-badge hidden">0</span>
+    <button type="button" id="chatDockBtn" class="friends-tab" title="Friends — click to open or close">
+      <span class="friends-tab-close" id="friendsTabClose" aria-hidden="true">×</span>
+      <span class="friends-tab-label">Friends</span>
+      <span id="chatDockBadge" class="chat-dock-badge friends-tab-badge hidden">0</span>
     </button>
   </div>
 
