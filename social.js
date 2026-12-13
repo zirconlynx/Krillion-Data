@@ -64,6 +64,9 @@
   let localChatMessages = {}, profileTarget = null;
   let ignoredNotifs = loadJson("krillion_ignored_notifs", {});
   let chatMessageCache = [], typingTimer = null;
+  let openChats = {};
+  const chatTabs = document.getElementById("chatTabs");
+  const chatMinBtn = document.getElementById("chatMinBtn");
 
   const friendsBtn = document.getElementById("friendsBtn");
   const friendsPanel = document.getElementById("friendsPanel");
@@ -393,11 +396,57 @@
     chatMuteBtn.textContent = isMuted(activeChat.peer.uid) ? "Unmute" : "Mute";
   }
 
+  function renderChatTabs() {
+    if (!chatTabs) return;
+    const entries = Object.keys(openChats).map(function (uid) { return openChats[uid]; });
+    if (!entries.length) { chatTabs.innerHTML = ""; return; }
+    chatTabs.innerHTML = entries.map(function (c) {
+      var peer = c.peer;
+      var info = presenceInfo(peer.uid);
+      var active = activeChat && activeChat.peer && activeChat.peer.uid === peer.uid && chatWindow && !chatWindow.classList.contains("hidden");
+      var initials = String(peer.name || "?").trim().slice(0, 2).toUpperCase();
+      return '<div class="chat-tab' + (active ? ' active' : '') + '" data-uid="' + escapeHtml(peer.uid) + '">' +
+        '<div class="chat-tab-avatar' + (info.online ? ' online' : '') + '">' + escapeHtml(initials) + '</div>' +
+        '<span class="chat-tab-name">' + escapeHtml(peer.name || 'User') + '</span>' +
+        '<span class="chat-tab-unread' + (c.unread ? '' : ' hidden') + '">' + (c.unread || '') + '</span>' +
+        '<button type="button" class="chat-tab-close" data-action="close-tab" aria-label="Close">×</button>' +
+        '</div>';
+    }).join("");
+  }
+
+  function minimizeChat() {
+    if (!activeChat) return;
+    var uid = activeChat.peer.uid;
+    if (!openChats[uid]) openChats[uid] = { peer: activeChat.peer, unread: 0, minimized: true };
+    else openChats[uid].minimized = true;
+    if (chatWindow) chatWindow.classList.add("hidden");
+    if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; }
+    activeChat = null;
+    if (chatTyping) { chatTyping.textContent = ""; chatTyping.classList.add("hidden"); }
+    renderChatTabs();
+  }
+
+  function restoreChat(uid) {
+    var c = openChats[uid];
+    if (!c) return;
+    c.minimized = false;
+    c.unread = 0;
+    openChat(c.peer);
+    renderChatTabs();
+  }
+
+  function closeChatTab(uid) {
+    delete openChats[uid];
+    if (activeChat && activeChat.peer && activeChat.peer.uid === uid) closeChat();
+    else renderChatTabs();
+  }
+
   function openChat(peer) {
     if (!peer || !peer.uid || peer.uid === myUid()) return;
     if (isBlocked(peer.uid)) { showToast("You blocked this user."); return; }
     const persist = isSignedIn() && peer.signedIn;
     activeChat = { chatId: chatIdFor(peer.uid), peer: peer, persist: persist };
+    openChats[peer.uid] = { peer: peer, unread: 0, minimized: false };
     if (chatTitle) chatTitle.textContent = peer.name || "User";
     if (chatSubtitle) { const info = presenceInfo(peer.uid); chatSubtitle.textContent = info.label; }
     var av = document.getElementById("chatAvatar");
@@ -414,14 +463,17 @@
     lastReadMap[activeChat.chatId] = Date.now(); saveJson("krillion_chat_read", lastReadMap);
     loadChatMessages(); startChatPoll();
     if (chatInput) chatInput.focus();
+    renderChatTabs();
   }
 
   function closeChat() {
     if (activeChat && activeChat.persist) clearTyping();
+    if (activeChat && activeChat.peer) delete openChats[activeChat.peer.uid];
     activeChat = null;
     if (chatPollTimer) clearInterval(chatPollTimer);
     chatPollTimer = null;
     if (chatWindow) chatWindow.classList.add("hidden");
+    renderChatTabs();
   }
 
   function startChatPoll() {
@@ -644,6 +696,27 @@
     });
   }
   if (chatCloseBtn) chatCloseBtn.addEventListener("click", closeChat);
+  if (chatMinBtn) {
+    chatMinBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      minimizeChat();
+    });
+  }
+  if (chatTabs) {
+    chatTabs.addEventListener("click", function (e) {
+      var closeBtn = e.target.closest("[data-action='close-tab']");
+      var tab = e.target.closest(".chat-tab");
+      if (closeBtn && tab) {
+        e.stopPropagation();
+        closeChatTab(tab.dataset.uid);
+        return;
+      }
+      if (tab && tab.dataset.uid) {
+        e.stopPropagation();
+        restoreChat(tab.dataset.uid);
+      }
+    });
+  }
   if (chatMuteBtn) chatMuteBtn.addEventListener("click", function () { if (activeChat) toggleMute(activeChat.peer.uid); });
   if (chatBlockBtn) {
     chatBlockBtn.addEventListener("click", function () {
@@ -682,7 +755,8 @@
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      closeProfile(); closeChat();
+      if (activeChat) minimizeChat();
+      closeProfile();
       if (friendsPanel) friendsPanel.classList.add("hidden");
       if (notifPanel) notifPanel.classList.add("hidden");
     }
@@ -692,6 +766,7 @@
   setInterval(function () {
     loadPresenceIndex().then(function () {
       if (friendsPanel && !friendsPanel.classList.contains("hidden")) renderFriends();
+      renderChatTabs();
       if (activeChat && chatSubtitle) {
         const info = presenceInfo(activeChat.peer.uid);
         chatSubtitle.textContent = info.label;
