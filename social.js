@@ -491,7 +491,7 @@
       var info = presenceInfo(peer.uid);
       var active = activeChat && activeChat.peer && activeChat.peer.uid === peer.uid && chatWindow && !chatWindow.classList.contains("hidden");
       var initials = String(peer.name || "?").trim().slice(0, 2).toUpperCase();
-      return '<div class="chat-tab' + (active ? ' active' : '') + '" data-uid="' + escapeHtml(peer.uid) + '">' +
+      return '<div class="chat-tab' + (active ? ' active' : '') + '" data-uid="' + escapeHtml(peer.uid) + '" title="Click to open or minimize">' +
         '<div class="chat-tab-avatar' + (info.online ? ' online' : '') + '">' + escapeHtml(initials) + '</div>' +
         '<span class="chat-tab-name">' + escapeHtml(peer.name || 'User') + '</span>' +
         '<span class="chat-tab-unread' + (c.unread ? '' : ' hidden') + '">' + (c.unread || '') + '</span>' +
@@ -778,6 +778,14 @@
     });
   }
   if (chatCloseBtn) chatCloseBtn.addEventListener("click", closeChat);
+  var chatHeaderEl = document.querySelector(".chat-header");
+  if (chatHeaderEl) {
+    chatHeaderEl.addEventListener("click", function (e) {
+      if (e.target.closest("button")) return;
+      minimizeChat();
+    });
+    chatHeaderEl.title = "Click to minimize";
+  }
   if (chatMinBtn) {
     chatMinBtn.addEventListener("click", function (e) {
       e.stopPropagation();
@@ -806,7 +814,6 @@
       if (!item) return;
       e.stopPropagation();
       openChat({ uid: item.dataset.uid, name: item.dataset.name, signedIn: item.dataset.signed === "1" });
-      // keep list open beside the conversation (Roblox-style)
       setListOpen(true);
     });
   }
@@ -821,7 +828,12 @@
       }
       if (tab && tab.dataset.uid) {
         e.stopPropagation();
-        restoreChat(tab.dataset.uid);
+        var uid = tab.dataset.uid;
+        if (activeChat && activeChat.peer && activeChat.peer.uid === uid && chatWindow && !chatWindow.classList.contains("hidden")) {
+          minimizeChat();
+        } else {
+          restoreChat(uid);
+        }
       }
     });
   }
