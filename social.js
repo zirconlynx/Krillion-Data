@@ -67,6 +67,13 @@
   let openChats = {};
   const chatTabs = document.getElementById("chatTabs");
   const chatMinBtn = document.getElementById("chatMinBtn");
+  const chatDock = document.getElementById("chatDock");
+  const chatDockBtn = document.getElementById("chatDockBtn");
+  const chatDockBadge = document.getElementById("chatDockBadge");
+  const chatListPanel = document.getElementById("chatListPanel");
+  const chatList = document.getElementById("chatList");
+  const chatListSearch = document.getElementById("chatListSearch");
+  const chatListClose = document.getElementById("chatListClose");
 
   const friendsBtn = document.getElementById("friendsBtn");
   const friendsPanel = document.getElementById("friendsPanel");
@@ -396,6 +403,71 @@
     chatMuteBtn.textContent = isMuted(activeChat.peer.uid) ? "Unmute" : "Mute";
   }
 
+  function updateChatDockVisibility() {
+    if (!chatDock) return;
+    if (isSignedIn()) {
+      chatDock.classList.remove("hidden");
+      renderChatList();
+    } else {
+      chatDock.classList.add("hidden");
+      if (chatListPanel) chatListPanel.classList.add("hidden");
+      if (chatDockBtn) chatDockBtn.classList.remove("open");
+    }
+  }
+
+  function renderChatList() {
+    if (!chatList) return;
+    const all = Object.values(friendsMap || {}).filter(function (f) {
+      return f && f.uid && !isBlocked(f.uid);
+    });
+    const q = chatListSearch ? chatListSearch.value.trim().toLowerCase() : "";
+    const entries = q
+      ? all.filter(function (f) { return String(f.name || "").toLowerCase().indexOf(q) !== -1; })
+      : all.slice();
+    Object.keys(openChats).forEach(function (uid) {
+      if (isBlocked(uid)) return;
+      if (entries.some(function (e) { return e.uid === uid; })) return;
+      const c = openChats[uid];
+      if (c && c.peer) {
+        const name = (c.peer.name || "").toLowerCase();
+        if (!q || name.indexOf(q) !== -1) entries.push({ uid: uid, name: c.peer.name, signedIn: c.peer.signedIn });
+      }
+    });
+    if (!entries.length) {
+      chatList.innerHTML = '<li class="chat-list-empty">' + (q ? "No matches" : "No friends yet — add someone from Active users") + "</li>";
+      return;
+    }
+    chatList.innerHTML = entries.map(function (f) {
+      const info = presenceInfo(f.uid);
+      const initials = String(f.name || "?").trim().slice(0, 2).toUpperCase();
+      const preview = info.online ? "Online now" : info.label;
+      const time = info.online ? "Now" : "";
+      return '<li class="chat-list-item" data-uid="' + escapeHtml(f.uid) + '" data-name="' + escapeHtml(f.name || "User") + '" data-signed="' + (f.signedIn ? "1" : "0") + '">' +
+        '<div class="chat-list-avatar' + (info.online ? " online" : "") + '">' + escapeHtml(initials) +
+        (info.online ? '<span class="online-pip"></span>' : "") + "</div>" +
+        '<div class="chat-list-body"><div class="chat-list-row">' +
+        '<span class="chat-list-name">' + escapeHtml(f.name || "User") + "</span>" +
+        '<span class="chat-list-time">' + escapeHtml(time) + "</span></div>" +
+        '<div class="chat-list-preview">' + escapeHtml(preview) + "</div></div></li>";
+    }).join("");
+  }
+
+  function toggleChatList() {
+    if (!chatListPanel) return;
+    if (chatListPanel.classList.contains("hidden")) {
+      loadPresenceIndex().then(loadFriends).then(function () {
+        if (chatListSearch) chatListSearch.value = "";
+        renderChatList();
+        chatListPanel.classList.remove("hidden");
+        if (chatDockBtn) chatDockBtn.classList.add("open");
+        if (chatListSearch) chatListSearch.focus();
+      });
+    } else {
+      chatListPanel.classList.add("hidden");
+      if (chatDockBtn) chatDockBtn.classList.remove("open");
+    }
+  }
+
   function renderChatTabs() {
     if (!chatTabs) return;
     const entries = Object.keys(openChats).map(function (uid) { return openChats[uid]; });
@@ -501,7 +573,6 @@
     const q = chatSearch ? chatSearch.value.trim().toLowerCase() : "";
     const filtered = q ? messages.filter(function (m) { return String(m.text || "").toLowerCase().indexOf(q) !== -1; }) : messages;
     if (!filtered.length) { chatMessages.innerHTML = '<div class="chat-empty">' + (q ? "No messages match" : "Say hello") + "</div>"; return; }
-
     function fmtTime(ts) {
       if (!ts) return "";
       const d = new Date(ts);
@@ -510,7 +581,6 @@
     function initials(name) {
       return String(name || "?").trim().slice(0, 2).toUpperCase();
     }
-
     var html = "";
     var lastTs = 0;
     filtered.forEach(function (m) {
@@ -520,7 +590,6 @@
         html += '<div class="chat-time-divider">' + escapeHtml(fmtTime(m.ts)) + "</div>";
       }
       lastTs = m.ts || lastTs;
-
       var reactions = m.reactions || {};
       var reactionHtml = REACTIONS.map(function (emoji) {
         var users = reactions[emoji] || {};
@@ -528,7 +597,6 @@
         var active = users && users[myUid()] ? " active" : "";
         return '<button type="button" class="react-btn' + active + '" data-mid="' + escapeHtml(m.id || "") + '" data-emoji="' + emoji + '">' + emoji + (count ? '<span class="react-count">' + count + "</span>" : "") + "</button>";
       }).join("");
-
       html +=
         '<div class="chat-row ' + (mine ? "mine" : "theirs") + '">' +
         (mine ? "" : '<div class="chat-avatar" title="' + escapeHtml(m.name || "") + '">' + escapeHtml(initials(m.name)) + "</div>") +
@@ -702,6 +770,33 @@
       minimizeChat();
     });
   }
+  if (chatDockBtn) {
+    chatDockBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      toggleChatList();
+    });
+  }
+  if (chatListClose) {
+    chatListClose.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (chatListPanel) chatListPanel.classList.add("hidden");
+      if (chatDockBtn) chatDockBtn.classList.remove("open");
+    });
+  }
+  if (chatListSearch) {
+    chatListSearch.addEventListener("input", function () { renderChatList(); });
+    chatListSearch.addEventListener("click", function (e) { e.stopPropagation(); });
+  }
+  if (chatList) {
+    chatList.addEventListener("click", function (e) {
+      var item = e.target.closest(".chat-list-item");
+      if (!item) return;
+      e.stopPropagation();
+      openChat({ uid: item.dataset.uid, name: item.dataset.name, signedIn: item.dataset.signed === "1" });
+      if (chatListPanel) chatListPanel.classList.add("hidden");
+      if (chatDockBtn) chatDockBtn.classList.remove("open");
+    });
+  }
   if (chatTabs) {
     chatTabs.addEventListener("click", function (e) {
       var closeBtn = e.target.closest("[data-action='close-tab']");
@@ -752,6 +847,10 @@
     if (friendsWidget && !friendsWidget.contains(e.target) && friendsPanel) friendsPanel.classList.add("hidden");
     if (notifWidget && !notifWidget.contains(e.target) && notifPanel) notifPanel.classList.add("hidden");
     if (profileCard && !profileCard.contains(e.target) && !e.target.closest(".presence-item-clickable") && !e.target.closest(".friends-item")) closeProfile();
+    if (chatDock && !chatDock.contains(e.target) && chatListPanel) {
+      chatListPanel.classList.add("hidden");
+      if (chatDockBtn) chatDockBtn.classList.remove("open");
+    }
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
@@ -759,14 +858,21 @@
       closeProfile();
       if (friendsPanel) friendsPanel.classList.add("hidden");
       if (notifPanel) notifPanel.classList.add("hidden");
+      if (chatListPanel) chatListPanel.classList.add("hidden");
+      if (chatDockBtn) chatDockBtn.classList.remove("open");
     }
   });
 
-  loadBlocks().then(loadPresenceIndex).then(loadFriends).then(function () { return loadIncomingRequests().then(loadNotifications); });
+  loadBlocks().then(loadPresenceIndex).then(loadFriends).then(function () {
+    updateChatDockVisibility();
+    return loadIncomingRequests().then(loadNotifications);
+  });
   setInterval(function () {
     loadPresenceIndex().then(function () {
       if (friendsPanel && !friendsPanel.classList.contains("hidden")) renderFriends();
       renderChatTabs();
+      updateChatDockVisibility();
+      if (chatListPanel && !chatListPanel.classList.contains("hidden")) renderChatList();
       if (activeChat && chatSubtitle) {
         const info = presenceInfo(activeChat.peer.uid);
         chatSubtitle.textContent = info.label;
