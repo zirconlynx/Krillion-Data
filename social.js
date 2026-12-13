@@ -479,21 +479,20 @@
           '<span class="chat-reply-quote-name">' + escapeHtml(m.replyTo.name || "User") + "</span>" +
           '<span class="chat-reply-quote-text">' + escapeHtml(String(m.replyTo.text || "").slice(0, 100)) + "</span></div>";
       }
-      var actions;
-      if (mine) {
-        actions = '<div class="chat-msg-actions" role="toolbar">' +
-          '<button type="button" class="chat-msg-action" data-action="copy" title="Copy" aria-label="Copy">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>' +
-          (m.id ? '<button type="button" class="chat-msg-action danger" data-action="delete" data-mid="' + escapeHtml(m.id) + '" title="Delete" aria-label="Delete">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>' : '') +
-          '</div>';
-      } else {
-        actions = '<div class="chat-msg-actions" role="toolbar">' +
-          '<button type="button" class="chat-msg-action" data-action="reply" title="Reply" aria-label="Reply"' +
+      var replyBtn = '<button type="button" class="chat-msg-action" data-action="reply" title="Reply" aria-label="Reply"' +
           ' data-mid="' + escapeHtml(m.id || '') + '"' +
           ' data-name="' + escapeHtml(m.name || 'User') + '"' +
           ' data-text="' + escapeHtml(String(m.text || '').slice(0, 120)) + '">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/></svg></button></div>';
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/></svg></button>';
+      var copyBtn = '<button type="button" class="chat-msg-action" data-action="copy" title="Copy" aria-label="Copy">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>';
+      var deleteBtn = (m.id ? '<button type="button" class="chat-msg-action danger" data-action="delete" data-mid="' + escapeHtml(m.id) + '" title="Delete" aria-label="Delete">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>' : '');
+      var actions;
+      if (mine) {
+        actions = '<div class="chat-msg-actions" role="toolbar">' + replyBtn + copyBtn + deleteBtn + '</div>';
+      } else {
+        actions = '<div class="chat-msg-actions" role="toolbar">' + copyBtn + replyBtn + '</div>';
       }
       html += '<div class="chat-row ' + (mine ? 'mine' : 'theirs') + '" data-mid="' + escapeHtml(m.id || '') + '">' +
         (mine ? '' : '<div class="chat-avatar">' + escapeHtml(initials(m.name)) + '</div>') +
@@ -685,7 +684,7 @@
     });
   }
   if (chatInput) {
-    chatInput.addEventListener("input", function () {
+    chatInput.addEventListener("input", function (e) {
       if (!activeChat || !activeChat.persist) return;
       setTyping(true);
       clearTimeout(typingTimer);
