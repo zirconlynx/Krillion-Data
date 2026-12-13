@@ -12,9 +12,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
   <link rel="stylesheet" href="style.css?v=20261211c" />
-  <link rel="stylesheet" href="social.css?v=20261213p" />
+  <link rel="stylesheet" href="social.css?v=20261213q" />
   <script src="script.js?v=20261213a" defer></script>
-  <script src="social.js?v=20261213p" defer></script>
+  <script src="social.js?v=20261213q" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -163,6 +163,13 @@
     </div>
     <div id="chatMessages" class="chat-messages"></div>
     <div id="chatTyping" class="chat-typing hidden" aria-live="polite"></div>
+    <div id="chatReplyBar" class="chat-reply-bar hidden">
+      <div class="chat-reply-bar-inner">
+        <span class="chat-reply-bar-label">Replying to <strong id="chatReplyName"></strong></span>
+        <span class="chat-reply-bar-text" id="chatReplyText"></span>
+      </div>
+      <button type="button" id="chatReplyCancel" class="chat-reply-cancel" aria-label="Cancel reply">×</button>
+    </div>
     <form id="chatForm" class="chat-form">
       <input type="text" id="chatInput" class="chat-input" placeholder="Send a message" autocomplete="off" maxlength="500" />
       <button type="submit" class="chat-send" aria-label="Send">➤</button>
