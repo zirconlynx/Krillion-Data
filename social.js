@@ -195,6 +195,16 @@
 
   function updateUnreadBadges() {
     const msgUnread = unreadMessageCount();
+    const reqN = Object.keys(incomingRequests || {}).length;
+    const badgeN = msgUnread + reqN;
+    if (chatDockBadge) {
+      if (badgeN > 0) {
+        chatDockBadge.textContent = String(badgeN);
+        chatDockBadge.classList.remove("hidden");
+      } else {
+        chatDockBadge.classList.add("hidden");
+      }
+    }
     if (!friendsCount) return;
     const friendN = Object.keys(friendsMap || {}).length;
     if (msgUnread > 0) {
