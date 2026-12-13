@@ -12,9 +12,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
   <link rel="stylesheet" href="style.css?v=20261211c" />
-  <link rel="stylesheet" href="social.css?v=20261213u" />
-  <script src="script.js?v=20261213a" defer></script>
-  <script src="social.js?v=20261213u" defer></script>
+  <link rel="stylesheet" href="social.css?v=20261213v" />
+  <script src="script.js?v=20261213v" defer></script>
+  <script src="social.js?v=20261213v" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -192,6 +192,45 @@
         <span class="friends-tab-label">Friends</span>
         <span id="chatDockBadge" class="chat-dock-badge friends-tab-badge hidden">0</span>
       </button>
+    </div>
+  </div>
+
+  <div id="settingsOverlay" class="settings-overlay hidden" aria-hidden="true">
+    <div class="settings-frame" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <aside class="settings-sidebar">
+        <div class="settings-search-wrap">
+          <input type="search" class="settings-search" placeholder="Search" disabled title="Coming soon" />
+        </div>
+        <nav class="settings-nav" aria-label="Settings sections">
+          <button type="button" class="settings-nav-item active" data-settings-tab="chat">
+            <span class="settings-nav-icon">💬</span> Chat
+          </button>
+        </nav>
+      </aside>
+      <section class="settings-main">
+        <header class="settings-header">
+          <h2 id="settingsTitle" class="settings-title">Chat</h2>
+          <button type="button" id="settingsCloseBtn" class="settings-close" aria-label="Close settings">×</button>
+        </header>
+        <div class="settings-body" data-settings-panel="chat">
+          <div class="settings-group">
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <div class="settings-row-label">Send read receipts</div>
+                <div class="settings-row-desc">Let others know when you have read their messages</div>
+              </div>
+              <button type="button" id="toggleReadReceipts" class="settings-toggle" role="switch" aria-checked="true" data-setting="readReceipts"></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <div class="settings-row-label">Chat filter</div>
+                <div class="settings-row-desc">Hide curse words and indecent language in messages (Roblox-style)</div>
+              </div>
+              <button type="button" id="toggleChatFilter" class="settings-toggle on" role="switch" aria-checked="true" data-setting="chatFilter"></button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
