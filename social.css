@@ -311,7 +311,6 @@
   cursor: default;
 }
 
-/* ===== Bottom-docked Roblox-style chat ===== */
 .chat-window {
   position: fixed;
   right: 16px;
@@ -348,6 +347,7 @@ body.chat-list-open .chat-window {
   background: #252525;
   border-bottom: 1px solid #333;
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .chat-header-info {
@@ -403,6 +403,7 @@ body.chat-list-open .chat-window {
   display: flex;
   align-items: center;
   gap: 2px;
+  cursor: default;
 }
 
 .chat-close,
@@ -423,6 +424,14 @@ body.chat-list-open .chat-window {
 .chat-icon-btn:hover {
   background: #333;
   color: #fff;
+}
+
+.chat-icon-btn[aria-label="Minimize chat"] {
+  opacity: 0.55;
+}
+
+.chat-icon-btn[aria-label="Minimize chat"]:hover {
+  opacity: 1;
 }
 
 .chat-toolbar {
@@ -910,6 +919,7 @@ body.chat-list-open .chat-window {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   cursor: pointer;
   font-family: "Segoe UI", system-ui, sans-serif;
+  user-select: none;
 }
 
 .chat-tab:hover {
@@ -919,6 +929,8 @@ body.chat-list-open .chat-window {
 
 .chat-tab.active {
   border-color: #00a2ff;
+  background: #2a3340;
+  box-shadow: 0 0 0 1px rgba(0, 162, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .chat-tab-avatar {
