@@ -10,7 +10,6 @@
   const CHAT_POLL_MS = 2500;
   const NOTIF_POLL_MS = 4000;
   const TYPING_TTL_MS = 4000;
-  const REACTIONS = ["👍", "😂", "❤️", "🔥"];
 
   function sessionId() {
     let id = sessionStorage.getItem("krillion_sid");
@@ -604,33 +603,19 @@
         html += '<div class="chat-time-divider">' + escapeHtml(fmtTime(m.ts)) + "</div>";
       }
       lastTs = m.ts || lastTs;
-      var reactions = m.reactions || {};
-      var reactionHtml = REACTIONS.map(function (emoji) {
-        var users = reactions[emoji] || {};
-        var count = typeof users === "object" ? Object.keys(users).length : 0;
-        var active = users && users[myUid()] ? " active" : "";
-        return '<button type="button" class="react-btn' + active + '" data-mid="' + escapeHtml(m.id || "") + '" data-emoji="' + emoji + '">' + emoji + (count ? '<span class="react-count">' + count + "</span>" : "") + "</button>";
-      }).join("");
+      var unsendBtn = mine && m.id
+        ? '<button type="button" class="chat-unsend" data-mid="' + escapeHtml(m.id) + '" title="Unsend">Unsend</button>'
+        : "";
       html +=
         '<div class="chat-row ' + (mine ? "mine" : "theirs") + '">' +
         (mine ? "" : '<div class="chat-avatar" title="' + escapeHtml(m.name || "") + '">' + escapeHtml(initials(m.name)) + "</div>") +
         '<div class="chat-bubble ' + (mine ? "mine" : "theirs") + '" data-mid="' + escapeHtml(m.id || "") + '">' +
         '<div class="chat-bubble-text">' + escapeHtml(m.text || "") + "</div>" +
-        '<div class="chat-reactions">' + reactionHtml + "</div>" +
+        unsendBtn +
         "</div></div>";
     });
     chatMessages.innerHTML = html;
     if (!q) chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
-
-  async function toggleReaction(msgId, emoji) {
-    if (!activeChat || !activeChat.persist || !msgId) return;
-    const base = CHATS_PATH + "/" + activeChat.chatId + "/messages/" + msgId + "/reactions/" + encodeURIComponent(emoji) + "/" + myUid();
-    try {
-      const existing = await fbGet(base);
-      if (existing) await fbDelete(base); else await fbPut(base, true);
-      await loadChatMessages(true);
-    } catch (e) { console.warn(e); }
   }
 
   async function setTyping(on) {
@@ -657,10 +642,28 @@
     } catch (_) {}
   }
 
+  async function unsendMessage(msgId) {
+    if (!activeChat || !msgId) return;
+    if (!window.confirm("Unsend this message?")) return;
+    if (activeChat.persist) {
+      try {
+        await fbDelete(CHATS_PATH + "/" + activeChat.chatId + "/messages/" + msgId);
+      } catch (e) {
+        showToast("Could not unsend.");
+        return;
+      }
+    } else {
+      var list = localChatMessages[activeChat.chatId] || [];
+      localChatMessages[activeChat.chatId] = list.filter(function (m) { return m.id !== msgId; });
+    }
+    await loadChatMessages();
+    showToast("Message unsent");
+  }
+
   async function sendChatMessage(text) {
     if (!activeChat || !text.trim()) return;
     if (isBlocked(activeChat.peer.uid)) { showToast("You blocked this user."); return; }
-    var msg = { from: myUid(), name: myName(), text: text.trim().slice(0, 500), ts: Date.now(), reactions: {} };
+    var msg = { from: myUid(), name: myName(), text: text.trim().slice(0, 500), ts: Date.now() };
     if (activeChat.persist) {
       try {
         await fbPost(CHATS_PATH + "/" + activeChat.chatId + "/messages", msg);
@@ -847,8 +850,10 @@
   if (chatSearch) chatSearch.addEventListener("input", function () { renderChatMessages(chatMessageCache); });
   if (chatMessages) {
     chatMessages.addEventListener("click", function (e) {
-      var btn = e.target.closest(".react-btn"); if (!btn) return;
-      e.stopPropagation(); toggleReaction(btn.dataset.mid, btn.dataset.emoji);
+      var btn = e.target.closest(".chat-unsend");
+      if (!btn) return;
+      e.stopPropagation();
+      unsendMessage(btn.dataset.mid);
     });
   }
   if (chatForm) {
