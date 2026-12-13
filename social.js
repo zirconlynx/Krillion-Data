@@ -808,6 +808,12 @@
   if (chatDockBtn) {
     chatDockBtn.addEventListener("click", function (e) {
       e.stopPropagation();
+      if (e.target.closest(".friends-tab-close") || e.target.closest("#friendsTabClose")) {
+        if (chatListPanel && !chatListPanel.classList.contains("hidden")) {
+          setListOpen(false);
+        }
+        return;
+      }
       toggleChatList();
     });
   }
