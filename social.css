@@ -94,29 +94,29 @@
 }
 .chat-msg-actions {
   position: absolute;
-  top: -14px;
+  top: -22px;
   display: none;
   align-items: center;
-  gap: 2px;
-  padding: 2px 4px;
+  gap: 1px;
+  padding: 1px 3px;
   background: #2a2a2a;
   border: 1px solid #3a3a3a;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+  border-radius: 7px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
   z-index: 5;
 }
 .chat-row.theirs .chat-msg-actions { left: auto; right: 0; }
 .chat-row.mine .chat-msg-actions { right: 0; }
 .chat-row:hover .chat-msg-actions { display: inline-flex; }
 .chat-msg-action {
-  width: 28px; height: 26px;
+  width: 22px; height: 22px;
   display: inline-flex; align-items: center; justify-content: center;
-  border: none; border-radius: 6px; background: transparent;
-  color: #cfcfcf; font-size: 0.85rem; cursor: pointer; line-height: 1; padding: 0;
+  border: none; border-radius: 5px; background: transparent;
+  color: #cfcfcf; font-size: 0.75rem; cursor: pointer; line-height: 1; padding: 0;
 }
 .chat-msg-action:hover { background: #3a3a3a; color: #fff; }
 .chat-msg-action.danger:hover { background: rgba(248, 81, 73, 0.2); color: #f85149; }
-.chat-msg-action svg { width: 14px; height: 14px; fill: currentColor; }
+.chat-msg-action svg { width: 12px; height: 12px; fill: currentColor; }
 
 .chat-reply-quote {
   margin-bottom: 6px; padding: 6px 8px;
