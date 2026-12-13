@@ -397,19 +397,22 @@
   gap: 4px;
 }
 
-.chat-close {
+.chat-close,
+.chat-icon-btn {
   width: 32px;
   height: 32px;
   border: none;
   border-radius: 8px;
   background: transparent;
   color: #9a9a9a;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
+  font-weight: 700;
 }
 
-.chat-close:hover {
+.chat-close:hover,
+.chat-icon-btn:hover {
   background: #333;
   color: #fff;
 }
@@ -638,6 +641,114 @@
   background: #33b4ff;
 }
 
+.chat-tabs {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 680;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 8px;
+  max-height: calc(100vh - 100px);
+  pointer-events: none;
+}
+
+.chat-tabs:empty {
+  display: none;
+}
+
+.chat-tab {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 180px;
+  max-width: 260px;
+  padding: 8px 10px 8px 8px;
+  background: #252525;
+  border: 1px solid #333;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.chat-tab:hover {
+  background: #2e2e2e;
+  border-color: #00a2ff;
+}
+
+.chat-tab.active {
+  border-color: #00a2ff;
+  box-shadow: 0 0 0 1px rgba(0, 162, 255, 0.35), 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.chat-tab-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5a5a5a, #3a3a3a);
+  border: 2px solid #666;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.chat-tab-avatar.online {
+  border-color: #3fb950;
+}
+
+.chat-tab-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-tab-unread {
+  min-width: 18px;
+  padding: 1px 6px;
+  background: #f85149;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.chat-tab-unread.hidden {
+  display: none !important;
+}
+
+.chat-tab-close {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #9a9a9a;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.chat-tab-close:hover {
+  background: #3a3a3a;
+  color: #fff;
+}
+
 .notif-widget {
   position: relative;
   z-index: 350;
@@ -784,5 +895,9 @@
     right: 8px;
     bottom: 8px;
     height: min(520px, 70vh);
+  }
+  .chat-tabs {
+    right: 8px;
+    bottom: 8px;
   }
 }
