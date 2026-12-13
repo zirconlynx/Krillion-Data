@@ -173,6 +173,16 @@
     });
     return n;
   }
+  function unreadCountForUid(uid) {
+    if (!uid) return 0;
+    let n = 0;
+    Object.keys(notifications || {}).forEach(function (id) {
+      const item = notifications[id];
+      if (!item || item.read || ignoredNotifs[id]) return;
+      if (item.type === "message" && item.fromUid === uid && !isMuted(uid) && !isBlocked(uid)) n += 1;
+    });
+    return n;
+  }
   function updateUnreadBadges() {
     const msgUnread = unreadMessageCount();
     const reqN = Object.keys(incomingRequests || {}).length;
@@ -181,6 +191,7 @@
       if (badgeN > 0) { chatDockBadge.textContent = String(badgeN); chatDockBadge.classList.remove("hidden"); }
       else chatDockBadge.classList.add("hidden");
     }
+    if (chatListPanel && !chatListPanel.hidden) renderChatList();
   }
   function notifEntries() {
     const list = [];
@@ -314,12 +325,15 @@
     chatList.innerHTML = entries.map(function (f) {
       const info = presenceInfo(f.uid);
       const initials = String(f.name || "?").trim().slice(0, 2).toUpperCase();
-      return '<li class="chat-list-item" data-uid="' + escapeHtml(f.uid) + '" data-name="' + escapeHtml(f.name || "User") + '" data-signed="' + (f.signedIn ? "1" : "0") + '">' +
+      const unread = unreadCountForUid(f.uid);
+      const unreadBadge = unread > 0 ? '<span class="chat-list-unread">' + unread + "</span>" : "";
+      return '<li class="chat-list-item' + (unread > 0 ? " has-unread" : "") + '" data-uid="' + escapeHtml(f.uid) + '" data-name="' + escapeHtml(f.name || "User") + '" data-signed="' + (f.signedIn ? "1" : "0") + '">' +
         '<div class="chat-list-avatar' + (info.online ? " online" : "") + '">' + escapeHtml(initials) +
         (info.online ? '<span class="online-pip"></span>' : "") + "</div>" +
         '<div class="chat-list-body"><div class="chat-list-row">' +
         '<span class="chat-list-name">' + escapeHtml(f.name || "User") + "</span>" +
-        '<span class="chat-list-time">' + (info.online ? "Now" : "") + "</span></div>" +
+        '<span class="chat-list-right">' + unreadBadge +
+        '<span class="chat-list-time">' + (info.online ? "Now" : "") + "</span></span></div>" +
         '<div class="chat-list-preview">' + escapeHtml(info.online ? "Online now" : info.label) + "</div></div></li>";
     }).join("");
   }
@@ -428,6 +442,14 @@
     if (chatMessages) chatMessages.innerHTML = "";
     if (chatTyping) { chatTyping.textContent = ""; chatTyping.classList.add("hidden"); }
     lastReadMap[activeChat.chatId] = Date.now(); saveJson("krillion_chat_read", lastReadMap);
+    Object.keys(notifications || {}).forEach(function (id) {
+      var n = notifications[id];
+      if (n && !n.read && n.type === "message" && n.fromUid === peer.uid) {
+        notifications[id].read = true;
+        markNotifRead(id);
+      }
+    });
+    updateUnreadBadges();
     loadChatMessages(); startChatPoll();
     if (chatInput) chatInput.focus();
     renderChatTabs();
@@ -684,7 +706,7 @@
     });
   }
   if (chatInput) {
-    chatInput.addEventListener("input", function (e) {
+    chatInput.addEventListener("input", function () {
       if (!activeChat || !activeChat.persist) return;
       setTyping(true);
       clearTimeout(typingTimer);
