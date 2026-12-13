@@ -12,9 +12,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
   <link rel="stylesheet" href="style.css?v=20261211c" />
-  <link rel="stylesheet" href="social.css?v=20261211h" />
-  <script src="script.js?v=20261212b" defer></script>
-  <script src="social.js?v=20261211h" defer></script>
+  <link rel="stylesheet" href="social.css?v=20261213a" />
+  <script src="script.js?v=20261213a" defer></script>
+  <script src="social.js?v=20261213a" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -150,7 +150,13 @@
       </div>
       <button type="button" id="chatCloseBtn" class="chat-close" aria-label="Close chat">×</button>
     </div>
+    <div class="chat-toolbar">
+      <input type="search" id="chatSearch" class="chat-search" placeholder="Search this chat…" autocomplete="off" aria-label="Search chat history" />
+      <button type="button" id="chatMuteBtn" class="chat-tool-btn" title="Mute">Mute</button>
+      <button type="button" id="chatBlockBtn" class="chat-tool-btn danger" title="Block">Block</button>
+    </div>
     <div id="chatMessages" class="chat-messages"></div>
+    <div id="chatTyping" class="chat-typing hidden" aria-live="polite"></div>
     <form id="chatForm" class="chat-form">
       <input type="text" id="chatInput" class="chat-input" placeholder="Type a message…" autocomplete="off" maxlength="500" />
       <button type="submit" class="chat-send">Send</button>
