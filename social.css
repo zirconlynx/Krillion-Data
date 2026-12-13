@@ -319,10 +319,6 @@
   display: none !important;
 }
 
-body.chat-list-open .chat-window {
-  right: 340px;
-}
-
 .chat-header {
   display: flex;
   align-items: center;
@@ -674,57 +670,6 @@ body.chat-list-open .chat-window {
   display: none !important;
 }
 
-.chat-list-panel {
-  position: fixed;
-  right: 12px;
-  bottom: 56px;
-  width: min(320px, calc(100vw - 24px));
-  height: min(440px, calc(100vh - 140px));
-  display: flex;
-  flex-direction: column;
-  background: #252525;
-  border: 1px solid #333;
-  border-radius: 12px 12px 0 0;
-  border-bottom: none;
-  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.45);
-  overflow: hidden;
-  z-index: 690;
-}
-
-.chat-list-panel.hidden {
-  display: none !important;
-}
-
-.chat-list-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 14px 8px;
-  flex-shrink: 0;
-}
-
-.chat-list-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #fff;
-}
-
-.chat-list-close {
-  width: 28px;
-  height: 28px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: #9a9a9a;
-  font-size: 1.15rem;
-  cursor: pointer;
-}
-
-.chat-list-close:hover {
-  background: #333;
-  color: #fff;
-}
-
 .chat-list-search-wrap {
   padding: 0 12px 10px;
   flex-shrink: 0;
@@ -950,74 +895,6 @@ body.chat-list-open .chat-window {
   color: #fff;
 }
 
-/* Friends bottom tab — same shape/behavior as chat tabs */
-.friends-tab {
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 140px;
-  max-width: 220px;
-  padding: 8px 12px 8px 10px;
-  background: #252525;
-  border: 1px solid #333;
-  border-radius: 12px 12px 0 0;
-  border-bottom: none;
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: "Segoe UI", system-ui, sans-serif;
-  flex-shrink: 0;
-  order: 1;
-}
-
-.friends-tab:hover {
-  background: #2e2e2e;
-  border-color: #444;
-}
-
-.friends-tab.open {
-  border-color: #00a2ff;
-  background: #2a3340;
-  box-shadow: 0 0 0 1px rgba(0, 162, 255, 0.35), 0 -4px 16px rgba(0, 0, 0, 0.35);
-}
-
-.friends-tab-close {
-  width: 22px;
-  height: 22px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  color: #9a9a9a;
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1;
-  flex-shrink: 0;
-}
-
-.friends-tab:hover .friends-tab-close,
-.friends-tab.open .friends-tab-close {
-  color: #cfcfcf;
-}
-
-.friends-tab-close:hover {
-  background: #3a3a3a;
-  color: #fff;
-}
-
-.friends-tab-label {
-  flex: 1;
-  text-align: left;
-  white-space: nowrap;
-}
-
-.friends-tab-badge {
-  margin-left: auto;
-}
-
 .notif-widget {
   position: relative;
   z-index: 350;
@@ -1147,10 +1024,136 @@ body.chat-list-open .chat-window {
   text-align: center;
 }
 
-@media (max-width: 720px) {
-  body.chat-list-open .chat-window {
-    right: 12px;
-  }
+/* Friends expandable tab (drawer up/down from the tab itself) */
+.friends-dock-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  pointer-events: auto;
+  order: 1;
+  max-width: min(320px, calc(100vw - 24px));
+}
+
+.friends-tab-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  background: #252525;
+  border: 1px solid #333;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.4);
+  transition: max-height 0.22s ease, opacity 0.18s ease;
+}
+
+.friends-dock-unit.open .friends-tab-panel {
+  max-height: min(380px, 50vh);
+  opacity: 1;
+}
+
+.friends-tab-panel[hidden] {
+  display: none !important;
+}
+
+.friends-dock-unit.open .friends-tab-panel[hidden] {
+  display: flex !important;
+}
+
+.friends-tab-panel-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: min(380px, 50vh);
+  overflow: hidden;
+}
+
+.friends-dock-unit .chat-list-search-wrap {
+  padding: 10px 12px 8px;
+  flex-shrink: 0;
+}
+
+.friends-dock-unit .chat-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 6px 10px;
+  margin: 0;
+  list-style: none;
+}
+
+.friends-tab {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 160px;
+  padding: 10px 12px 10px 10px;
+  background: #252525;
+  border: 1px solid #333;
+  border-radius: 0 0 12px 12px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.friends-dock-unit:not(.open) .friends-tab {
+  border-radius: 12px;
+}
+
+.friends-dock-unit.open .friends-tab {
+  border-top-color: #333;
+  border-radius: 0 0 12px 12px;
+  background: #2a3340;
+  border-color: #00a2ff;
+  box-shadow: 0 0 0 1px rgba(0, 162, 255, 0.25), 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.friends-tab:hover {
+  background: #2e2e2e;
+}
+
+.friends-dock-unit.open .friends-tab:hover {
+  background: #2f3a48;
+}
+
+.friends-tab-close {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: #9a9a9a;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.friends-tab:hover .friends-tab-close,
+.friends-dock-unit.open .friends-tab-close {
+  color: #cfcfcf;
+}
+
+.friends-tab-close:hover {
+  background: #3a3a3a;
+  color: #fff;
+}
+
+.friends-tab-label {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.friends-tab-badge {
+  margin-left: auto;
 }
 
 @media (max-width: 640px) {
@@ -1162,12 +1165,5 @@ body.chat-list-open .chat-window {
   .chat-dock {
     right: 8px;
     bottom: 8px;
-  }
-  .chat-list-panel {
-    right: 8px;
-    bottom: 52px;
-  }
-  body.chat-list-open .chat-window {
-    right: 8px;
   }
 }
