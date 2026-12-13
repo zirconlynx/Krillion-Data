@@ -3,15 +3,13 @@
 const DATA_URL =
   "https://raw.githubusercontent.com/zirconlynx/Krillion-Data/refs/heads/main/prompts.json";
 const FUZZY_THRESHOLD = 45;
-const COOKIE_KEY = "krillion_cookies";
-const USER_KEY = "krillion_user";
-const PRESENCE_KEY = "krillion_presence";
-const PRESENCE_CHANNEL = "krillion_presence_channel";
-const PRESENCE_TTL_MS = 45000;
+const TOAST_MS = 1400;
+
+const FIREBASE_DB_URL = "https://project-f51d8-default-rtdb.firebaseio.com";
+const PRESENCE_PATH = "presence";
+const PRESENCE_STALE_MS = 45000;
 const PRESENCE_BEAT_MS = 8000;
 const PRESENCE_POLL_MS = 4000;
-const FIREBASE_DB_URL = "https://project-f51d8-default-rtdb.firebaseio.com";
-const FIREBASE_PRESENCE_PATH = "presence";
 
 const SESSION_ID = (() => {
   let id = sessionStorage.getItem("krillion_sid");
@@ -21,6 +19,9 @@ const SESSION_ID = (() => {
   }
   return id;
 })();
+
+const USER_KEY = "krillion_user";
+const COOKIE_KEY = "krillion_cookies";
 
 const searchInput = document.getElementById("searchInput");
 const resultsEl = document.getElementById("results");
@@ -49,10 +50,19 @@ const presencePanelTitle = document.getElementById("presencePanelTitle");
 const presenceList = document.getElementById("presenceList");
 const presenceSearch = document.getElementById("presenceSearch");
 
-let allPrompts = [];
+let prompts = [];
 let currentTier = "krillion";
 let autocorrectOn = true;
-let presenceMap = {};
+let presenceCache = {};
+
+const TIER_ORDER = [
+  { key: "krillion", label: "ONE IN A KRILLION" },
+  { key: "deep cut", label: "DEEP CUT" },
+  { key: "rare", label: "RARE" },
+  { key: "schooler", label: "SCHOOLER" },
+  { key: "too clever", label: "TOO CLEVER" },
+  { key: "plankton", label: "PLANKTON" },
+];
 
 function escapeHtml(text) {
   const el = document.createElement("div");
@@ -64,7 +74,17 @@ function showToast(msg) {
   if (!toast) return;
   toast.textContent = msg;
   toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 1600);
+  setTimeout(() => toast.classList.remove("show"), TOAST_MS);
+}
+
+function showLoadError() {
+  if (resultsEl) {
+    resultsEl.innerHTML =
+      '<div class="empty-state">Could not load prompts. Check your connection and refresh.</div>';
+  }
+  if (promptCounter) {
+    promptCounter.innerHTML = "Available Prompts: <strong>0</strong>";
+  }
 }
 
 function loadUser() {
@@ -79,10 +99,6 @@ function loadUser() {
 function saveUser(user) {
   if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
   else localStorage.removeItem(USER_KEY);
-}
-
-function cookiesAllowed() {
-  return localStorage.getItem(COOKIE_KEY) === "1";
 }
 
 function updateClock() {
@@ -103,12 +119,14 @@ function openUserMenu() {
   userMenuBtn.setAttribute("aria-expanded", "true");
   userMenuBtn.classList.add("open");
 }
+
 function closeUserMenu() {
   if (!userDropdown || !userMenuBtn) return;
   userDropdown.classList.add("hidden");
   userMenuBtn.setAttribute("aria-expanded", "false");
   userMenuBtn.classList.remove("open");
 }
+
 function toggleUserMenu() {
   if (!userDropdown) return;
   if (userDropdown.classList.contains("hidden")) openUserMenu();
@@ -167,9 +185,11 @@ document.addEventListener("click", event => {
   if (userMenu && !userMenu.contains(event.target)) closeUserMenu();
 });
 
-function firebasePresenceUrl(id) {
-  const path = id ? `${FIREBASE_PRESENCE_PATH}/${id}` : FIREBASE_PRESENCE_PATH;
-  return `${FIREBASE_DB_URL}/${path}.json`;
+function presenceEntryUrl(id) {
+  return `${FIREBASE_DB_URL}/${PRESENCE_PATH}/${id}.json`;
+}
+function presenceRootUrl() {
+  return `${FIREBASE_DB_URL}/${PRESENCE_PATH}.json`;
 }
 
 function presenceSelfPayload() {
@@ -188,51 +208,59 @@ function presenceSelfPayload() {
 }
 
 async function beatPresence() {
-  const payload = presenceSelfPayload();
-  presenceMap[SESSION_ID] = payload;
+  const entry = presenceSelfPayload();
+  presenceCache[SESSION_ID] = entry;
   try {
-    await fetch(firebasePresenceUrl(SESSION_ID), {
+    await fetch(presenceEntryUrl(SESSION_ID), {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(entry),
     });
-  } catch (e) {
-    console.warn("presence beat failed", e);
+  } catch (err) {
+    console.warn("Presence beat failed:", err);
   }
   renderPresence();
 }
 
 async function removeSelfPresence() {
+  delete presenceCache[SESSION_ID];
   try {
-    await fetch(firebasePresenceUrl(SESSION_ID), { method: "DELETE", keepalive: true });
-  } catch (_) {}
+    await fetch(presenceEntryUrl(SESSION_ID), {
+      method: "DELETE",
+      keepalive: true,
+    });
+  } catch {
+    /* ignore */
+  }
+}
+
+function prunePresenceMap(map) {
+  const now = Date.now();
+  const next = {};
+  if (!map || typeof map !== "object") return next;
+  for (const [id, entry] of Object.entries(map)) {
+    if (!entry || !entry.ts) continue;
+    if (now - entry.ts > PRESENCE_STALE_MS) continue;
+    next[id] = entry;
+  }
+  return next;
 }
 
 async function fetchPresence() {
   try {
-    const res = await fetch(firebasePresenceUrl(), { cache: "no-store" });
+    const res = await fetch(presenceRootUrl(), { cache: "no-store" });
     if (!res.ok) throw new Error("presence " + res.status);
     const data = await res.json();
-    const now = Date.now();
-    const next = {};
-    if (data && typeof data === "object") {
-      Object.keys(data).forEach(id => {
-        const entry = data[id];
-        if (!entry || !entry.ts) return;
-        if (now - entry.ts > PRESENCE_TTL_MS) return;
-        next[id] = entry;
-      });
-    }
-    presenceMap = next;
-    if (!presenceMap[SESSION_ID]) presenceMap[SESSION_ID] = presenceSelfPayload();
-  } catch (e) {
-    console.warn("presence fetch failed", e);
+    presenceCache = prunePresenceMap(data);
+    if (!presenceCache[SESSION_ID]) presenceCache[SESSION_ID] = presenceSelfPayload();
+  } catch (err) {
+    console.warn("Presence fetch failed:", err);
   }
   renderPresence();
 }
 
 function getPresenceEntries() {
-  return Object.values(presenceMap || {}).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return Object.values(presenceCache || {}).sort((a, b) => (b.ts || 0) - (a.ts || 0));
 }
 
 function closeAllTopPanels(except) {
@@ -291,15 +319,15 @@ function openPresencePanel() {
   if (presencePanel) presencePanel.classList.remove("hidden");
 }
 
-if (presenceSearch) {
-  presenceSearch.addEventListener("input", () => renderPresence());
-  presenceSearch.addEventListener("click", e => e.stopPropagation());
-}
-
 function togglePresencePanel() {
   if (!presencePanel) return;
   if (presencePanel.classList.contains("hidden")) openPresencePanel();
   else presencePanel.classList.add("hidden");
+}
+
+if (presenceSearch) {
+  presenceSearch.addEventListener("input", () => renderPresence());
+  presenceSearch.addEventListener("click", e => e.stopPropagation());
 }
 
 function initPresence() {
@@ -329,13 +357,6 @@ function initPresence() {
   });
 }
 
-function showLoadError() {
-  if (resultsEl) {
-    resultsEl.innerHTML =
-      '<div class="empty-state">Could not load prompts. Check your connection and refresh.</div>';
-  }
-}
-
 function normalize(str) {
   return String(str || "")
     .toLowerCase()
@@ -349,8 +370,9 @@ function scoreMatch(query, target) {
   const t = normalize(target);
   if (!q || !t) return 0;
   if (t.includes(q)) return 100;
-  const qTokens = q.split(" ");
-  const tTokens = t.split(" ");
+  const qTokens = q.split(" ").filter(Boolean);
+  const tTokens = t.split(" ").filter(Boolean);
+  if (!qTokens.length) return 0;
   let hits = 0;
   qTokens.forEach(qt => {
     if (tTokens.some(tt => tt.startsWith(qt) || qt.startsWith(tt))) hits += 1;
@@ -358,70 +380,102 @@ function scoreMatch(query, target) {
   return Math.round((hits / qTokens.length) * 80);
 }
 
-function filterPrompts(query) {
-  let list = allPrompts;
-  if (currentTier !== "all") {
-    list = list.filter(p => String(p.tier || "").toLowerCase() === currentTier);
-  }
-  if (!query.trim()) return list.slice(0, 80);
-  const scored = list
-    .map(p => ({
-      p,
-      score: Math.max(
-        scoreMatch(query, p.prompt),
-        scoreMatch(query, p.answer),
-        scoreMatch(query, p.tier)
-      ),
-    }))
-    .filter(x => x.score >= (autocorrectOn ? FUZZY_THRESHOLD : 70))
-    .sort((a, b) => b.score - a.score);
-  return scored.slice(0, 60).map(x => x.p);
+function answersForTier(prompt, tierKey) {
+  if (!prompt || !prompt.tiers) return [];
+  return prompt.tiers[tierKey] || [];
 }
 
-function renderResults(list) {
-  if (!resultsEl) return;
-  if (!list.length) {
-    resultsEl.innerHTML = '<div class="empty-state">No matching prompts</div>';
-    return;
+function promptMatches(query, prompt) {
+  if (!query.trim()) return true;
+  const scores = [scoreMatch(query, prompt.prompt || "")];
+  TIER_ORDER.forEach(tier => {
+    answersForTier(prompt, tier.key).forEach(a => scores.push(scoreMatch(query, a)));
+  });
+  const best = Math.max(...scores);
+  return best >= (autocorrectOn ? FUZZY_THRESHOLD : 70);
+}
+
+function countAvailable() {
+  if (currentTier === "all") {
+    return prompts.reduce((n, p) => {
+      return (
+        n +
+        TIER_ORDER.reduce((m, t) => m + answersForTier(p, t.key).length, 0)
+      );
+    }, 0);
   }
-  resultsEl.innerHTML = list
-    .map(p => {
-      const tier = String(p.tier || "").toLowerCase();
-      return `<article class="result-card" data-answer="${escapeHtml(p.answer || "")}">
-        <div class="result-tier tier-${escapeHtml(tier)}">${escapeHtml(p.tier || "")}</div>
-        <div class="result-prompt">${escapeHtml(p.prompt || "")}</div>
-        <div class="result-answer">${escapeHtml(p.answer || "")}</div>
-      </article>`;
-    })
-    .join("");
+  return prompts.reduce((n, p) => n + answersForTier(p, currentTier).length, 0);
 }
 
 function updateCounter() {
   if (!promptCounter) return;
-  let count = allPrompts.length;
-  if (currentTier !== "all") {
-    count = allPrompts.filter(p => String(p.tier || "").toLowerCase() === currentTier).length;
-  }
-  promptCounter.innerHTML = `Available Prompts: <strong>${count}</strong>`;
+  promptCounter.innerHTML = `Available Prompts: <strong>${countAvailable()}</strong>`;
 }
 
-function runSearch() {
-  const q = searchInput ? searchInput.value : "";
-  const list = filterPrompts(q);
-  renderResults(list);
+function renderTierGroup(prompt, tier) {
+  const answers = answersForTier(prompt, tier.key);
+  if (!answers.length) return "";
+  const chips = answers
+    .map(
+      a =>
+        `<button type="button" class="answer-chip" title="Click to copy">${escapeHtml(
+          a
+        )}</button>`
+    )
+    .join("");
+  return `<div class="tier-group">
+    <div class="tier-label tier-${escapeHtml(tier.key.replace(/\s+/g, "-"))}">${escapeHtml(
+      tier.label
+    )}</div>
+    <div class="answer-row">${chips}</div>
+  </div>`;
+}
+
+function render() {
+  if (!resultsEl) return;
+  const query = searchInput ? searchInput.value : "";
+  const matched = prompts.filter(p => promptMatches(query, p));
+
   updateCounter();
+
+  if (!matched.length) {
+    resultsEl.innerHTML = '<div class="empty-state">No matching prompts</div>';
+    return;
+  }
+
+  resultsEl.innerHTML = matched
+    .slice(0, 40)
+    .map(p => {
+      let groups = "";
+      if (currentTier === "all") {
+        groups = TIER_ORDER.map(t => renderTierGroup(p, t)).join("");
+      } else {
+        const tier = TIER_ORDER.find(t => t.key === currentTier) || {
+          key: currentTier,
+          label: currentTier.toUpperCase(),
+        };
+        groups = renderTierGroup(p, tier);
+      }
+      if (!groups) return "";
+      return `<article class="result-card">
+        <div class="result-prompt">${escapeHtml(p.prompt || "")}</div>
+        ${groups}
+      </article>`;
+    })
+    .filter(Boolean)
+    .join("");
 }
 
 if (searchInput) {
-  searchInput.addEventListener("input", runSearch);
+  searchInput.addEventListener("input", render);
 }
 if (resultsEl) {
   resultsEl.addEventListener("click", event => {
-    const card = event.target.closest(".result-card");
-    if (!card) return;
-    const answer = card.dataset.answer || "";
-    if (!answer) return;
-    navigator.clipboard.writeText(answer).then(
+    const chip = event.target.closest(".answer-chip");
+    if (!chip) return;
+    const text = chip.textContent || "";
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(
       () => showToast("Copied"),
       () => showToast("Copy failed")
     );
@@ -437,7 +491,7 @@ if (tierBar) {
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    runSearch();
+    render();
   });
 }
 if (autocorrectToggle) {
@@ -446,7 +500,7 @@ if (autocorrectToggle) {
     autocorrectToggle.classList.toggle("on", autocorrectOn);
     autocorrectToggle.setAttribute("aria-checked", autocorrectOn ? "true" : "false");
     if (toggleLabel) toggleLabel.textContent = autocorrectOn ? "Autocorrect ON" : "Autocorrect OFF";
-    runSearch();
+    render();
   });
 }
 
@@ -478,13 +532,13 @@ initPresence();
 initCookies();
 
 fetch(DATA_URL, { cache: "no-store" })
-  .then(r => {
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    return r.json();
+  .then(response => {
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
   })
   .then(data => {
-    allPrompts = Array.isArray(data) ? data : data.prompts || [];
-    runSearch();
+    prompts = data;
+    render();
   })
   .catch(error => {
     console.error("Failed to load prompts:", error);
