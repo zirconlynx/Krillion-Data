@@ -12,9 +12,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
   <link rel="stylesheet" href="style.css?v=20261211c" />
-  <link rel="stylesheet" href="social.css?v=20261213b" />
+  <link rel="stylesheet" href="social.css?v=20261213c" />
   <script src="script.js?v=20261213a" defer></script>
-  <script src="social.js?v=20261213b" defer></script>
+  <script src="social.js?v=20261213c" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -152,6 +152,7 @@
         </div>
       </div>
       <div class="chat-header-actions">
+        <button type="button" id="chatMinBtn" class="chat-icon-btn" aria-label="Minimize chat" title="Minimize">–</button>
         <button type="button" id="chatCloseBtn" class="chat-close" aria-label="Close chat">×</button>
       </div>
     </div>
@@ -167,6 +168,8 @@
       <button type="submit" class="chat-send" aria-label="Send">➤</button>
     </form>
   </div>
+
+  <div id="chatTabs" class="chat-tabs" aria-label="Open chats"></div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="cookieBanner" class="cookie-banner hidden" role="dialog" aria-label="Cookie consent">
