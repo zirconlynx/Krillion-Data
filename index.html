@@ -12,9 +12,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
   <link rel="stylesheet" href="style.css?v=20261211c" />
-  <link rel="stylesheet" href="social.css?v=20261213m" />
+  <link rel="stylesheet" href="social.css?v=20261213n" />
   <script src="script.js?v=20261213a" defer></script>
-  <script src="social.js?v=20261213m" defer></script>
+  <script src="social.js?v=20261213n" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -142,8 +142,35 @@
     </div>
   </div>
 
+  <div id="chatWindow" class="chat-window hidden" role="dialog" aria-label="Chat">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div id="chatAvatar" class="chat-header-avatar" aria-hidden="true">?</div>
+        <div class="chat-header-text">
+          <span id="chatTitle" class="chat-title">Chat</span>
+          <span id="chatSubtitle" class="chat-subtitle"></span>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button type="button" id="chatMinBtn" class="chat-icon-btn" aria-label="Minimize chat" title="Minimize">–</button>
+        <button type="button" id="chatCloseBtn" class="chat-close" aria-label="Close chat">×</button>
+      </div>
+    </div>
+    <div class="chat-toolbar">
+      <input type="search" id="chatSearch" class="chat-search" placeholder="Search this chat…" autocomplete="off" aria-label="Search chat history" />
+      <button type="button" id="chatMuteBtn" class="chat-tool-btn" title="Mute">Mute</button>
+      <button type="button" id="chatBlockBtn" class="chat-tool-btn danger" title="Block">Block</button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <div id="chatTyping" class="chat-typing hidden" aria-live="polite"></div>
+    <form id="chatForm" class="chat-form">
+      <input type="text" id="chatInput" class="chat-input" placeholder="Send a message" autocomplete="off" maxlength="500" />
+      <button type="submit" class="chat-send" aria-label="Send">➤</button>
+    </form>
+  </div>
+
   <div id="chatDock" class="chat-dock hidden">
-    <div id="chatUnits" class="chat-units" aria-label="Open chats"></div>
+    <div id="chatTabs" class="chat-tabs" aria-label="Open chats"></div>
     <div id="friendsDockUnit" class="friends-dock-unit">
       <div id="chatListPanel" class="friends-tab-panel" role="dialog" aria-label="Friends" hidden>
         <div class="friends-tab-panel-body">
