@@ -105,7 +105,7 @@
   box-shadow: 0 4px 12px rgba(0,0,0,0.45);
   z-index: 5;
 }
-.chat-row.theirs .chat-msg-actions { left: 0; }
+.chat-row.theirs .chat-msg-actions { left: auto; right: 0; }
 .chat-row.mine .chat-msg-actions { right: 0; }
 .chat-row:hover .chat-msg-actions { display: inline-flex; }
 .chat-msg-action {
