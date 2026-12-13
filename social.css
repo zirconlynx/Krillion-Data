@@ -407,3 +407,83 @@
   }
   .friends-dock-unit { width: min(280px, calc(100vw - 24px)); }
 }
+
+/* Settings frame */
+.settings-overlay {
+  position: fixed; inset: 0; z-index: 900;
+  background: rgba(0,0,0,0.55);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.settings-overlay.hidden { display: none !important; }
+.settings-frame {
+  display: flex; width: min(720px, 100%);
+  height: min(520px, calc(100vh - 48px));
+  background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.55); overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.settings-sidebar {
+  width: 200px; flex-shrink: 0;
+  background: #141414; border-right: 1px solid #2a2a2a;
+  display: flex; flex-direction: column; padding: 12px 10px;
+}
+.settings-search-wrap { padding: 4px 4px 12px; }
+.settings-search {
+  width: 100%; box-sizing: border-box; padding: 8px 12px;
+  background: #222; border: 1px solid #333; border-radius: 10px;
+  color: #888; font-size: 0.82rem; font-family: inherit;
+}
+.settings-nav { display: flex; flex-direction: column; gap: 2px; }
+.settings-nav-item {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; padding: 10px 12px; border: none; border-radius: 10px;
+  background: transparent; color: #cfcfcf; font-size: 0.88rem; font-weight: 600;
+  cursor: pointer; text-align: left; font-family: inherit;
+}
+.settings-nav-item:hover { background: #222; color: #fff; }
+.settings-nav-item.active { background: #2a2a2a; color: #fff; }
+.settings-nav-icon { font-size: 1rem; width: 1.2em; text-align: center; }
+.settings-main {
+  flex: 1; min-width: 0; display: flex; flex-direction: column;
+  background: #1a1a1a;
+}
+.settings-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px 12px; border-bottom: 1px solid #2a2a2a; flex-shrink: 0;
+}
+.settings-title { margin: 0; font-size: 1.15rem; font-weight: 700; color: #fff; }
+.settings-close {
+  width: 32px; height: 32px; border: none; border-radius: 8px;
+  background: transparent; color: #9a9a9a; font-size: 1.35rem; cursor: pointer; line-height: 1;
+}
+.settings-close:hover { background: #2a2a2a; color: #fff; }
+.settings-body { flex: 1; overflow-y: auto; padding: 16px 20px 24px; }
+.settings-group {
+  background: #141414; border: 1px solid #2a2a2a; border-radius: 12px; overflow: hidden;
+}
+.settings-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 16px; border-bottom: 1px solid #222;
+}
+.settings-row:last-child { border-bottom: none; }
+.settings-row-label { font-size: 0.92rem; font-weight: 600; color: #f0f0f0; }
+.settings-row-desc { margin-top: 3px; font-size: 0.75rem; color: #888; line-height: 1.35; max-width: 360px; }
+.settings-toggle {
+  position: relative; width: 44px; height: 26px; flex-shrink: 0;
+  border: none; border-radius: 999px; background: #3a3a3a; cursor: pointer;
+  transition: background 0.2s ease; padding: 0;
+}
+.settings-toggle::after {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 20px; height: 20px; border-radius: 50%; background: #fff;
+  transition: transform 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+}
+.settings-toggle.on { background: #00a2ff; }
+.settings-toggle.on::after { transform: translateX(18px); }
+@media (max-width: 640px) {
+  .settings-frame { flex-direction: column; height: min(90vh, 600px); }
+  .settings-sidebar { width: 100%; border-right: none; border-bottom: 1px solid #2a2a2a; flex-direction: row; align-items: center; }
+  .settings-search-wrap { display: none; }
+  .settings-nav { flex-direction: row; }
+}
