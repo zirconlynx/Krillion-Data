@@ -1,0 +1,74 @@
+"use strict";
+(function () {
+  function loadJson(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; }
+  }
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+  }
+  var chatSettings = loadJson("krillion_chat_settings", { readReceipts: true, chatFilter: true });
+  var FILTER_WORDS = ["fuck","fucking","fucker","shit","bitch","asshole","bastard","dick","cock","pussy","cunt","whore","slut","nigger","nigga","faggot","fag","retard","retarded","rape","rapist","motherfucker","mf","stfu"];
+  function filterChatText(text) {
+    if (!chatSettings.chatFilter || !text) return text;
+    var out = String(text);
+    FILTER_WORDS.forEach(function (w) {
+      try {
+        var re = new RegExp("\\b" + w.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&") + "\\b", "gi");
+        out = out.replace(re, function (m) { return "*".repeat(Math.max(3, m.length)); });
+      } catch (_) {}
+    });
+    return out;
+  }
+  function applyToggleUI(btn, on) {
+    if (!btn) return;
+    btn.classList.toggle("on", !!on);
+    btn.setAttribute("aria-checked", on ? "true" : "false");
+  }
+  function openSettings() {
+    var overlay = document.getElementById("settingsOverlay");
+    if (!overlay) return;
+    applyToggleUI(document.getElementById("toggleReadReceipts"), chatSettings.readReceipts !== false);
+    applyToggleUI(document.getElementById("toggleChatFilter"), chatSettings.chatFilter !== false);
+    overlay.classList.remove("hidden");
+    overlay.setAttribute("aria-hidden", "false");
+  }
+  function closeSettings() {
+    var overlay = document.getElementById("settingsOverlay");
+    if (!overlay) return;
+    overlay.classList.add("hidden");
+    overlay.setAttribute("aria-hidden", "true");
+  }
+  window.openKrillionSettings = openSettings;
+  window.krillionFilterChatText = filterChatText;
+  window.krillionChatSettings = chatSettings;
+
+  function bind() {
+    var settingsOverlay = document.getElementById("settingsOverlay");
+    var settingsCloseBtn = document.getElementById("settingsCloseBtn");
+    if (settingsCloseBtn) settingsCloseBtn.addEventListener("click", closeSettings);
+    if (settingsOverlay) {
+      settingsOverlay.addEventListener("click", function (e) {
+        if (e.target === settingsOverlay) closeSettings();
+      });
+    }
+    document.querySelectorAll(".settings-toggle").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.dataset.setting;
+        if (!key) return;
+        var currentlyOn = chatSettings[key] !== false;
+        chatSettings[key] = !currentlyOn;
+        applyToggleUI(btn, chatSettings[key]);
+        saveJson("krillion_chat_settings", chatSettings);
+        window.krillionChatSettings = chatSettings;
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        var so = document.getElementById("settingsOverlay");
+        if (so && !so.classList.contains("hidden")) closeSettings();
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})();
