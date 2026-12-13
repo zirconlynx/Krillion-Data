@@ -412,6 +412,7 @@
       chatDock.classList.add("hidden");
       if (chatListPanel) chatListPanel.classList.add("hidden");
       if (chatDockBtn) chatDockBtn.classList.remove("open");
+      document.body.classList.remove("chat-list-open");
     }
   }
 
@@ -452,19 +453,32 @@
     }).join("");
   }
 
+  function setListOpen(open) {
+    if (!chatListPanel) return;
+    if (open) {
+      chatListPanel.classList.remove("hidden");
+      if (chatDockBtn) chatDockBtn.classList.add("open");
+      if (chatDock) chatDock.classList.add("list-open");
+      document.body.classList.add("chat-list-open");
+    } else {
+      chatListPanel.classList.add("hidden");
+      if (chatDockBtn) chatDockBtn.classList.remove("open");
+      if (chatDock) chatDock.classList.remove("list-open");
+      document.body.classList.remove("chat-list-open");
+    }
+  }
+
   function toggleChatList() {
     if (!chatListPanel) return;
     if (chatListPanel.classList.contains("hidden")) {
       loadPresenceIndex().then(loadFriends).then(function () {
         if (chatListSearch) chatListSearch.value = "";
         renderChatList();
-        chatListPanel.classList.remove("hidden");
-        if (chatDockBtn) chatDockBtn.classList.add("open");
+        setListOpen(true);
         if (chatListSearch) chatListSearch.focus();
       });
     } else {
-      chatListPanel.classList.add("hidden");
-      if (chatDockBtn) chatDockBtn.classList.remove("open");
+      setListOpen(false);
     }
   }
 
@@ -779,8 +793,7 @@
   if (chatListClose) {
     chatListClose.addEventListener("click", function (e) {
       e.stopPropagation();
-      if (chatListPanel) chatListPanel.classList.add("hidden");
-      if (chatDockBtn) chatDockBtn.classList.remove("open");
+      setListOpen(false);
     });
   }
   if (chatListSearch) {
@@ -793,8 +806,8 @@
       if (!item) return;
       e.stopPropagation();
       openChat({ uid: item.dataset.uid, name: item.dataset.name, signedIn: item.dataset.signed === "1" });
-      if (chatListPanel) chatListPanel.classList.add("hidden");
-      if (chatDockBtn) chatDockBtn.classList.remove("open");
+      // keep list open beside the conversation (Roblox-style)
+      setListOpen(true);
     });
   }
   if (chatTabs) {
@@ -847,9 +860,10 @@
     if (friendsWidget && !friendsWidget.contains(e.target) && friendsPanel) friendsPanel.classList.add("hidden");
     if (notifWidget && !notifWidget.contains(e.target) && notifPanel) notifPanel.classList.add("hidden");
     if (profileCard && !profileCard.contains(e.target) && !e.target.closest(".presence-item-clickable") && !e.target.closest(".friends-item")) closeProfile();
-    if (chatDock && !chatDock.contains(e.target) && chatListPanel) {
-      chatListPanel.classList.add("hidden");
-      if (chatDockBtn) chatDockBtn.classList.remove("open");
+    if (chatDock && !chatDock.contains(e.target) && chatWindow && !chatWindow.contains(e.target) && chatListPanel) {
+      if (!activeChat || (chatWindow && chatWindow.classList.contains("hidden"))) {
+        setListOpen(false);
+      }
     }
   });
   document.addEventListener("keydown", function (e) {
@@ -858,8 +872,7 @@
       closeProfile();
       if (friendsPanel) friendsPanel.classList.add("hidden");
       if (notifPanel) notifPanel.classList.add("hidden");
-      if (chatListPanel) chatListPanel.classList.add("hidden");
-      if (chatDockBtn) chatDockBtn.classList.remove("open");
+      setListOpen(false);
     }
   });
 
