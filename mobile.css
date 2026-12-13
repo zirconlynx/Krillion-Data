@@ -1,0 +1,91 @@
+/* Mobile overrides */
+@media (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  .top-bar { padding-top: env(safe-area-inset-top, 0px); }
+  .top-bar-inner { padding: 8px 10px; gap: 6px; flex-wrap: wrap; min-height: 48px; }
+  .top-bar-left { gap: 6px; min-width: 0; flex: 1 1 auto; }
+  .top-bar-brand { font-size: 0.68rem; letter-spacing: 0.04em; white-space: nowrap; }
+  .live-clock { font-size: 0.68rem; padding: 3px 6px; }
+  .top-bar-right { gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .presence-label { font-size: 0.7rem; }
+  .presence-btn, .notif-btn { padding: 5px 8px; }
+  .auth-buttons { gap: 4px; }
+  .auth-btn { padding: 7px 10px; font-size: 0.72rem; min-height: 34px; }
+  .user-name { max-width: 64px; font-size: 0.75rem; }
+  .user-menu-btn { padding: 4px 8px; gap: 6px; }
+  .user-avatar { width: 26px; height: 26px; }
+  .page { padding: 12px 12px 24px; }
+  .container { padding: 0; max-width: 100%; }
+  .header-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .header-row h1 { font-size: 1.45rem; line-height: 1.15; }
+  .header-right { width: 100%; justify-content: space-between; }
+  .prompt-counter { font-size: 0.78rem; }
+  .subtitle { font-size: 0.88rem; margin-bottom: 14px; }
+  .tier-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tier-btn {
+    width: 100%; padding: 10px 8px; font-size: 0.72rem; min-height: 42px;
+    text-align: center; white-space: normal; line-height: 1.2;
+  }
+  .tier-btn[data-tier="krillion"],
+  .tier-btn[data-tier="all"] { grid-column: 1 / -1; }
+  .controls-row { flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-box { width: 100%; font-size: 1rem; padding: 12px 14px; min-height: 46px; }
+  .toggle-wrap { justify-content: flex-start; }
+  .prompt-card { padding: 14px 12px; }
+  .prompt-title { font-size: 0.95rem; }
+  .answer-chip { font-size: 0.82rem; padding: 8px 10px; min-height: 36px; }
+  .presence-panel, .user-dropdown {
+    right: 0; left: auto; width: min(300px, calc(100vw - 16px));
+  }
+
+  .chat-dock {
+    right: 0; left: 0; bottom: 0;
+    padding: 0 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    justify-content: flex-end; gap: 6px; width: 100%; box-sizing: border-box;
+  }
+  .friends-dock-unit { width: min(100%, 100vw - 16px); max-width: none; flex: 1 1 auto; }
+  .friends-tab { min-width: 0; padding: 12px 12px 12px 10px; font-size: 0.88rem; min-height: 46px; }
+  .friends-dock-unit.open .friends-tab-panel,
+  .friends-tab-panel-body { max-height: min(55vh, 420px); }
+  .chat-window {
+    left: 8px; right: 8px; width: auto;
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    height: min(58vh, 480px); max-height: calc(100vh - 120px);
+    border-radius: 12px 12px 0 0;
+  }
+  .chat-tabs { flex: 0 1 auto; max-width: 42%; overflow-x: auto; }
+  .chat-tab { min-width: 110px; max-width: 150px; }
+  .chat-msg-wrap { max-width: 88%; }
+  .notif-panel {
+    position: fixed;
+    top: calc(56px + env(safe-area-inset-top, 0px));
+    right: 8px; left: 8px; width: auto; max-height: min(70vh, 480px);
+  }
+  .profile-card {
+    left: 50% !important; right: auto !important; transform: translateX(-50%);
+    width: min(280px, calc(100vw - 24px));
+  }
+  .settings-overlay { padding: 0; align-items: stretch; }
+  .settings-frame {
+    width: 100%; height: 100%; max-height: 100%; border-radius: 0; flex-direction: column;
+  }
+  .settings-sidebar {
+    width: 100%; border-right: none; border-bottom: 1px solid #2a2a2a;
+    flex-direction: row; align-items: center; padding: 10px 12px;
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  }
+  .settings-search-wrap { display: none; }
+  .settings-nav { flex-direction: row; }
+  .settings-main { flex: 1; min-height: 0; }
+  .settings-body { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (max-width: 400px) {
+  .top-bar-brand { font-size: 0.62rem; }
+  .live-clock { display: none; }
+  .presence-label { font-size: 0.65rem; }
+  .tier-btn { font-size: 0.68rem; padding: 9px 6px; }
+  .chat-tab-name { font-size: 0.75rem; }
+  .friends-tab-label { font-size: 0.85rem; }
+}
