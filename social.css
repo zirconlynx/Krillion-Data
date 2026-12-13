@@ -316,7 +316,7 @@
   right: 16px;
   bottom: 72px;
   width: min(360px, calc(100vw - 32px));
-  height: min(480px, calc(100vh - 140px));
+  height: min(480px, calc(100vh - 160px));
   display: flex;
   flex-direction: column;
   background: #1e1e1e;
@@ -326,10 +326,23 @@
   z-index: 700;
   overflow: hidden;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  transition: right 0.15s ease;
 }
 
 .chat-window.hidden {
   display: none !important;
+}
+
+/* When friends list is open, slide conversation to the left of it */
+body.chat-list-open .chat-window {
+  right: 348px;
+}
+
+@media (max-width: 720px) {
+  body.chat-list-open .chat-window {
+    right: 16px;
+    bottom: 72px;
+  }
 }
 
 .chat-header {
@@ -1093,9 +1106,13 @@
   .chat-window {
     right: 8px;
     bottom: 64px;
+    height: min(420px, 60vh);
   }
   .chat-dock {
     right: 8px;
     bottom: 8px;
+  }
+  body.chat-list-open .chat-window {
+    right: 8px;
   }
 }
