@@ -174,6 +174,410 @@ if (userDropdown) {
     closeUserMenu();
   });
 }
+document.addEventListener("click", event => {
+  if (userMenu && !userMenu.contains(event.target)) closeUserMenu();
+});
 
-// NOTE: Rest of script restored from Website branch known-good + settings wire.
-// Full prompts/presence logic continues below via second commit if truncated.
+function presenceEntryUrl(id) {
+  return `${FIREBASE_DB_URL}/${PRESENCE_PATH}/${id}.json`;
+}
+function presenceRootUrl() {
+  return `${FIREBASE_DB_URL}/${PRESENCE_PATH}.json`;
+}
+
+function presenceSelfPayload() {
+  const user = loadUser();
+  const signedIn = Boolean(user && user.email);
+  const uid = signedIn
+    ? "u_" + user.email.toLowerCase().replace(/[^a-z0-9]/g, "_").slice(0, 48)
+    : SESSION_ID;
+  return {
+    id: SESSION_ID,
+    uid,
+    name: signedIn ? user.name || user.email : "Guest",
+    signedIn,
+    ts: Date.now(),
+  };
+}
+
+async function beatPresence() {
+  const entry = presenceSelfPayload();
+  presenceCache[SESSION_ID] = entry;
+  try {
+    await fetch(presenceEntryUrl(SESSION_ID), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(entry),
+    });
+  } catch (err) {
+    console.warn("Presence beat failed:", err);
+  }
+  renderPresence();
+}
+
+async function removeSelfPresence() {
+  delete presenceCache[SESSION_ID];
+  try {
+    await fetch(presenceEntryUrl(SESSION_ID), {
+      method: "DELETE",
+      keepalive: true,
+    });
+  } catch {
+    /* ignore */
+  }
+}
+
+function prunePresenceMap(map) {
+  const now = Date.now();
+  const next = {};
+  if (!map || typeof map !== "object") return next;
+  for (const [id, entry] of Object.entries(map)) {
+    if (!entry || !entry.ts) continue;
+    if (now - entry.ts > PRESENCE_STALE_MS) continue;
+    next[id] = entry;
+  }
+  return next;
+}
+
+async function fetchPresence() {
+  try {
+    const res = await fetch(presenceRootUrl(), { cache: "no-store" });
+    if (!res.ok) throw new Error("presence " + res.status);
+    const data = await res.json();
+    presenceCache = prunePresenceMap(data);
+    if (!presenceCache[SESSION_ID]) presenceCache[SESSION_ID] = presenceSelfPayload();
+  } catch (err) {
+    console.warn("Presence fetch failed:", err);
+  }
+  renderPresence();
+}
+
+function getPresenceEntries() {
+  return Object.values(presenceCache || {}).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+
+function closeAllTopPanels(except) {
+  if (except !== "presence" && presencePanel) presencePanel.classList.add("hidden");
+  if (except !== "user") closeUserMenu();
+  const friendsPanel = document.getElementById("friendsPanel");
+  const notifPanel = document.getElementById("notifPanel");
+  if (except !== "friends" && friendsPanel) friendsPanel.classList.add("hidden");
+  if (except !== "notif" && notifPanel) notifPanel.classList.add("hidden");
+}
+
+function renderPresence() {
+  const all = getPresenceEntries();
+  if (presenceLabel) {
+    presenceLabel.textContent = `Active: ${all.length}`;
+  }
+  if (presencePanelTitle) {
+    presencePanelTitle.textContent = "Active users";
+  }
+  if (!presenceList) return;
+
+  if (!all.length) {
+    presenceList.innerHTML = `<li class="presence-empty">No one here yet</li>`;
+    return;
+  }
+
+  const q = presenceSearch ? presenceSearch.value.trim().toLowerCase() : "";
+  const list = q
+    ? all.filter(e => String(e.name || "").toLowerCase().includes(q))
+    : all;
+
+  if (!list.length) {
+    presenceList.innerHTML = `<li class="presence-empty">No users match that search</li>`;
+    return;
+  }
+
+  presenceList.innerHTML = list
+    .map(e => {
+      const badge = e.signedIn ? "signed in" : "guest";
+      const self = e.id === SESSION_ID ? " (you)" : "";
+      const clickable = e.id !== SESSION_ID ? " presence-item-clickable" : "";
+      const uid = e.uid || e.id;
+      return `<li class="presence-item${clickable}" data-sid="${escapeHtml(e.id)}" data-uid="${escapeHtml(uid)}" data-name="${escapeHtml(e.name || "User")}" data-signed="${e.signedIn ? "1" : "0"}">
+        <span class="presence-item-name">${escapeHtml(e.name || "User")}${self}</span>
+        <span class="presence-item-badge">${badge}</span>
+      </li>`;
+    })
+    .join("");
+}
+
+function openPresencePanel() {
+  closeAllTopPanels("presence");
+  if (presenceSearch) presenceSearch.value = "";
+  beatPresence();
+  fetchPresence();
+  if (presencePanel) presencePanel.classList.remove("hidden");
+}
+
+function togglePresencePanel() {
+  if (!presencePanel) return;
+  if (presencePanel.classList.contains("hidden")) openPresencePanel();
+  else presencePanel.classList.add("hidden");
+}
+
+if (presenceSearch) {
+  presenceSearch.addEventListener("input", () => renderPresence());
+  presenceSearch.addEventListener("click", e => e.stopPropagation());
+}
+
+function initPresence() {
+  beatPresence();
+  fetchPresence();
+  setInterval(beatPresence, PRESENCE_BEAT_MS);
+  setInterval(fetchPresence, PRESENCE_POLL_MS);
+
+  window.addEventListener("beforeunload", () => {
+    removeSelfPresence();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") beatPresence();
+  });
+
+  if (presenceBtn) {
+    presenceBtn.addEventListener("click", event => {
+      event.stopPropagation();
+      togglePresencePanel();
+    });
+  }
+  document.addEventListener("click", event => {
+    const widget = document.getElementById("presenceWidget");
+    if (widget && !widget.contains(event.target) && presencePanel) {
+      presencePanel.classList.add("hidden");
+    }
+  });
+}
+
+function normalize(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function scoreMatch(query, target) {
+  const q = normalize(query);
+  const t = normalize(target);
+  if (!q || !t) return 0;
+  if (t.includes(q)) return 100;
+  const qTokens = q.split(" ").filter(Boolean);
+  const tTokens = t.split(" ").filter(Boolean);
+  if (!qTokens.length) return 0;
+  let hits = 0;
+  qTokens.forEach(qt => {
+    if (tTokens.some(tt => tt.startsWith(qt) || qt.startsWith(tt))) hits += 1;
+  });
+  return Math.round((hits / qTokens.length) * 80);
+}
+
+function promptScore(query, prompt) {
+  const scores = [scoreMatch(query, prompt.prompt || "")];
+  TIERS.forEach(tier => {
+    const answers = (prompt.tiers && prompt.tiers[tier.key]) || [];
+    answers.forEach(a => scores.push(scoreMatch(query, a)));
+  });
+  return Math.max(...scores, 0);
+}
+
+function findMatches(query) {
+  const threshold = autocorrectOn ? FUZZY_THRESHOLD : 70;
+  const scored = prompts
+    .map(p => ({ p, score: promptScore(query, p) }))
+    .filter(x => x.score >= threshold)
+    .sort((a, b) => b.score - a.score);
+  return { items: scored.map(x => x.p), best: scored[0] ? scored[0].score : 0 };
+}
+
+function setNotice(result) {
+  if (!autocorrectBanner) return;
+  if (!result || !searchInput || !searchInput.value.trim()) {
+    autocorrectBanner.textContent = "";
+    return;
+  }
+  if (!result.items.length) {
+    autocorrectBanner.textContent = autocorrectOn
+      ? "No close matches — try another keyword."
+      : "No exact matches. Turn Autocorrect ON for fuzzy results.";
+  } else {
+    autocorrectBanner.textContent = "";
+  }
+}
+
+function updateCounter(count, isSearch) {
+  if (!promptCounter) return;
+  const label = isSearch ? "Matching Prompts" : "Available Prompts";
+  promptCounter.innerHTML = `${label}: <strong>${count}</strong>`;
+}
+
+function renderTierGroup(prompt, tier) {
+  const answers = (prompt.tiers && prompt.tiers[tier.key]) || [];
+  const chips = answers.length
+    ? answers
+        .map(
+          a =>
+            `<button type="button" class="answer-chip" title="Click to copy">${escapeHtml(
+              a
+            )}</button>`
+        )
+        .join("")
+    : `<span class="empty-msg">No answers listed in this tier</span>`;
+  return `
+    <div class="tier-group" data-tier="${tier.key}">
+      <div class="tier-label">${tier.label}</div>
+      <div class="answers-list">${chips}</div>
+    </div>`;
+}
+
+function renderCards(items) {
+  if (!resultsDiv) return;
+  if (!items.length) {
+    resultsDiv.innerHTML = "";
+    return;
+  }
+  const tiers =
+    selectedTier === "all" ? TIERS : TIERS.filter(t => t.key === selectedTier);
+  resultsDiv.innerHTML = items
+    .map(
+      prompt => `
+      <div class="prompt-card">
+        <div class="prompt-title">${escapeHtml(prompt.prompt)}</div>
+        ${tiers.map(tier => renderTierGroup(prompt, tier)).join("")}
+      </div>`
+    )
+    .join("");
+}
+
+function render() {
+  const query = searchInput ? searchInput.value.trim() : "";
+  if (!query) {
+    setNotice();
+    updateCounter(prompts.length, false);
+    renderCards(prompts);
+    return;
+  }
+  const result = findMatches(query);
+  setNotice(result);
+  updateCounter(result.items.length, true);
+  renderCards(result.items);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.append(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    area.remove();
+    return ok;
+  }
+}
+
+let toastTimer;
+function showToast(message) {
+  if (!toastDiv) return;
+  toastDiv.textContent = message;
+  toastDiv.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastDiv.classList.remove("show"), TOAST_MS);
+}
+
+if (resultsDiv) {
+  resultsDiv.addEventListener("click", async event => {
+    const chip = event.target.closest(".answer-chip");
+    if (!chip) return;
+    const text = chip.textContent || "";
+    if (!text) return;
+    const ok = await copyText(text);
+    if (ok) {
+      chip.classList.add("copied");
+      showToast("Copied");
+      setTimeout(() => chip.classList.remove("copied"), 600);
+    } else {
+      showToast("Copy failed");
+    }
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", render);
+}
+
+if (tierBar) {
+  tierBar.addEventListener("click", event => {
+    const btn = event.target.closest(".tier-btn");
+    if (!btn) return;
+    selectedTier = btn.dataset.tier || "all";
+    tierBar.querySelectorAll(".tier-btn").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    render();
+  });
+}
+
+if (autocorrectToggle) {
+  autocorrectToggle.addEventListener("click", () => {
+    autocorrectOn = !autocorrectOn;
+    autocorrectToggle.classList.toggle("on", autocorrectOn);
+    autocorrectToggle.setAttribute("aria-checked", autocorrectOn ? "true" : "false");
+    if (toggleLabel) toggleLabel.textContent = autocorrectOn ? "Autocorrect ON" : "Autocorrect OFF";
+    render();
+  });
+}
+
+function initCookies() {
+  if (!cookieBanner) return;
+  if (localStorage.getItem(COOKIE_KEY) != null) {
+    cookieBanner.classList.add("hidden");
+    return;
+  }
+  cookieBanner.classList.remove("hidden");
+  if (cookieAccept) {
+    cookieAccept.addEventListener("click", () => {
+      localStorage.setItem(COOKIE_KEY, "1");
+      cookieBanner.classList.add("hidden");
+    });
+  }
+  if (cookieReject) {
+    cookieReject.addEventListener("click", () => {
+      localStorage.setItem(COOKIE_KEY, "0");
+      cookieBanner.classList.add("hidden");
+    });
+  }
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+renderAuthUI();
+initPresence();
+initCookies();
+
+fetch(DATA_URL, { cache: "no-store" })
+  .then(response => {
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  })
+  .then(data => {
+    prompts = Array.isArray(data) ? data : [];
+    render();
+  })
+  .catch(error => {
+    console.error("Failed to load prompts:", error);
+    showLoadError();
+  });
