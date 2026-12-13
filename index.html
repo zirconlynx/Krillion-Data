@@ -12,9 +12,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
   <link rel="stylesheet" href="style.css?v=20261211c" />
-  <link rel="stylesheet" href="social.css?v=20261213a" />
+  <link rel="stylesheet" href="social.css?v=20261213b" />
   <script src="script.js?v=20261213a" defer></script>
-  <script src="social.js?v=20261213a" defer></script>
+  <script src="social.js?v=20261213b" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -145,10 +145,15 @@
   <div id="chatWindow" class="chat-window hidden" role="dialog" aria-label="Chat">
     <div class="chat-header">
       <div class="chat-header-info">
-        <span id="chatTitle" class="chat-title">Chat</span>
-        <span id="chatSubtitle" class="chat-subtitle"></span>
+        <div id="chatAvatar" class="chat-header-avatar" aria-hidden="true">?</div>
+        <div class="chat-header-text">
+          <span id="chatTitle" class="chat-title">Chat</span>
+          <span id="chatSubtitle" class="chat-subtitle"></span>
+        </div>
       </div>
-      <button type="button" id="chatCloseBtn" class="chat-close" aria-label="Close chat">×</button>
+      <div class="chat-header-actions">
+        <button type="button" id="chatCloseBtn" class="chat-close" aria-label="Close chat">×</button>
+      </div>
     </div>
     <div class="chat-toolbar">
       <input type="search" id="chatSearch" class="chat-search" placeholder="Search this chat…" autocomplete="off" aria-label="Search chat history" />
@@ -158,8 +163,8 @@
     <div id="chatMessages" class="chat-messages"></div>
     <div id="chatTyping" class="chat-typing hidden" aria-live="polite"></div>
     <form id="chatForm" class="chat-form">
-      <input type="text" id="chatInput" class="chat-input" placeholder="Type a message…" autocomplete="off" maxlength="500" />
-      <button type="submit" class="chat-send">Send</button>
+      <input type="text" id="chatInput" class="chat-input" placeholder="Send a message" autocomplete="off" maxlength="500" />
+      <button type="submit" class="chat-send" aria-label="Send">➤</button>
     </form>
   </div>
 
