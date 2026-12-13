@@ -40,7 +40,6 @@
   }
   window.openKrillionSettings = openSettings;
   window.krillionFilterChatText = filterChatText;
-  window.krillionChatSettings = chatSettings;
 
   function bind() {
     var settingsOverlay = document.getElementById("settingsOverlay");
@@ -59,7 +58,6 @@
         chatSettings[key] = !currentlyOn;
         applyToggleUI(btn, chatSettings[key]);
         saveJson("krillion_chat_settings", chatSettings);
-        window.krillionChatSettings = chatSettings;
       });
     });
     document.addEventListener("keydown", function (e) {
@@ -71,4 +69,18 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
   else bind();
+
+  function scrubBubbles() {
+    if (!chatSettings.chatFilter) return;
+    document.querySelectorAll(".chat-bubble-text").forEach(function (el) {
+      if (el.dataset.filtered === "1") return;
+      var original = el.textContent || "";
+      var next = filterChatText(original);
+      if (next !== original) {
+        el.textContent = next;
+        el.dataset.filtered = "1";
+      }
+    });
+  }
+  setInterval(scrubBubbles, 800);
 })();
