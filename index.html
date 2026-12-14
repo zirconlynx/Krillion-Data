@@ -13,13 +13,14 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
-  <link rel="stylesheet" href="style.css?v=20261214d" />
-  <link rel="stylesheet" href="social.css?v=20261214d" />
-  <link rel="stylesheet" href="mobile.css?v=20261214d" />
-  <link rel="stylesheet" href="ads.css?v=20261214d" />
-  <script src="script.js?v=20261214d" defer></script>
-  <script src="social.js?v=20261214d" defer></script>
-  <script src="social-settings.js?v=20261214d" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261214e" />
+  <link rel="stylesheet" href="social.css?v=20261214e" />
+  <link rel="stylesheet" href="mobile.css?v=20261214e" />
+  <link rel="stylesheet" href="ads.css?v=20261214e" />
+  <script src="script.js?v=20261214e" defer></script>
+  <script src="social.js?v=20261214e" defer></script>
+  <script src="social-settings.js?v=20261214e" defer></script>
+  <script src="social-resize.js?v=20261214e" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -127,15 +128,7 @@
         <button type="button" class="tier-btn" data-tier="all" aria-pressed="false">ALL TIERS</button>
       </div>
       <div class="controls-row">
-        <input
-          type="search"
-          id="searchInput"
-          class="search-box"
-          placeholder="Type a prompt keyword…"
-          aria-label="Search prompts"
-          autocomplete="off"
-          autofocus
-        />
+        <input type="search" id="searchInput" class="search-box" placeholder="Type a prompt keyword…" aria-label="Search prompts" autocomplete="off" autofocus />
         <div class="toggle-wrap" title="When on, typos and close matches are suggested">
           <div id="autocorrectToggle" class="toggle-switch on" role="switch" aria-checked="true" aria-labelledby="toggleLabel" tabindex="0"></div>
           <span id="toggleLabel" class="toggle-label">Autocorrect ON</span>
@@ -164,6 +157,11 @@
   </div>
 
   <div id="chatWindow" class="chat-window hidden" role="dialog" aria-label="Chat">
+    <div class="win-resize win-resize-n" data-resize="n" title="Resize"></div>
+    <div class="win-resize win-resize-e" data-resize="e" title="Resize"></div>
+    <div class="win-resize win-resize-w" data-resize="w" title="Resize"></div>
+    <div class="win-resize win-resize-nw" data-resize="nw" title="Resize"></div>
+    <div class="win-resize win-resize-ne" data-resize="ne" title="Resize"></div>
     <div class="chat-header">
       <div class="chat-header-info">
         <div id="chatAvatar" class="chat-header-avatar" aria-hidden="true">?</div>
@@ -201,6 +199,9 @@
     <div id="chatTabs" class="chat-tabs" aria-label="Open chats"></div>
     <div id="friendsDockUnit" class="friends-dock-unit">
       <div id="chatListPanel" class="friends-tab-panel" role="dialog" aria-label="Friends" hidden>
+        <div class="win-resize win-resize-n" data-resize="n" title="Resize"></div>
+        <div class="win-resize win-resize-w" data-resize="w" title="Resize"></div>
+        <div class="win-resize win-resize-nw" data-resize="nw" title="Resize"></div>
         <div class="friends-tab-panel-body">
           <div class="chat-list-search-wrap">
             <input type="search" id="chatListSearch" class="chat-list-search" placeholder="Search friends" autocomplete="off" />
