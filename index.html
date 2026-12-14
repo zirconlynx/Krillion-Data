@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="social.css?v=20261214e" />
   <link rel="stylesheet" href="mobile.css?v=20261214e" />
   <link rel="stylesheet" href="ads.css?v=20261214e" />
+  <link rel="stylesheet" href="social-resize.css?v=20261214e" />
   <script src="script.js?v=20261214e" defer></script>
   <script src="social.js?v=20261214e" defer></script>
   <script src="social-settings.js?v=20261214e" defer></script>
@@ -29,7 +30,6 @@
         <span class="top-bar-brand">KRILLION PROMPTS</span>
         <span id="liveClock" class="live-clock" aria-label="Current time">--:--:--</span>
       </div>
-
       <div class="top-bar-right">
         <div id="presenceWidget" class="presence-widget" title="Active users">
           <button type="button" id="presenceBtn" class="presence-btn">
@@ -43,7 +43,6 @@
             <div class="presence-panel-hint">Click a name to view profile</div>
           </div>
         </div>
-
         <div id="notifWidget" class="notif-widget">
           <button type="button" id="notifBtn" class="notif-btn" title="Notifications">
             <span class="notif-icon">🔔</span>
@@ -55,12 +54,8 @@
             <div class="notif-panel-hint">Message alerts and friend requests</div>
           </div>
         </div>
-
         <div id="friendsWidget" class="friends-widget">
-          <button type="button" id="friendsBtn" class="friends-btn" title="Friends">
-            Friends
-            <span id="friendsCount" class="friends-count hidden">0</span>
-          </button>
+          <button type="button" id="friendsBtn" class="friends-btn" title="Friends">Friends<span id="friendsCount" class="friends-count hidden">0</span></button>
           <div id="friendsPanel" class="friends-panel hidden" role="dialog" aria-label="Friends">
             <div class="friends-panel-title">Friends</div>
             <input type="search" id="friendsSearch" class="friends-search" placeholder="Search friends…" autocomplete="off" aria-label="Search friends" />
@@ -68,12 +63,10 @@
             <div class="friends-panel-hint">Sign in to save friends across visits</div>
           </div>
         </div>
-
         <div id="authButtons" class="auth-buttons">
           <a href="auth.html?mode=signup" class="auth-btn signup-btn">Sign up</a>
           <a href="auth.html?mode=login" class="auth-btn login-btn">Log in</a>
         </div>
-
         <div id="userMenu" class="user-menu hidden">
           <button type="button" id="userMenuBtn" class="user-menu-btn" aria-haspopup="true" aria-expanded="false">
             <img id="userAvatar" class="user-avatar" alt="" />
@@ -85,16 +78,10 @@
               <div id="dropdownEmail" class="dropdown-email"></div>
             </div>
             <div class="user-dropdown-divider"></div>
-            <button type="button" class="user-dropdown-item" role="menuitem" data-action="settings">
-              <span class="dropdown-icon">⚙</span> Settings
-            </button>
-            <button type="button" class="user-dropdown-item" role="menuitem" data-action="help">
-              <span class="dropdown-icon">?</span> Help
-            </button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-action="settings"><span class="dropdown-icon">⚙</span> Settings</button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-action="help"><span class="dropdown-icon">?</span> Help</button>
             <div class="user-dropdown-divider"></div>
-            <button type="button" class="user-dropdown-item danger" role="menuitem" id="signOutBtn" data-action="signout">
-              <span class="dropdown-icon">→</span> Sign out
-            </button>
+            <button type="button" class="user-dropdown-item danger" role="menuitem" id="signOutBtn" data-action="signout"><span class="dropdown-icon">→</span> Sign out</button>
           </div>
         </div>
       </div>
@@ -105,9 +92,7 @@
     <aside class="ad-rail ad-rail-left" aria-label="Advertisement">
       <div class="ad-slot">
         <div class="ad-label">Ad</div>
-        <div class="ad-unit" data-ad-slot="left">
-          <div class="ad-placeholder">Your ad here<br/><span>160×600</span></div>
-        </div>
+        <div class="ad-unit" data-ad-slot="left"><div class="ad-placeholder">Your ad here<br/><span>160×600</span></div></div>
       </div>
     </aside>
     <main class="container">
@@ -140,9 +125,7 @@
     <aside class="ad-rail ad-rail-right" aria-label="Advertisement">
       <div class="ad-slot">
         <div class="ad-label">Ad</div>
-        <div class="ad-unit" data-ad-slot="right">
-          <div class="ad-placeholder">Your ad here<br/><span>160×600</span></div>
-        </div>
+        <div class="ad-unit" data-ad-slot="right"><div class="ad-placeholder">Your ad here<br/><span>160×600</span></div></div>
       </div>
     </aside>
   </div>
@@ -224,12 +207,8 @@
           <input type="search" class="settings-search" placeholder="Search" disabled title="Coming soon" />
         </div>
         <nav class="settings-nav" aria-label="Settings sections">
-          <button type="button" class="settings-nav-item active" data-settings-tab="chat">
-            <span class="settings-nav-icon">💬</span> Chat
-          </button>
-          <button type="button" class="settings-nav-item" data-settings-tab="ads">
-            <span class="settings-nav-icon">📢</span> Ads
-          </button>
+          <button type="button" class="settings-nav-item active" data-settings-tab="chat"><span class="settings-nav-icon">💬</span> Chat</button>
+          <button type="button" class="settings-nav-item" data-settings-tab="ads"><span class="settings-nav-icon">📢</span> Ads</button>
         </nav>
       </aside>
       <section class="settings-main">
@@ -273,10 +252,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="cookieBanner" class="cookie-banner hidden" role="dialog" aria-label="Cookie consent">
     <div class="cookie-content">
-      <p>
-        We use cookies and local storage to keep you signed in and remember your preferences.
-        By continuing you agree to our use of these technologies.
-      </p>
+      <p>We use cookies and local storage to keep you signed in and remember your preferences. By continuing you agree to our use of these technologies.</p>
       <div class="cookie-actions">
         <button type="button" id="cookieReject" class="cookie-btn secondary">Reject</button>
         <button type="button" id="cookieAccept" class="cookie-btn primary">Allow cookies</button>

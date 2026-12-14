@@ -1,0 +1,62 @@
+/* Windows-style resize grips for chat + friends */
+.win-resize {
+  position: absolute;
+  z-index: 5;
+  background: transparent;
+}
+.win-resize-n {
+  top: 0;
+  left: 8px;
+  right: 8px;
+  height: 6px;
+  cursor: ns-resize;
+}
+.win-resize-e {
+  top: 8px;
+  right: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: ew-resize;
+}
+.win-resize-w {
+  top: 8px;
+  left: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: ew-resize;
+}
+.win-resize-nw {
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+}
+.win-resize-ne {
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  cursor: nesw-resize;
+}
+.chat-window.resizing,
+.friends-dock-unit.resizing .friends-tab-panel {
+  transition: none !important;
+  user-select: none;
+}
+.friends-dock-unit.resizing {
+  transition: none !important;
+}
+.friends-tab-panel.user-sized {
+  max-height: none;
+  opacity: 1;
+}
+.friends-dock-unit.open .friends-tab-panel.user-sized {
+  max-height: none;
+}
+.friends-tab-panel.user-sized .friends-tab-panel-body {
+  max-height: none;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
