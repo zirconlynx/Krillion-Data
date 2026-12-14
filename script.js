@@ -581,3 +581,7 @@ fetch(DATA_URL, { cache: "no-store" })
     console.error("Failed to load prompts:", error);
     showLoadError();
   });
+
+window.renderAuthUI = renderAuthUI;
+window.loadUser = loadUser;
+window.saveUser = saveUser;
