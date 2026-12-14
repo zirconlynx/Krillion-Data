@@ -13,16 +13,16 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
-  <link rel="stylesheet" href="style.css?v=20261214h" />
-  <link rel="stylesheet" href="social.css?v=20261214h" />
-  <link rel="stylesheet" href="mobile.css?v=20261214h" />
-  <link rel="stylesheet" href="ads.css?v=20261214h" />
-  <link rel="stylesheet" href="social-resize.css?v=20261214h" />
-  <link rel="stylesheet" href="settings-profile.css?v=20261214h" />
-  <script src="script.js?v=20261214h" defer></script>
-  <script src="social.js?v=20261214h" defer></script>
-  <script src="social-settings.js?v=20261214h" defer></script>
-  <script src="social-resize.js?v=20261214h" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261214i" />
+  <link rel="stylesheet" href="social.css?v=20261214i" />
+  <link rel="stylesheet" href="mobile.css?v=20261214i" />
+  <link rel="stylesheet" href="ads.css?v=20261214i" />
+  <link rel="stylesheet" href="social-resize.css?v=20261214i" />
+  <link rel="stylesheet" href="settings-profile.css?v=20261214i" />
+  <script src="script.js?v=20261214i" defer></script>
+  <script src="social.js?v=20261214i" defer></script>
+  <script src="social-settings.js?v=20261214i" defer></script>
+  <script src="social-resize.js?v=20261214i" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -74,8 +74,8 @@
             <span id="userName" class="user-name"></span>
           </button>
           <div id="userDropdown" class="user-dropdown hidden" role="menu">
-            <div class="user-dropdown-header">
-              <div id="dropdownName" class="dropdown-name"></div>
+            <div class="user-dropdown-header user-dropdown-header-clickable" data-action="settings" title="Edit profile">
+              <button type="button" id="dropdownName" class="dropdown-name dropdown-name-btn" data-action="settings">User</button>
               <div id="dropdownEmail" class="dropdown-email"></div>
             </div>
             <div class="user-dropdown-divider"></div>
