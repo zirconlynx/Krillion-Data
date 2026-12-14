@@ -21,33 +21,15 @@
       <button type="button" class="auth-tab" id="tabSignup" role="tab" aria-selected="false" data-mode="signup">Sign up</button>
     </div>
 
-    <!-- Login form -->
     <form id="loginForm" class="auth-form" novalidate>
       <h1 class="auth-title">Log in</h1>
       <p class="auth-subtitle">Welcome back. Enter your details to continue.</p>
 
       <label class="auth-label" for="loginEmail">Email</label>
-      <input
-        type="email"
-        id="loginEmail"
-        name="email"
-        class="auth-input"
-        placeholder="you@example.com"
-        autocomplete="email"
-        required
-      />
+      <input type="email" id="loginEmail" name="email" class="auth-input" placeholder="you@example.com" autocomplete="email" required />
 
       <label class="auth-label" for="loginPassword">Password</label>
-      <input
-        type="password"
-        id="loginPassword"
-        name="password"
-        class="auth-input"
-        placeholder="••••••••"
-        autocomplete="current-password"
-        required
-        minlength="6"
-      />
+      <input type="password" id="loginPassword" name="password" class="auth-input" placeholder="••••••••" autocomplete="current-password" required minlength="6" />
 
       <div class="auth-row">
         <label class="auth-check">
@@ -60,56 +42,22 @@
       <button type="submit" class="auth-submit">Log in</button>
     </form>
 
-    <!-- Signup form -->
     <form id="signupForm" class="auth-form hidden" novalidate>
       <h1 class="auth-title">Sign up</h1>
       <p class="auth-subtitle">Create an account to save preferences and more.</p>
 
       <label class="auth-label" for="signupName">Display name</label>
-      <input
-        type="text"
-        id="signupName"
-        name="name"
-        class="auth-input"
-        placeholder="Your name"
-        autocomplete="nickname"
-        required
-      />
+      <input type="text" id="signupName" name="name" class="auth-input" placeholder="Your name" autocomplete="nickname" required maxlength="32" />
+      <p class="auth-field-hint" style="margin:-4px 0 12px;font-size:0.75rem;color:#888;">Must be unique — two people can’t use the same name.</p>
 
       <label class="auth-label" for="signupEmail">Email</label>
-      <input
-        type="email"
-        id="signupEmail"
-        name="email"
-        class="auth-input"
-        placeholder="you@example.com"
-        autocomplete="email"
-        required
-      />
+      <input type="email" id="signupEmail" name="email" class="auth-input" placeholder="you@example.com" autocomplete="email" required />
 
       <label class="auth-label" for="signupPassword">Password</label>
-      <input
-        type="password"
-        id="signupPassword"
-        name="password"
-        class="auth-input"
-        placeholder="At least 6 characters"
-        autocomplete="new-password"
-        minlength="6"
-        required
-      />
+      <input type="password" id="signupPassword" name="password" class="auth-input" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required />
 
       <label class="auth-label" for="signupConfirm">Confirm password</label>
-      <input
-        type="password"
-        id="signupConfirm"
-        name="confirm"
-        class="auth-input"
-        placeholder="••••••••"
-        autocomplete="new-password"
-        minlength="6"
-        required
-      />
+      <input type="password" id="signupConfirm" name="confirm" class="auth-input" placeholder="••••••••" autocomplete="new-password" minlength="6" required />
 
       <label class="auth-check">
         <input type="checkbox" id="terms" name="terms" required />
@@ -145,6 +93,30 @@
   <script>
     (function () {
       const GOOGLE_CLIENT_ID = "774598232960-1096n72epds4817t1urq0k101obfrccr.apps.googleusercontent.com";
+      const FIREBASE_DB_URL = "https://project-f51d8-default-rtdb.firebaseio.com";
+      function nameKey(name) {
+        return String(name || "").trim().toLowerCase().replace(/\s+/g, " ")
+          .replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 48) || "user";
+      }
+      function uidFromEmail(email) {
+        return "u_" + String(email || "").toLowerCase().replace(/[^a-z0-9]/g, "_").slice(0, 48);
+      }
+      async function claimDisplayName(uid, displayName) {
+        const key = nameKey(displayName);
+        const url = FIREBASE_DB_URL + "/displayNames/" + key + ".json";
+        const res = await fetch(url, { cache: "no-store" });
+        const existing = res.ok ? await res.json() : null;
+        if (existing && existing.uid && existing.uid !== uid) {
+          const err = new Error("taken");
+          err.code = "taken";
+          throw err;
+        }
+        await fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ uid: uid, name: String(displayName).trim().slice(0, 32), ts: Date.now() })
+        });
+      }
 
       function showMsg(text, isError) {
         const el = document.getElementById("authMsg");
@@ -176,15 +148,26 @@
       document.getElementById("tabLogin").addEventListener("click", function () { setMode("login"); });
       document.getElementById("tabSignup").addEventListener("click", function () { setMode("signup"); });
 
-      window.handleCredentialResponse = function (response) {
+      window.handleCredentialResponse = async function (response) {
         try {
-          const payload = JSON.parse(atob(response.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+          const payload = JSON.parse(atob(response.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"));
+          const pic = payload.picture || "";
+          const displayName = payload.name || payload.email || "User";
           const user = {
-            name: payload.name || payload.email || "User",
+            name: displayName,
             email: payload.email || "",
-            picture: payload.picture || "",
+            picture: pic,
+            originalPicture: pic,
             sub: payload.sub || ("g-" + Date.now()),
           };
+          try {
+            if (user.email) await claimDisplayName(uidFromEmail(user.email), displayName);
+          } catch (claimErr) {
+            if (claimErr && claimErr.code === "taken") {
+              user.name = (payload.email || "user").split("@")[0] + "_" + String(Date.now()).slice(-4);
+              try { await claimDisplayName(uidFromEmail(user.email), user.name); } catch (_) {}
+            }
+          }
           localStorage.setItem("krillion_user", JSON.stringify(user));
           localStorage.setItem("krillion_remember", "1");
           showMsg("Signed in with Google. Redirecting…", false);
@@ -237,6 +220,7 @@
           name: email.split("@")[0] || "User",
           email: email,
           picture: "",
+          originalPicture: "",
           sub: "local-" + btoa(email).slice(0, 12),
         };
 
@@ -250,7 +234,7 @@
         }
       });
 
-      signupForm.addEventListener("submit", function (e) {
+      signupForm.addEventListener("submit", async function (e) {
         e.preventDefault();
         const name = document.getElementById("signupName").value.trim();
         const email = document.getElementById("signupEmail").value.trim();
@@ -260,6 +244,10 @@
 
         if (!name || !email || !password) {
           showMsg("Please fill in all fields.", true);
+          return;
+        }
+        if (name.length < 2) {
+          showMsg("Display name must be at least 2 characters.", true);
           return;
         }
         if (password.length < 6) {
@@ -279,8 +267,20 @@
           name: name,
           email: email,
           picture: "",
+          originalPicture: "",
           sub: "local-" + btoa(email).slice(0, 12),
         };
+
+        try {
+          await claimDisplayName(uidFromEmail(email), name);
+        } catch (claimErr) {
+          if (claimErr && claimErr.code === "taken") {
+            showMsg("That display name is already taken. Choose another.", true);
+            return;
+          }
+          showMsg("Could not reserve that name. Check your connection and try again.", true);
+          return;
+        }
 
         try {
           localStorage.setItem("krillion_user", JSON.stringify(user));
