@@ -1,40 +1,62 @@
-/* Profile settings — roomy layout */
+/* Profile settings — roomy, no clipping */
+.settings-frame {
+  width: min(820px, 100%) !important;
+  height: min(600px, calc(100vh - 40px)) !important;
+}
+
 .settings-body[data-settings-panel="profile"] {
-  padding: 22px 28px 32px;
+  padding: 24px 28px 36px;
+  overflow-x: hidden;
 }
 
 .settings-body[data-settings-panel="profile"] .settings-group {
   display: flex;
   flex-direction: column;
   gap: 0;
-  max-width: 440px;
+  max-width: none;
+  width: 100%;
+  overflow: visible;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
 }
 
 .settings-profile-hero {
   display: flex;
-  gap: 20px;
+  gap: 24px;
   align-items: flex-start;
   margin: 0 0 28px;
-  padding: 4px 0 24px;
-  border-bottom: 1px solid #2a2a2a;
+  padding: 16px 18px 24px;
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  background: #141414;
+  box-sizing: border-box;
 }
 
 .settings-profile-hero-text {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
-  padding-top: 4px;
+  padding-top: 2px;
 }
 
 .settings-profile-hero-text .settings-row-label {
-  font-size: 0.95rem;
-  margin-bottom: 4px;
+  font-size: 0.98rem;
+  margin-bottom: 6px;
+  color: #f0f0f0;
 }
 
 .settings-profile-hero-text .settings-row-desc {
   margin-top: 0;
-  margin-bottom: 14px;
-  line-height: 1.45;
-  max-width: 280px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+  max-width: none !important;
+  width: 100%;
+  color: #999;
+  font-size: 0.8rem;
+  white-space: normal;
+  overflow: visible;
+  word-wrap: break-word;
 }
 
 .settings-avatar-wrap {
@@ -80,7 +102,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 10px 12px;
   margin-top: 0;
 }
 
@@ -97,6 +119,7 @@
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .settings-file-btn:hover {
@@ -111,6 +134,7 @@
   color: #9a9a9a;
   font-size: 0.84rem;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .settings-text-btn:hover {
@@ -118,7 +142,12 @@
 }
 
 .settings-field {
-  margin: 0 0 22px;
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  background: #141414;
+  box-sizing: border-box;
 }
 
 .settings-field-label {
@@ -133,7 +162,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: 12px 14px;
-  background: #141414;
+  background: #0f0f0f;
   border: 1px solid #333;
   border-radius: 10px;
   color: #f0f0f0;
@@ -147,13 +176,22 @@
   border-color: #00a2ff;
 }
 
+.settings-field-hint {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: #888;
+  line-height: 1.45;
+  max-width: none;
+  white-space: normal;
+}
+
 .settings-profile-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-  margin-top: 8px;
-  padding-top: 8px;
+  margin-top: 4px;
+  padding: 4px 2px 0;
 }
 
 .settings-save-btn {
@@ -192,37 +230,77 @@
   padding: 20px 24px 28px;
 }
 
-.settings-field-hint {
-  margin: 8px 0 0;
-  font-size: 0.75rem;
-  color: #888;
-  line-height: 1.4;
-}
-
 #settingsAvatarReset:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
 
+/* Account menu: username opens profile */
+.dropdown-name-btn {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  color: #f0f0f0;
+}
+
+.dropdown-name-btn:hover {
+  color: #00a2ff;
+  text-decoration: underline;
+}
+
+.user-dropdown-header.user-dropdown-header-clickable {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 4px 6px;
+  margin: -4px -6px 0;
+}
+
+.user-dropdown-header-clickable:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
 @media (max-width: 640px) {
+  .settings-frame {
+    height: min(92vh, 700px) !important;
+  }
+
   .settings-body[data-settings-panel="profile"] {
-    padding: 16px 16px 28px;
+    padding: 16px 14px 28px;
   }
 
   .settings-profile-hero {
-    gap: 16px;
-    margin-bottom: 22px;
-    padding-bottom: 20px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 18px 14px 20px;
+  }
+
+  .settings-profile-hero-text {
+    width: 100%;
+  }
+
+  .settings-avatar-actions {
+    justify-content: center;
   }
 
   .settings-avatar-wrap,
   .settings-avatar-preview,
   .settings-avatar-fallback {
-    width: 72px;
-    height: 72px;
+    width: 80px;
+    height: 80px;
   }
 
   .settings-field {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
+    padding: 14px;
   }
 }
