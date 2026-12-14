@@ -13,15 +13,16 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
-  <link rel="stylesheet" href="style.css?v=20261214e" />
-  <link rel="stylesheet" href="social.css?v=20261214e" />
-  <link rel="stylesheet" href="mobile.css?v=20261214e" />
-  <link rel="stylesheet" href="ads.css?v=20261214e" />
-  <link rel="stylesheet" href="social-resize.css?v=20261214e" />
-  <script src="script.js?v=20261214e" defer></script>
-  <script src="social.js?v=20261214e" defer></script>
-  <script src="social-settings.js?v=20261214e" defer></script>
-  <script src="social-resize.js?v=20261214e" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261214f" />
+  <link rel="stylesheet" href="social.css?v=20261214f" />
+  <link rel="stylesheet" href="mobile.css?v=20261214f" />
+  <link rel="stylesheet" href="ads.css?v=20261214f" />
+  <link rel="stylesheet" href="social-resize.css?v=20261214f" />
+  <link rel="stylesheet" href="settings-profile.css?v=20261214f" />
+  <script src="script.js?v=20261214f" defer></script>
+  <script src="social.js?v=20261214f" defer></script>
+  <script src="social-settings.js?v=20261214f" defer></script>
+  <script src="social-resize.js?v=20261214f" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -207,16 +208,47 @@
           <input type="search" class="settings-search" placeholder="Search" disabled title="Coming soon" />
         </div>
         <nav class="settings-nav" aria-label="Settings sections">
-          <button type="button" class="settings-nav-item active" data-settings-tab="chat"><span class="settings-nav-icon">💬</span> Chat</button>
+          <button type="button" class="settings-nav-item active" data-settings-tab="profile"><span class="settings-nav-icon">👤</span> Profile</button>
+          <button type="button" class="settings-nav-item" data-settings-tab="chat"><span class="settings-nav-icon">💬</span> Chat</button>
           <button type="button" class="settings-nav-item" data-settings-tab="ads"><span class="settings-nav-icon">📢</span> Ads</button>
         </nav>
       </aside>
       <section class="settings-main">
         <header class="settings-header">
-          <h2 id="settingsTitle" class="settings-title">Chat</h2>
+          <h2 id="settingsTitle" class="settings-title">Profile</h2>
           <button type="button" id="settingsCloseBtn" class="settings-close" aria-label="Close settings">×</button>
         </header>
-        <div class="settings-body" data-settings-panel="chat">
+        <div class="settings-body" data-settings-panel="profile">
+          <div class="settings-group">
+            <div class="settings-profile-hero">
+              <div class="settings-avatar-wrap">
+                <img id="settingsAvatarPreview" class="settings-avatar-preview" alt="" />
+                <div id="settingsAvatarFallback" class="settings-avatar-fallback">?</div>
+              </div>
+              <div class="settings-profile-hero-text">
+                <div class="settings-row-label">Profile photo</div>
+                <div class="settings-row-desc">Shown on your account menu. Images are resized automatically.</div>
+                <div class="settings-avatar-actions">
+                  <label class="settings-file-btn">Upload<input type="file" id="settingsAvatarFile" accept="image/*" hidden /></label>
+                  <button type="button" id="settingsAvatarRemove" class="settings-text-btn">Remove</button>
+                </div>
+              </div>
+            </div>
+            <div class="settings-field">
+              <label class="settings-field-label" for="settingsUsername">Display name</label>
+              <input type="text" id="settingsUsername" class="settings-text-input" maxlength="32" placeholder="Your name" autocomplete="nickname" />
+            </div>
+            <div class="settings-field">
+              <label class="settings-field-label" for="settingsAvatarUrl">Photo URL (optional)</label>
+              <input type="url" id="settingsAvatarUrl" class="settings-text-input" placeholder="https://…" autocomplete="off" />
+            </div>
+            <div class="settings-profile-actions">
+              <button type="button" id="settingsProfileSave" class="settings-save-btn">Save profile</button>
+              <span id="settingsProfileStatus" class="settings-profile-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+        <div class="settings-body hidden" data-settings-panel="chat">
           <div class="settings-group">
             <div class="settings-row">
               <div class="settings-row-text">
