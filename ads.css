@@ -1,3 +1,5 @@
+.settings-body.hidden { display: none !important; }
+
 /* Desktop side ads — hidden on smaller screens */
 .ad-rail {
   display: none;
@@ -83,4 +85,23 @@
   .ad-rail {
     display: none !important;
   }
+}
+
+/* User preference: hide all ads on this device */
+html.ads-off .ad-rail,
+body.ads-off .ad-rail,
+html.ads-off ins.adsbygoogle,
+body.ads-off ins.adsbygoogle,
+html.ads-off .google-auto-placed,
+body.ads-off .google-auto-placed,
+html.ads-off [id^="google_ads_"],
+body.ads-off [id^="google_ads_"],
+html.ads-off iframe[id^="google_ads_frame"],
+body.ads-off iframe[id^="google_ads_frame"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
 }

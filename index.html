@@ -13,13 +13,13 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
-  <link rel="stylesheet" href="style.css?v=20261214c" />
-  <link rel="stylesheet" href="social.css?v=20261214c" />
-  <link rel="stylesheet" href="mobile.css?v=20261214c" />
-  <link rel="stylesheet" href="ads.css?v=20261214c" />
-  <script src="script.js?v=20261214c" defer></script>
-  <script src="social.js?v=20261214c" defer></script>
-  <script src="social-settings.js?v=20261214c" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261214d" />
+  <link rel="stylesheet" href="social.css?v=20261214d" />
+  <link rel="stylesheet" href="mobile.css?v=20261214d" />
+  <link rel="stylesheet" href="ads.css?v=20261214d" />
+  <script src="script.js?v=20261214d" defer></script>
+  <script src="social.js?v=20261214d" defer></script>
+  <script src="social-settings.js?v=20261214d" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -226,6 +226,9 @@
           <button type="button" class="settings-nav-item active" data-settings-tab="chat">
             <span class="settings-nav-icon">💬</span> Chat
           </button>
+          <button type="button" class="settings-nav-item" data-settings-tab="ads">
+            <span class="settings-nav-icon">📢</span> Ads
+          </button>
         </nav>
       </aside>
       <section class="settings-main">
@@ -240,14 +243,25 @@
                 <div class="settings-row-label">Send read receipts</div>
                 <div class="settings-row-desc">Let others know when you have read their messages</div>
               </div>
-              <button type="button" id="toggleReadReceipts" class="settings-toggle" role="switch" aria-checked="true" data-setting="readReceipts"></button>
+              <button type="button" id="toggleReadReceipts" class="settings-toggle" role="switch" aria-checked="true" data-setting="readReceipts" data-settings-group="chat"></button>
             </div>
             <div class="settings-row">
               <div class="settings-row-text">
                 <div class="settings-row-label">Chat filter</div>
                 <div class="settings-row-desc">Hide curse words and indecent language in messages (Roblox-style)</div>
               </div>
-              <button type="button" id="toggleChatFilter" class="settings-toggle on" role="switch" aria-checked="true" data-setting="chatFilter"></button>
+              <button type="button" id="toggleChatFilter" class="settings-toggle on" role="switch" aria-checked="true" data-setting="chatFilter" data-settings-group="chat"></button>
+            </div>
+          </div>
+        </div>
+        <div class="settings-body hidden" data-settings-panel="ads">
+          <div class="settings-group">
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <div class="settings-row-label">Show ads</div>
+                <div class="settings-row-desc">Display ads on this device. Turn off to hide side slots and Auto ads for you only.</div>
+              </div>
+              <button type="button" id="toggleShowAds" class="settings-toggle on" role="switch" aria-checked="true" data-setting="showAds" data-settings-group="site"></button>
             </div>
           </div>
         </div>
