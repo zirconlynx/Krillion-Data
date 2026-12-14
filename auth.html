@@ -46,11 +46,13 @@
         placeholder="••••••••"
         autocomplete="current-password"
         required
+        minlength="6"
       />
 
       <div class="auth-row">
         <label class="auth-check">
-          <input type="checkbox" id="loginRemember" /> Remember me
+          <input type="checkbox" id="remember" name="remember" />
+          <span>Remember me</span>
         </label>
         <a href="#" class="auth-link" id="forgotLink">Forgot password?</a>
       </div>
@@ -61,7 +63,7 @@
     <!-- Signup form -->
     <form id="signupForm" class="auth-form hidden" novalidate>
       <h1 class="auth-title">Sign up</h1>
-      <p class="auth-subtitle">Create an account to use friends, chat, and presence.</p>
+      <p class="auth-subtitle">Create an account to save preferences and more.</p>
 
       <label class="auth-label" for="signupName">Display name</label>
       <input
@@ -91,11 +93,28 @@
         id="signupPassword"
         name="password"
         class="auth-input"
-        placeholder="At least 8 characters"
+        placeholder="At least 6 characters"
         autocomplete="new-password"
-        minlength="8"
+        minlength="6"
         required
       />
+
+      <label class="auth-label" for="signupConfirm">Confirm password</label>
+      <input
+        type="password"
+        id="signupConfirm"
+        name="confirm"
+        class="auth-input"
+        placeholder="••••••••"
+        autocomplete="new-password"
+        minlength="6"
+        required
+      />
+
+      <label class="auth-check">
+        <input type="checkbox" id="terms" name="terms" required />
+        <span>I agree to the terms of use</span>
+      </label>
 
       <button type="submit" class="auth-submit">Create account</button>
     </form>
@@ -104,7 +123,7 @@
 
     <div id="googleBtnWrap" class="google-btn-wrap">
       <div id="g_id_onload"
-           data-client_id=""
+           data-client_id="774598232960-1096n72epds4817t1urq0k101obfrccr.apps.googleusercontent.com"
            data-context="signin"
            data-ux_mode="popup"
            data-callback="handleCredentialResponse"
@@ -120,8 +139,164 @@
       </div>
     </div>
 
+    <p id="authMsg" class="auth-msg" role="status" aria-live="polite"></p>
     <p class="auth-hint">By continuing you agree to use of local storage for your session.</p>
   </main>
-  <script src="script.js"></script>
+  <script>
+    (function () {
+      const GOOGLE_CLIENT_ID = "774598232960-1096n72epds4817t1urq0k101obfrccr.apps.googleusercontent.com";
+
+      function showMsg(text, isError) {
+        const el = document.getElementById("authMsg");
+        if (!el) return;
+        el.textContent = text;
+        el.classList.toggle("error", !!isError);
+      }
+
+      function setMode(mode) {
+        const login = document.getElementById("loginForm");
+        const signup = document.getElementById("signupForm");
+        const tabLogin = document.getElementById("tabLogin");
+        const tabSignup = document.getElementById("tabSignup");
+        const isLogin = mode !== "signup";
+        login.classList.toggle("hidden", !isLogin);
+        signup.classList.toggle("hidden", isLogin);
+        tabLogin.classList.toggle("active", isLogin);
+        tabSignup.classList.toggle("active", !isLogin);
+        tabLogin.setAttribute("aria-selected", isLogin ? "true" : "false");
+        tabSignup.setAttribute("aria-selected", isLogin ? "false" : "true");
+        const params = new URLSearchParams(window.location.search);
+        params.set("mode", isLogin ? "login" : "signup");
+        history.replaceState(null, "", "?" + params.toString());
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      setMode(params.get("mode") === "signup" ? "signup" : "login");
+
+      document.getElementById("tabLogin").addEventListener("click", function () { setMode("login"); });
+      document.getElementById("tabSignup").addEventListener("click", function () { setMode("signup"); });
+
+      window.handleCredentialResponse = function (response) {
+        try {
+          const payload = JSON.parse(atob(response.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+          const user = {
+            name: payload.name || payload.email || "User",
+            email: payload.email || "",
+            picture: payload.picture || "",
+            sub: payload.sub || ("g-" + Date.now()),
+          };
+          localStorage.setItem("krillion_user", JSON.stringify(user));
+          localStorage.setItem("krillion_remember", "1");
+          showMsg("Signed in with Google. Redirecting…", false);
+          setTimeout(function () { window.location.href = "index.html"; }, 600);
+        } catch (err) {
+          showMsg("Google sign-in failed. Try again.", true);
+        }
+      };
+
+      function initGoogle() {
+        if (!window.google || !google.accounts || !google.accounts.id) {
+          setTimeout(initGoogle, 200);
+          return;
+        }
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleCredentialResponse,
+          auto_select: false,
+        });
+        const parent = document.querySelector(".g_id_signin");
+        if (parent) {
+          google.accounts.id.renderButton(parent, {
+            type: "standard",
+            shape: "rectangular",
+            theme: "outline",
+            text: "continue_with",
+            size: "large",
+            logo_alignment: "left",
+          });
+        }
+      }
+      initGoogle();
+
+      const loginForm = document.getElementById("loginForm");
+      const signupForm = document.getElementById("signupForm");
+      const forgot = document.getElementById("forgotLink");
+
+      loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const remember = document.getElementById("remember").checked;
+
+        if (!email || !password) {
+          showMsg("Please enter both email and password.", true);
+          return;
+        }
+
+        const user = {
+          name: email.split("@")[0] || "User",
+          email: email,
+          picture: "",
+          sub: "local-" + btoa(email).slice(0, 12),
+        };
+
+        try {
+          localStorage.setItem("krillion_user", JSON.stringify(user));
+          if (remember) localStorage.setItem("krillion_remember", "1");
+          showMsg("Logged in successfully. Redirecting…", false);
+          setTimeout(function () { window.location.href = "index.html"; }, 700);
+        } catch {
+          showMsg("Could not save session. Check browser storage.", true);
+        }
+      });
+
+      signupForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("signupName").value.trim();
+        const email = document.getElementById("signupEmail").value.trim();
+        const password = document.getElementById("signupPassword").value;
+        const confirm = document.getElementById("signupConfirm").value;
+        const terms = document.getElementById("terms").checked;
+
+        if (!name || !email || !password) {
+          showMsg("Please fill in all fields.", true);
+          return;
+        }
+        if (password.length < 6) {
+          showMsg("Password must be at least 6 characters.", true);
+          return;
+        }
+        if (password !== confirm) {
+          showMsg("Passwords do not match.", true);
+          return;
+        }
+        if (!terms) {
+          showMsg("Please accept the terms to continue.", true);
+          return;
+        }
+
+        const user = {
+          name: name,
+          email: email,
+          picture: "",
+          sub: "local-" + btoa(email).slice(0, 12),
+        };
+
+        try {
+          localStorage.setItem("krillion_user", JSON.stringify(user));
+          localStorage.setItem("krillion_remember", "1");
+          showMsg("Account created. Redirecting…", false);
+          setTimeout(function () { window.location.href = "index.html"; }, 700);
+        } catch {
+          showMsg("Could not save session. Check browser storage.", true);
+        }
+      });
+
+      forgot.addEventListener("click", function (e) {
+        e.preventDefault();
+        showMsg("Password reset is not available in this demo.", true);
+      });
+    })();
+  </script>
 </body>
 </html>
