@@ -150,7 +150,7 @@
 
       window.handleCredentialResponse = async function (response) {
         try {
-          const payload = JSON.parse(atob(response.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"));
+          const payload = JSON.parse(atob(response.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
           const pic = payload.picture || "";
           const displayName = payload.name || payload.email || "User";
           const user = {
