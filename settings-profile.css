@@ -182,7 +182,6 @@
   color: #f85149;
 }
 
-/* Chat / Ads rows — a bit more air too */
 .settings-body[data-settings-panel="chat"] .settings-row,
 .settings-body[data-settings-panel="ads"] .settings-row {
   padding: 16px 0;
@@ -191,6 +190,18 @@
 .settings-body[data-settings-panel="chat"],
 .settings-body[data-settings-panel="ads"] {
   padding: 20px 24px 28px;
+}
+
+.settings-field-hint {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  color: #888;
+  line-height: 1.4;
+}
+
+#settingsAvatarReset:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 @media (max-width: 640px) {
