@@ -1,5 +1,8 @@
 "use strict";
 (function () {
+  var FIREBASE_DB_URL = "https://project-f51d8-default-rtdb.firebaseio.com";
+  var NAMES_PATH = "displayNames";
+
   function loadJson(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; }
   }
@@ -14,6 +17,43 @@
       if (user) localStorage.setItem("krillion_user", JSON.stringify(user));
       else localStorage.removeItem("krillion_user");
     } catch (_) {}
+  }
+
+  function myUidFromUser(u) {
+    if (!u || !u.email) return "";
+    return "u_" + String(u.email).toLowerCase().replace(/[^a-z0-9]/g, "_").slice(0, 48);
+  }
+
+  function normalizeName(name) {
+    return String(name || "").trim().toLowerCase().replace(/\s+/g, " ").slice(0, 32);
+  }
+
+  function nameKey(name) {
+    return normalizeName(name).replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 48) || "user";
+  }
+
+  function fbUrl(path) {
+    return FIREBASE_DB_URL + "/" + path + ".json";
+  }
+
+  async function fbGet(path) {
+    var res = await fetch(fbUrl(path), { cache: "no-store" });
+    if (!res.ok) throw new Error("get " + res.status);
+    return res.json();
+  }
+
+  async function fbPut(path, data) {
+    var res = await fetch(fbUrl(path), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error("put " + res.status);
+    return res.json();
+  }
+
+  async function fbDelete(path) {
+    await fetch(fbUrl(path), { method: "DELETE", keepalive: true });
   }
 
   var chatSettings = loadJson("krillion_chat_settings", { readReceipts: true, chatFilter: true });
@@ -70,14 +110,31 @@
     }
   }
 
+  function ensureOriginalPicture(u) {
+    if (!u) return u;
+    if (u.originalPicture === undefined || u.originalPicture === null) {
+      u.originalPicture = u.picture || "";
+      try { saveUser(u); } catch (_) {}
+    }
+    return u;
+  }
+
   function fillProfileForm() {
-    var u = loadUser();
+    var u = ensureOriginalPicture(loadUser());
     var nameInput = document.getElementById("settingsUsername");
     var urlInput = document.getElementById("settingsAvatarUrl");
+    var resetBtn = document.getElementById("settingsAvatarReset");
     pendingPicture = null;
     if (nameInput) nameInput.value = (u && u.name) || "";
     if (urlInput) urlInput.value = "";
     showAvatarPreview(u && u.picture ? u.picture : "");
+    if (resetBtn) {
+      var hasOriginal = !!(u && u.originalPicture);
+      resetBtn.disabled = !hasOriginal;
+      resetBtn.title = hasOriginal
+        ? "Restore the photo from when you signed up / signed in with Google"
+        : "No original photo on file";
+    }
     setProfileStatus("");
   }
 
@@ -130,8 +187,7 @@
         canvas.height = ch;
         var ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, cw, ch);
-        var dataUrl = canvas.toDataURL("image/jpeg", quality);
-        cb(null, dataUrl);
+        cb(null, canvas.toDataURL("image/jpeg", quality));
       };
       img.onerror = function () { cb(new Error("bad image")); };
       img.src = reader.result;
@@ -140,8 +196,38 @@
     reader.readAsDataURL(file);
   }
 
-  function saveProfile() {
-    var u = loadUser();
+  async function claimDisplayName(uid, displayName, previousName) {
+    var key = nameKey(displayName);
+    var path = NAMES_PATH + "/" + key;
+    var existing = null;
+    try {
+      existing = await fbGet(path);
+    } catch (_) {
+      existing = null;
+    }
+    if (existing && existing.uid && existing.uid !== uid) {
+      var err = new Error("taken");
+      err.code = "taken";
+      throw err;
+    }
+    await fbPut(path, {
+      uid: uid,
+      name: displayName.trim().slice(0, 32),
+      ts: Date.now()
+    });
+    if (previousName) {
+      var prevKey = nameKey(previousName);
+      if (prevKey && prevKey !== key) {
+        try {
+          var prev = await fbGet(NAMES_PATH + "/" + prevKey);
+          if (prev && prev.uid === uid) await fbDelete(NAMES_PATH + "/" + prevKey);
+        } catch (_) {}
+      }
+    }
+  }
+
+  async function saveProfile() {
+    var u = ensureOriginalPicture(loadUser());
     if (!u || !u.email) {
       setProfileStatus("Sign in to edit your profile.", true);
       return;
@@ -157,6 +243,28 @@
       setProfileStatus("Name must be 32 characters or less.", true);
       return;
     }
+    if (name.length < 2) {
+      setProfileStatus("Name must be at least 2 characters.", true);
+      return;
+    }
+
+    var previousName = u.name || "";
+    var uid = myUidFromUser(u);
+    setProfileStatus("Checking name…");
+
+    try {
+      if (normalizeName(name) !== normalizeName(previousName)) {
+        await claimDisplayName(uid, name, previousName);
+      }
+    } catch (err) {
+      if (err && err.code === "taken") {
+        setProfileStatus("That display name is already taken.", true);
+        return;
+      }
+      setProfileStatus("Could not verify name. Try again.", true);
+      return;
+    }
+
     u.name = name;
     var url = (urlInput && urlInput.value || "").trim();
     if (pendingPicture !== null) {
@@ -168,6 +276,7 @@
       }
       u.picture = url;
     }
+
     try {
       saveUser(u);
     } catch (err) {
@@ -265,8 +374,26 @@
       });
     }
 
+    var resetBtn = document.getElementById("settingsAvatarReset");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        var u = ensureOriginalPicture(loadUser());
+        if (!u || !u.originalPicture) {
+          setProfileStatus("No original photo to restore.", true);
+          return;
+        }
+        pendingPicture = u.originalPicture;
+        var urlInput = document.getElementById("settingsAvatarUrl");
+        if (urlInput) urlInput.value = "";
+        showAvatarPreview(u.originalPicture);
+        setProfileStatus("Original photo ready — click Save profile.");
+      });
+    }
+
     var saveBtn = document.getElementById("settingsProfileSave");
-    if (saveBtn) saveBtn.addEventListener("click", saveProfile);
+    if (saveBtn) saveBtn.addEventListener("click", function () { saveProfile(); });
+
+    try { ensureOriginalPicture(loadUser()); } catch (_) {}
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
