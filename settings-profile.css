@@ -1,0 +1,113 @@
+/* Profile settings */
+.settings-profile-hero {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2a2a2a;
+}
+.settings-avatar-wrap {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+.settings-avatar-preview {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #3a3a3a;
+  display: none;
+  background: #222;
+}
+.settings-avatar-preview.show { display: block; }
+.settings-avatar-fallback {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5a5a5a, #3a3a3a);
+  border: 2px solid #3a3a3a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+.settings-avatar-fallback.hidden { display: none; }
+.settings-avatar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.settings-file-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  color: #e6e6e6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.settings-file-btn:hover { border-color: #00a2ff; }
+.settings-text-btn {
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  color: #9a9a9a;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.settings-text-btn:hover { color: #f85149; }
+.settings-field { margin-bottom: 14px; }
+.settings-field-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #cfcfcf;
+  margin-bottom: 6px;
+}
+.settings-text-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: #141414;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: #f0f0f0;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+.settings-text-input:focus {
+  outline: none;
+  border-color: #00a2ff;
+}
+.settings-profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.settings-save-btn {
+  padding: 10px 16px;
+  background: #00a2ff;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+.settings-save-btn:hover { background: #33b4ff; }
+.settings-profile-status {
+  font-size: 0.8rem;
+  color: #3fb950;
+}
+.settings-profile-status.error { color: #f85149; }
