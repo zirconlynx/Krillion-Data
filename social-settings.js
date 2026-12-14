@@ -6,9 +6,19 @@
   function saveJson(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
   }
+  function loadUser() {
+    try { return JSON.parse(localStorage.getItem("krillion_user") || "null"); } catch { return null; }
+  }
+  function saveUser(user) {
+    try {
+      if (user) localStorage.setItem("krillion_user", JSON.stringify(user));
+      else localStorage.removeItem("krillion_user");
+    } catch (_) {}
+  }
 
   var chatSettings = loadJson("krillion_chat_settings", { readReceipts: true, chatFilter: true });
   var siteSettings = loadJson("krillion_site_settings", { showAds: true });
+  var pendingPicture = null;
 
   var FILTER_WORDS = ["fuck","fucking","fucker","shit","bitch","asshole","bastard","dick","cock","pussy","cunt","whore","slut","nigger","nigga","faggot","fag","retard","retarded","rape","rapist","motherfucker","mf","stfu"];
   function filterChatText(text) {
@@ -35,6 +45,42 @@
     document.body.classList.toggle("ads-off", !show);
   }
 
+  function setProfileStatus(msg, isError) {
+    var el = document.getElementById("settingsProfileStatus");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.classList.toggle("error", !!isError);
+  }
+
+  function showAvatarPreview(url) {
+    var img = document.getElementById("settingsAvatarPreview");
+    var fb = document.getElementById("settingsAvatarFallback");
+    if (!img || !fb) return;
+    if (url) {
+      img.src = url;
+      img.classList.add("show");
+      fb.classList.add("hidden");
+    } else {
+      img.removeAttribute("src");
+      img.classList.remove("show");
+      fb.classList.remove("hidden");
+      var u = loadUser();
+      var letter = ((u && (u.name || u.email)) || "?").charAt(0).toUpperCase();
+      fb.textContent = letter;
+    }
+  }
+
+  function fillProfileForm() {
+    var u = loadUser();
+    var nameInput = document.getElementById("settingsUsername");
+    var urlInput = document.getElementById("settingsAvatarUrl");
+    pendingPicture = null;
+    if (nameInput) nameInput.value = (u && u.name) || "";
+    if (urlInput) urlInput.value = "";
+    showAvatarPreview(u && u.picture ? u.picture : "");
+    setProfileStatus("");
+  }
+
   function setSettingsTab(tab) {
     document.querySelectorAll(".settings-nav-item").forEach(function (btn) {
       var active = btn.getAttribute("data-settings-tab") === tab;
@@ -45,7 +91,10 @@
       panel.classList.toggle("hidden", !match);
     });
     var title = document.getElementById("settingsTitle");
-    if (title) title.textContent = tab === "ads" ? "Ads" : "Chat";
+    if (title) {
+      title.textContent = tab === "ads" ? "Ads" : tab === "profile" ? "Profile" : "Chat";
+    }
+    if (tab === "profile") fillProfileForm();
   }
 
   function openSettings() {
@@ -54,7 +103,7 @@
     applyToggleUI(document.getElementById("toggleReadReceipts"), chatSettings.readReceipts !== false);
     applyToggleUI(document.getElementById("toggleChatFilter"), chatSettings.chatFilter !== false);
     applyToggleUI(document.getElementById("toggleShowAds"), siteSettings.showAds !== false);
-    setSettingsTab("chat");
+    setSettingsTab("profile");
     overlay.classList.remove("hidden");
     overlay.setAttribute("aria-hidden", "false");
   }
@@ -64,6 +113,72 @@
     if (!overlay) return;
     overlay.classList.add("hidden");
     overlay.setAttribute("aria-hidden", "true");
+  }
+
+  function resizeImageFile(file, maxSide, quality, cb) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var w = img.width;
+        var h = img.height;
+        var scale = Math.min(1, maxSide / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale));
+        var ch = Math.max(1, Math.round(h * scale));
+        var canvas = document.createElement("canvas");
+        canvas.width = cw;
+        canvas.height = ch;
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, cw, ch);
+        var dataUrl = canvas.toDataURL("image/jpeg", quality);
+        cb(null, dataUrl);
+      };
+      img.onerror = function () { cb(new Error("bad image")); };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { cb(new Error("read failed")); };
+    reader.readAsDataURL(file);
+  }
+
+  function saveProfile() {
+    var u = loadUser();
+    if (!u || !u.email) {
+      setProfileStatus("Sign in to edit your profile.", true);
+      return;
+    }
+    var nameInput = document.getElementById("settingsUsername");
+    var urlInput = document.getElementById("settingsAvatarUrl");
+    var name = (nameInput && nameInput.value || "").trim();
+    if (!name) {
+      setProfileStatus("Display name can’t be empty.", true);
+      return;
+    }
+    if (name.length > 32) {
+      setProfileStatus("Name must be 32 characters or less.", true);
+      return;
+    }
+    u.name = name;
+    var url = (urlInput && urlInput.value || "").trim();
+    if (pendingPicture !== null) {
+      u.picture = pendingPicture || "";
+    } else if (url) {
+      if (!/^https?:\/\//i.test(url)) {
+        setProfileStatus("Photo URL must start with http:// or https://", true);
+        return;
+      }
+      u.picture = url;
+    }
+    try {
+      saveUser(u);
+    } catch (err) {
+      setProfileStatus("Could not save (image may be too large).", true);
+      return;
+    }
+    if (typeof window.renderAuthUI === "function") window.renderAuthUI();
+    pendingPicture = null;
+    if (urlInput) urlInput.value = "";
+    showAvatarPreview(u.picture || "");
+    setProfileStatus("Profile saved.");
   }
 
   window.openKrillionSettings = openSettings;
@@ -107,6 +222,51 @@
         }
       });
     });
+
+    var fileInput = document.getElementById("settingsAvatarFile");
+    if (fileInput) {
+      fileInput.addEventListener("change", function () {
+        var file = fileInput.files && fileInput.files[0];
+        fileInput.value = "";
+        if (!file) return;
+        if (!file.type || file.type.indexOf("image/") !== 0) {
+          setProfileStatus("Please choose an image file.", true);
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          setProfileStatus("Image is too large (max 5MB before resize).", true);
+          return;
+        }
+        setProfileStatus("Processing image…");
+        resizeImageFile(file, 256, 0.85, function (err, dataUrl) {
+          if (err) {
+            setProfileStatus("Could not read that image.", true);
+            return;
+          }
+          if (dataUrl.length > 900000) {
+            setProfileStatus("Image is still too large after resize.", true);
+            return;
+          }
+          pendingPicture = dataUrl;
+          showAvatarPreview(dataUrl);
+          setProfileStatus("Photo ready — click Save profile.");
+        });
+      });
+    }
+
+    var removeBtn = document.getElementById("settingsAvatarRemove");
+    if (removeBtn) {
+      removeBtn.addEventListener("click", function () {
+        pendingPicture = "";
+        var urlInput = document.getElementById("settingsAvatarUrl");
+        if (urlInput) urlInput.value = "";
+        showAvatarPreview("");
+        setProfileStatus("Photo will be removed when you save.");
+      });
+    }
+
+    var saveBtn = document.getElementById("settingsProfileSave");
+    if (saveBtn) saveBtn.addEventListener("click", saveProfile);
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
