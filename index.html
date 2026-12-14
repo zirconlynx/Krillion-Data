@@ -13,16 +13,16 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
-  <link rel="stylesheet" href="style.css?v=20261214g" />
-  <link rel="stylesheet" href="social.css?v=20261214g" />
-  <link rel="stylesheet" href="mobile.css?v=20261214g" />
-  <link rel="stylesheet" href="ads.css?v=20261214g" />
-  <link rel="stylesheet" href="social-resize.css?v=20261214g" />
-  <link rel="stylesheet" href="settings-profile.css?v=20261214g" />
-  <script src="script.js?v=20261214g" defer></script>
-  <script src="social.js?v=20261214g" defer></script>
-  <script src="social-settings.js?v=20261214g" defer></script>
-  <script src="social-resize.js?v=20261214g" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261214h" />
+  <link rel="stylesheet" href="social.css?v=20261214h" />
+  <link rel="stylesheet" href="mobile.css?v=20261214h" />
+  <link rel="stylesheet" href="ads.css?v=20261214h" />
+  <link rel="stylesheet" href="social-resize.css?v=20261214h" />
+  <link rel="stylesheet" href="settings-profile.css?v=20261214h" />
+  <script src="script.js?v=20261214h" defer></script>
+  <script src="social.js?v=20261214h" defer></script>
+  <script src="social-settings.js?v=20261214h" defer></script>
+  <script src="social-resize.js?v=20261214h" defer></script>
 </head>
 <body>
   <nav class="top-bar" id="topBar">
@@ -230,6 +230,7 @@
                 <div class="settings-row-desc">Shown on your account menu. Images are resized automatically.</div>
                 <div class="settings-avatar-actions">
                   <label class="settings-file-btn">Upload<input type="file" id="settingsAvatarFile" accept="image/*" hidden /></label>
+                  <button type="button" id="settingsAvatarReset" class="settings-text-btn">Reset to original</button>
                   <button type="button" id="settingsAvatarRemove" class="settings-text-btn">Remove</button>
                 </div>
               </div>
@@ -237,6 +238,7 @@
             <div class="settings-field">
               <label class="settings-field-label" for="settingsUsername">Display name</label>
               <input type="text" id="settingsUsername" class="settings-text-input" maxlength="32" placeholder="Your name" autocomplete="nickname" />
+              <p class="settings-field-hint">Must be unique — two people can’t use the same name.</p>
             </div>
             <div class="settings-field">
               <label class="settings-field-label" for="settingsAvatarUrl">Photo URL (optional)</label>
